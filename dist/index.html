@@ -98,6 +98,9 @@
       .section-title em { color:var(--muted); font:700 .45em/1.3 var(--body); letter-spacing:.08em; }
       .quest { --accent:var(--mint); container-type:inline-size; background:var(--panel); border:1px solid var(--line); box-shadow:5px 5px 0 #050917; }
       .quest.is-jam { --accent:var(--sun); border-color:#917844; }
+      .is-jam .quest-overview { position:relative; }
+      .ai-badge { position:absolute; top:10px; left:10px; z-index:1; display:inline-flex; align-items:center; gap:6px; padding:5px 9px; background:var(--sun); color:var(--night); box-shadow:3px 3px 0 #070c1fcc; font:700 12px/1.25 var(--mono); pointer-events:none; }
+      .ai-badge svg { width:16px; height:14px; fill:currentColor; }
       .quest + .quest { margin-top:16px; }
       .quest-overview { display:grid; grid-template-columns:30% minmax(0,1fr); }
       .project-cover { position:relative; overflow:hidden; min-height:136px; padding:0; border:0; background:#050917; color:white; cursor:pointer; }
@@ -346,6 +349,7 @@
           <p class="section-kicker" data-i18n="projectKicker">MAIN QUEST</p><h2 class="section-title" id="project-title"><span data-i18n="projectTitle">主线项目</span> <em>01–04 / MAIN QUESTS</em></h2>
           <article class="quest is-jam" aria-labelledby="jam-title">
             <div class="quest-overview">
+              <span class="ai-badge" lang="en"><svg viewBox="0 0 16 14" aria-hidden="true"><path d="M4 2h2v2H4V2zM2 4h2v2H2zM0 6h2v2H0zM2 8h2v2H2zM4 10h2v2H4zM10 2h2v2h-2zM12 4h2v2h-2zM14 6h2v2h-2zM12 8h2v2h-2zM10 10h2v2h-2zM8 1h2v4H8zM7 5h2v4H7zM6 9h2v4H6z"/></svg>AI Coding</span>
               <button class="project-cover project-video-trigger" type="button" data-bvid="BV1YFW16VEkZ" aria-haspopup="dialog" aria-label="在页面播放 Lucky Break 演示视频" data-i18n-aria="jamVideoAria">
                 <img src="assets/lucky-break-key-art.jpg" alt="" loading="lazy">
                 <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z"/></svg><strong data-i18n="projectVideoAction">观看演示</strong></span>
@@ -357,7 +361,7 @@
                 <div class="mission-links">
                   <a href="https://github.com/fan047/jamgame2D" target="_blank" rel="noreferrer" data-i18n="jamCodeLink">查看代码 ↗</a>
                   <button class="quest-toggle" type="button" aria-controls="jam-details" aria-expanded="false">
-                    <span data-i18n="jamMore">提示词与开发复盘</span>
+                    <span data-i18n="moreProject">项目详情</span>
                     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
                   </button>
                 </div>
@@ -724,7 +728,6 @@
           laChecks: "查看检查脚本 ↗",
           valleyMeta: "个人开发 · 3D 飞行射击",
           rocketMeta: "个人开发 · 3D 飞行闯关",
-          jamMore: "提示词与开发复盘",
           moreProject: "项目详情",
           foldProject: "收起详情",
           closeVideo: "关闭视频",
@@ -850,7 +853,6 @@
           laChecks: "View action checks ↗",
           valleyMeta: "Solo project · 3D flight shooter",
           rocketMeta: "Solo project · 3D flight platformer",
-          jamMore: "Prompts & process",
           moreProject: "Details",
           foldProject: "Close details",
           closeVideo: "Close video",
