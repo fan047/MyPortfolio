@@ -348,9 +348,9 @@
                     <h5 data-i18n="artTitle">约束生成范围</h5>
                     <p data-i18n="artText">把九块同屏截图和 19 张素材总览交给 image_gen。第一版要求保留构图，连突兀的矩形亮框也保留了。修订时把可改范围缩到边缘，锁定方块、数字、发射器和危险线，用断续的暗色岩壁取代亮框。生成图只用于美术对照。</p>
                     <blockquote>
-                      <strong data-i18n="artLabel">初稿与修订 · 两次提示词原文节选</strong>
-                      <p lang="en">Keep the exact composition of the first input: rectangular mine frame…</p>
-                      <p lang="en">Edit ONLY the decorative perimeter border of this portrait pixel-art game design mockup.</p>
+                      <strong data-i18n="artLabel">初稿与修订 · 提示词节选（中译）</strong>
+                      <p data-i18n="artInitialPrompt">严格保留第一张参考图的构图，包括矿洞的矩形边框……</p>
+                      <p data-i18n="artRevisedPrompt">只修改这张竖屏像素风游戏设计稿四周的装饰边框。</p>
                     </blockquote>
                     <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/中期版/视觉重设计/生成记录.md" target="_blank" rel="noreferrer" data-i18n="artSource">查看完整提示词 ↗</a>
                   </li>
@@ -554,7 +554,9 @@
           processBrief: "“去掉边框、让底部石头藏在装饰物后面、融入场景。” 这条反馈里有两个问题。矿洞边缘怎么画？玩家怎么提前看见下一排方块，又能判断球会在哪里反弹？",
           artTitle: "约束生成范围",
           artText: "把九块同屏截图和 19 张素材总览交给 image_gen。第一版要求保留构图，连突兀的矩形亮框也保留了。修订时把可改范围缩到边缘，锁定方块、数字、发射器和危险线，用断续的暗色岩壁取代亮框。生成图只用于美术对照。",
-          artLabel: "初稿与修订 · 两次提示词原文节选",
+          artLabel: "初稿与修订 · 提示词节选（中译）",
+          artInitialPrompt: "严格保留第一张参考图的构图，包括矿洞的矩形边框……",
+          artRevisedPrompt: "只修改这张竖屏像素风游戏设计稿四周的装饰边框。",
           artSource: "查看完整提示词 ↗",
           buildTitle: "把“藏在后面”拆成可测试的规则",
           buildText: "Locus 的第一版在底部加了一堵深色墙，连原有的岩石轮廓也盖住了。修订时把画面遮挡、下一排预告和物理边界分开处理。",
@@ -598,6 +600,8 @@
           artTitle: "Define what the model can change",
           artText: "The first image_gen prompt used a nine-block game screen and a sheet of 19 sprites. Preserving the whole composition kept the distracting frame. The revision limited edits to the edges and locked the blocks, numbers, launcher and danger line. Broken, dark rock edges replaced the bright frame in the concept art.",
           artLabel: "Initial and revised prompts · Original excerpts",
+          artInitialPrompt: "Keep the exact composition of the first input: rectangular mine frame…",
+          artRevisedPrompt: "Edit ONLY the decorative perimeter border of this portrait pixel-art game design mockup.",
           artSource: "Full design prompts ↗",
           buildTitle: "Turn “behind the scenery” into testable rules",
           buildText: "The first Locus pass added a dark wall that hid the original rock silhouettes. The revised brief separated foreground masking, the incoming row and the physics boundary.",
