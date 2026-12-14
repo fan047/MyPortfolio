@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="王帆的 C# / Unity 客户端开发作品集，含 Game Jam 作品《Lucky Break》。" />
+    <meta name="description" content="王帆，哈尔滨理工大学网络工程专业 2027 届本科生，求职方向为 Unity 客户端开发，可随时到岗，城市不限。" />
     <meta name="theme-color" content="#070c1f" />
     <title>王帆 · Unity 客户端开发</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070c1f'/%3E%3Cpath fill='%2359f1ce' d='M29 8h6v15h9v7h-9v26h-6V30h-9v-7h9z'/%3E%3C/svg%3E" />
@@ -81,20 +81,16 @@
       .button:hover, .button:focus-visible { transform:translate(3px,3px); box-shadow:1px 1px 0 #0a5364; outline:none; }
       .button.alt { color:var(--text); background:transparent; border-color:var(--line); box-shadow:4px 4px 0 var(--hot); }
       .button.alt:hover, .button.alt:focus-visible { border-color:var(--hot); }
-      .button.jam { border-color:var(--sun); background:var(--sun); color:#26160a; box-shadow:4px 4px 0 #7a4a0d; }
-      .button.jam:hover, .button.jam:focus-visible { box-shadow:1px 1px 0 #7a4a0d; }
-      .player-card { width:100%; max-width:320px; justify-self:end; padding:19px; border:2px solid var(--line); background:var(--panel); box-shadow:8px 8px 0 rgba(0,0,0,.27); }
-      .card-head { display:flex; justify-content:space-between; align-items:center; padding-bottom:13px; border-bottom:1px solid var(--line); color:var(--muted); font:700 10px/1.4 var(--body); letter-spacing:.06em; }
-      .rank { color:var(--sun); }
-      .stat { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:15px; font:12px/1.5 var(--mono); }
-      .bar { height:9px; flex:1; margin-left:12px; background:#0b1530; }
-      .bar i { display:block; height:100%; background:var(--mint); }
-      .bar.sun i { background:var(--sun); }
-      .bar.hot i { background:var(--hot); }
-      .player-note { margin:19px 0 0; padding-top:13px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; line-height:1.6; }
-      .jam-entry { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:12px 0 0; padding-top:11px; border-top:1px dashed #405786; color:var(--muted); font:11px/1.5 var(--mono); }
-      .jam-entry b { color:var(--sun); font-weight:700; letter-spacing:.05em; }
-      .jam-entry span:last-child { color:var(--mint); text-align:right; }
+      .player-card { width:100%; max-width:320px; justify-self:end; padding:19px 21px 12px; border:2px solid var(--line); background:var(--panel); box-shadow:8px 8px 0 rgba(0,0,0,.27); }
+      .card-head,.job-facts > div { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+      .card-head { padding-bottom:13px; border-bottom:1px solid var(--line); color:var(--mint); font:700 15px/1.5 var(--body); }
+      .class-year { color:var(--sun); font-size:13px; }
+      .job-facts { display:grid; gap:14px; margin:18px 0; font-size:14px; }
+      .job-facts dt { color:var(--muted); flex:none; }
+      .job-facts dd { text-align:right; margin:0; font-weight:600; }
+      .contact-shortcut { display:flex; min-height:44px; align-items:center; justify-content:space-between; border-top:1px solid var(--line); color:var(--mint); font-weight:700; font-size:14px; }
+      .contact-shortcut:hover,.contact-shortcut:focus-visible { color:var(--sun); }
+      .jam-certificate { margin:0 auto 18px; text-align:center; color:var(--sun); font-size:14px; }
 
       section { scroll-margin-top:24px; padding:65px 0; border-top:2px solid var(--line); }
       .section-title { display:flex; align-items:center; gap:15px; margin:0 0 31px; font:500 clamp(1.65rem,2.8vw,2.5rem)/1.3 var(--body); letter-spacing:-.035em; }
@@ -220,13 +216,13 @@
       .skill-card { padding:21px; border:1px solid var(--line); background:rgba(16,28,64,.84); }
       .skill-card h3 { display:flex; align-items:center; gap:10px; margin:0 0 10px; color:var(--mint); font:700 15px/1.5 var(--body); letter-spacing:.01em; }
       .skill-icon { display:grid; place-items:center; width:27px; height:27px; color:var(--night); background:var(--mint); font:14px/1 var(--mono); }
-      .skill-card p { margin:0; color:#c2d0e8; font-size:14px; }
+      .skill-card p { margin:0; text-wrap:pretty; color:#c2d0e8; font-size:14px; }
 
       .about-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:22px; }
       .about-card { padding:25px; border:1px solid var(--line); background:rgba(16,28,64,.77); }
       .about-card p { margin:0; color:#c4d1e6; }
       .data-list { display:grid; gap:12px; margin:0; }
-      .data-row { display:grid; grid-template-columns:112px 1fr; gap:16px; padding-bottom:12px; border-bottom:1px dashed #405786; }
+      .data-row { display:grid; grid-template-columns:90px minmax(0,1fr); gap:16px; padding-bottom:12px; border-bottom:1px dashed #405786; }
       .data-row:last-child { padding:0; border:0; }
       .data-row dt { color:var(--sun); font:700 11px/1.55 var(--body); letter-spacing:.06em; }
       .data-row dd { margin:0; color:#c4d1e6; font-size:14px; }
@@ -289,7 +285,7 @@
       <aside class="sidebar">
         <a class="brand" href="#home" aria-label="返回首页" data-i18n-aria="brandHomeAria"><span class="brand-mark">W</span><span>WANG FAN<small data-i18n="brandSub">PLAYER PORTFOLIO</small></span></a>
         <div class="profile-card">
-          <p class="profile-label" data-i18n="profileLabel">PLAYER CARD</p><h2 class="profile-name">王帆</h2><p class="profile-role" data-i18n="profileRole">C# / Unity 客户端开发</p><span class="availability"><i class="dot"></i><span data-i18n="availability">AVAILABLE FOR INTERNSHIP</span></span>
+          <p class="profile-label" data-i18n="profileLabel">玩家卡片</p><h2 class="profile-name" data-i18n="developerName">王帆</h2><p class="profile-role" data-i18n="profileRole">Unity 客户端开发</p><span class="availability"><i class="dot"></i><span data-i18n="availability">可随时到岗</span></span>
         </div>
         <p class="menu-label" data-i18n="menuLabel">SELECT MISSION</p>
         <nav aria-label="页面目录" data-i18n-aria="navAria"><ul class="nav-list">
@@ -308,23 +304,31 @@
         <section class="hero" id="home" aria-labelledby="page-title">
           <div>
             <span class="eyebrow" data-i18n="heroEyebrow">PLAYER 01 · READY</span>
-            <h1 id="page-title"><span class="hero-name">王帆</span><span class="hero-role-line"><span class="hero-unity">UNITY</span><span class="hero-role" data-i18n="heroRole">客户端开发</span></span></h1>
-            <p class="hero-copy" data-i18n="heroCopy">专注 C# 与 Unity 的在校开发者。</p>
-            <div class="hero-actions"><a class="button" href="#project" data-i18n="projectCta">进入主线项目</a></div>
+            <h1 id="page-title"><span class="hero-name" data-i18n="developerName">王帆</span><span class="hero-role-line"><span class="hero-unity">UNITY</span><span class="hero-role" data-i18n="heroRole">客户端开发</span></span></h1>
+            <p class="hero-copy" data-i18n="heroCopy">哈尔滨理工大学 · 网络工程本科在读</p>
+            <div class="hero-actions"><a class="button" href="#project" data-i18n="projectCta">查看主线项目</a></div>
           </div>
-          <aside class="player-card" aria-label="开发者能力面板" data-i18n-aria="statsAria">
-            <div class="card-head"><span data-i18n="statsTitle">PLAYER STATS</span><span class="rank">LV.01</span></div>
-            <div class="stat"><span>C#</span><span class="bar"><i style="width:86%"></i></span></div>
-            <div class="stat"><span>UNITY</span><span class="bar sun"><i style="width:82%"></i></span></div>
-            <div class="stat"><span>GAMEPLAY</span><span class="bar hot"><i style="width:78%"></i></span></div>
-            <p class="player-note" data-i18n-html="playerNote">目标职业：C# / Unity 客户端开发实习<br>可到岗：每周 4-6 天 · 可长期实习</p>
-            <p class="jam-entry"><b data-i18n="jamEntryLabel">GAME JAM 2026</b><span data-i18n="jamEntryValue">《Lucky Break》· 程序负责人</span></p>
+          <aside class="player-card" aria-labelledby="job-title">
+            <div class="card-head"><span id="job-title" data-i18n="statsTitle">求职信息</span><span class="class-year" data-i18n="classYear">2027 届</span></div>
+            <dl class="job-facts">
+              <div><dt data-i18n="positionLabel">求职方向</dt><dd data-i18n="positionValue">游戏客户端开发实习</dd></div>
+              <div><dt data-i18n="startLabel">到岗时间</dt><dd data-i18n="availability">可随时到岗</dd></div>
+              <div><dt data-i18n="cityLabel">工作城市</dt><dd data-i18n="cityValue">城市不限</dd></div>
+            </dl>
+            <a class="contact-shortcut" href="#contact"><span data-i18n="contactCta">联系我</span><span aria-hidden="true">↓</span></a>
           </aside>
         </section>
 
         <section id="about" aria-labelledby="about-title">
           <p class="section-kicker" data-i18n="aboutKicker">PLAYER INFO</p><h2 class="section-title" id="about-title"><span data-i18n="aboutTitle">角色资料</span> <em>PROFILE</em></h2>
-          <div class="about-grid"><article class="about-card"><p data-i18n="aboutBody">我是一名使用 Unity 创作游戏的开发者，也是一名始终热爱游戏的玩家。吸引我的，不只是玩法本身，更是一个想法如何在画面、声音与交互中变得真实可感——从第一次按下按键，到抵达终点时的成就感。我希望持续参与这样的创作，把值得被记住的体验交到玩家手中。</p></article><dl class="data-list"><div class="data-row"><dt data-i18n="educationLabel">EDUCATION</dt><dd data-i18n="educationValue">哈尔滨理工大学 · 网络工程 · 本科在读（2027 年毕业）</dd></div><div class="data-row"><dt data-i18n="jamLabel">GAME JAM</dt><dd data-i18n="jamValue">学院路 Game Jam 2026 · 《Lucky Break》程序 / 工具链</dd></div><div class="data-row"><dt>GITHUB</dt><dd><a href="https://github.com/fan047" target="_blank" rel="noreferrer">github.com/fan047 ↗</a></dd></div></dl></div>
+          <div class="about-grid">
+            <article class="about-card"><p data-i18n="aboutBody">我用 Unity 做游戏，也是个喜欢琢磨细节的玩家。遇到手感特别好的操作，我常会多试几次，看看动作、声音和画面是怎么配合的。自己做游戏时，我也喜欢反复试玩，琢磨怎样让每一次按键的反馈都来得恰到好处。</p></article>
+            <dl class="data-list">
+              <div class="data-row"><dt data-i18n="courseLabel">主修课程</dt><dd data-i18n="courseValue">数据结构与算法、操作系统、计算机网络、软件工程、数据库系统</dd></div>
+              <div class="data-row"><dt data-i18n="englishLabel">英语水平</dt><dd data-i18n="englishValue">大学英语四级（CET-4）</dd></div>
+              <div class="data-row"><dt>GitHub</dt><dd><a href="https://github.com/fan047" target="_blank" rel="noreferrer">github.com/fan047 ↗</a></dd></div>
+            </dl>
+          </div>
         </section>
 
         <section id="project" aria-labelledby="project-title">
@@ -461,6 +465,7 @@
                 </ol>
               </div>
               <h4 data-i18n="gameOverview">玩法与技术实现</h4>
+              <div class="jam-certificate" data-i18n="jamCertificate">2026 学院路 Game Jam 完赛证书 · 2026 年 11 月 21 日</div>
               <p data-i18n="jamDescription">一款竖屏 2D 弹球解谜游戏：从矿洞顶部发射小球，借岩壁反弹击碎方块，击碎青色水晶推进关卡，收集橙色奖励让下一关球更多。九关分为三组矿洞，团队参赛，我担任程序负责人。</p>
               <div class="jam-strip-gallery" role="group" aria-label="Lucky Break 游戏画面" data-i18n-aria="jamGalleryAria">
                 <figure class="jam-shot"><img src="assets/lucky-break-key-art.jpg" width="720" height="1276" alt="Lucky Break 标题键图：橙金色水晶与弹球，紫蓝色矿洞背景" data-i18n-alt="jamKeyArtAlt" loading="lazy"><figcaption data-i18n="jamShotTitle">标题键图</figcaption></figure>
@@ -576,10 +581,12 @@
         <section id="skills" aria-labelledby="skills-title">
           <p class="section-kicker" data-i18n="skillsKicker">EQUIPPED SKILLS</p><h2 class="section-title" id="skills-title"><span data-i18n="skillsTitle">技能装备</span> <em>LOADOUT</em></h2>
           <div class="skill-grid">
-            <article class="skill-card"><h3><span class="skill-icon">C#</span><span data-i18n="programmingTitle">编程语言</span></h3><p data-i18n="programmingBody">熟悉 C# 的类与封装、枚举、泛型集合、委托与事件；在 Lucky Break 中用于规则层建模、事件驱动的表现刷新与配置校验。</p></article>
-            <article class="skill-card"><h3><span class="skill-icon">U6</span><span data-i18n="unityTitle">Unity 开发</span></h3><p data-i18n="unityBody">使用场景与预制体、Input System、2D 物理、uGUI / TMP 与对象池；在 Lucky Break 中完成九关弹球玩法、主题呈现与 Android 构建。</p></article>
-            <article class="skill-card"><h3><span class="skill-icon">QA</span><span data-i18n="engineeringTitle">工程化与测试</span></h3><p data-i18n="engineeringBody">为 Lucky Break 搭建规则 / 运行时 / 表现分层，维护 214 条 EditMode + PlayMode 用例；关卡与音效使用外部 JSON 配置，并做版本与边界校验。</p></article>
-            <article class="skill-card"><h3><span class="skill-icon">GT</span><span data-i18n="collabTitle">协作与交付</span></h3><p data-i18n="collabBody">熟悉 Git 分支、提交与合并流程，按文档驱动交付并归档构建与校验值；使用 Codex、DeepSeek Harness 辅助拆解、定位与验证。</p></article>
+            <article class="skill-card"><h3><span class="skill-icon" aria-hidden="true">C#</span><span data-i18n="programmingTitle">编程语言</span></h3><p data-i18n="programmingBody">熟悉 C# 的面向对象编程、泛型、委托与反射，理解 GC 机制。</p></article>
+            <article class="skill-card"><h3><span class="skill-icon" aria-hidden="true">U6</span><span data-i18n="unityTitle">Unity 引擎</span></h3><p data-i18n="unityBody">熟悉 Unity 核心机制与常用模块，能设计游戏系统、实现玩法功能并分析运行时性能。</p></article>
+            <article class="skill-card"><h3><span class="skill-icon" aria-hidden="true">CS</span><span data-i18n="csTitle">计算机基础</span></h3><p data-i18n="csBody">掌握常用数据结构与算法，具备操作系统和计算机网络基础。</p></article>
+            <article class="skill-card"><h3><span class="skill-icon" aria-hidden="true">FX</span><span data-i18n="graphicsTitle">图形渲染</span></h3><p data-i18n="graphicsBody">了解 Unity 渲染管线与 URP 的基本流程，以及 ShaderLab 和 Shader Graph 的基础用法。</p></article>
+            <article class="skill-card"><h3><span class="skill-icon" aria-hidden="true">GT</span><span data-i18n="toolsTitle">开发工具</span></h3><p data-i18n="toolsBody">熟悉 Git 版本管理和 Visual Studio 开发调试，了解 Blender 的基础操作。</p></article>
+            <article class="skill-card"><h3><span class="skill-icon" aria-hidden="true">AI</span><span data-i18n="aiTitle">AI 辅助开发</span></h3><p data-i18n="aiBody">熟悉 Codex 等编程助手，能借助 AI 开发功能、重构代码、调试和验证测试结果。了解上下文工程、MCP、Agent Skills 与工具集成。</p></article>
           </div>
         </section>
 
@@ -610,9 +617,29 @@
     <script>
       const translations = {
         zh: {
-          pageTitle: '王帆 · Unity 客户端开发', pageDescription: '王帆的 C# / Unity 客户端开发作品集，含 Game Jam 作品《Lucky Break》。', loadingLabel: 'LOADING', brandHomeAria: '返回首页', brandSub: '玩家作品集', profileLabel: '玩家卡片', profileRole: 'C# / Unity 客户端开发', availability: '可参与实习', menuLabel: '选择任务', portfolioCrumb: '作品集 / 玩家_01', buildLabel: '版本 1.1 · UNITY 客户端', heroEyebrow: '玩家 01 · 就绪', statsTitle: '能力面板', navAria: '页面目录', navHome: '玩家档案', navAbout: '角色资料', navProject: '主线项目', navSkills: '技能装备', navContact: '联络频道',
-          heroRole: '客户端开发', heroCopy: '专注 C# 与 Unity 的在校开发者，2026 学院路 Game Jam 参赛。', projectCta: '进入主线项目', statsAria: '开发者能力面板', playerNote: '目标职业：C# / Unity 客户端开发实习<br>可到岗：每周 4-6 天 · 可长期实习', jamEntryLabel: 'GAME JAM 2026', jamEntryValue: '《Lucky Break》· 程序负责人',
-          aboutKicker: '玩家信息', aboutTitle: '角色资料', aboutBody: '我是一名使用 Unity 创作游戏的开发者，也是一名始终热爱游戏的玩家。吸引我的，不只是玩法本身，更是一个想法如何在画面、声音与交互中变得真实可感——从第一次按下按键，到抵达终点时的成就感。我希望持续参与这样的创作，把值得被记住的体验交到玩家手中。', educationLabel: '教育经历', educationValue: '哈尔滨理工大学 · 网络工程 · 本科在读（2027 年毕业）', jamLabel: 'GAME JAM', jamValue: '学院路 Game Jam 2026 · 《Lucky Break》程序负责人',
+          pageTitle: '王帆 · Unity 客户端开发', pageDescription: "王帆，哈尔滨理工大学网络工程专业 2027 届本科生，求职方向为 Unity 客户端开发，可随时到岗，城市不限。", loadingLabel: 'LOADING', brandHomeAria: '返回首页', brandSub: '玩家作品集', profileLabel: '玩家卡片', menuLabel: '选择任务', portfolioCrumb: '作品集 / 玩家_01', buildLabel: '版本 1.1 · UNITY 客户端', heroEyebrow: '玩家 01 · 就绪', navAria: '页面目录', navHome: '玩家档案', navAbout: '角色资料', navProject: '主线项目', navSkills: '技能装备', navContact: '联络频道',
+          developerName: "王帆",
+          profileRole: "Unity 客户端开发",
+          availability: "可随时到岗",
+          heroRole: "客户端开发",
+          heroCopy: "哈尔滨理工大学 · 网络工程本科在读",
+          projectCta: "查看主线项目",
+          statsTitle: "求职信息",
+          classYear: "2027 届",
+          positionLabel: "求职方向",
+          positionValue: "游戏客户端开发实习",
+          startLabel: "到岗时间",
+          cityLabel: "工作城市",
+          cityValue: "城市不限",
+          contactCta: "联系我",
+          aboutKicker: "玩家信息",
+          aboutTitle: "角色资料",
+          aboutBody: "我用 Unity 做游戏，也是个喜欢琢磨细节的玩家。遇到手感特别好的操作，我常会多试几次，看看动作、声音和画面是怎么配合的。自己做游戏时，我也喜欢反复试玩，琢磨怎样让每一次按键的反馈都来得恰到好处。",
+          courseLabel: "主修课程",
+          courseValue: "数据结构与算法、操作系统、计算机网络、软件工程、数据库系统",
+          englishLabel: "英语水平",
+          englishValue: "大学英语四级（CET-4）",
+          jamCertificate: "2026 学院路 Game Jam 完赛证书 · 2026 年 11 月 21 日",
           projectKicker: '主线任务', projectTitle: '主线项目', projectImageAlt: 'Rocket Boost 游戏中，火箭在太空基地关卡中飞行', projectCaption: '游戏画面', projectVideoActionAria: '在页面播放 Rocket Boost 演示视频', projectVideoAction: '观看演示', projectVideoCaption: '演示视频 · B 站 ↗', projectDescription: '一款 3D 太空飞行闯关游戏。独立完成物理飞行控制、Input System 输入、碰撞结算、动态障碍与关卡流程，构建从起飞到抵达终点的连续游戏循环。', stackAria: '项目应用技术', techHeading: '应用技术', techEngine: '引擎与语言', techGameplay: '交互与玩法', techVisual: '关卡与表现', playLink: '▸ 点击即玩', codeLink: '查看代码 ↗', demoLink: '观看演示 ↗', valleyVoidImageAlt: 'Valley Void 在 Unity 编辑器中运行：飞船穿行于陨石和峡谷之间，前方有敌机、准星和分数', valleyVoidImageCaption: '游戏画面', valleyVoidTitleImageAlt: 'Valley Void 标题画面：陨石背景、游戏标题与开始和退出按钮', valleyVoidPauseImageAlt: 'Valley Void 暂停画面：飞船、陨石、分数、武器栏与暂停菜单', valleyVoidGalleryAria: '切换 Valley Void 游戏画面', galleryError: '图片加载失败', valleyVoidBattleThumbAria: '显示战斗画面', valleyVoidTitleThumbAria: '显示标题画面', valleyVoidPauseThumbAria: '显示暂停画面', valleyVoidVideoAria: '在页面播放 Valley Void 完整演示视频', valleyVoidDescription: '独立开发的 3D 飞行射击游戏。实现飞行、瞄准、敌机波次与计分；支持双发激光和光束激光切换，并用 MVC 分层组织输入、武器状态与热键栏反馈。现已完成并开放试玩。', valleyVoidHighlightsAria: '已实现功能', valleyVoidControlTitle: '双武器 · MVC', valleyVoidControlBody: '1/2 键切换双发与光束激光；Model 管理状态，Controller 处理输入，View 响应事件刷新武器栏。', valleyVoidWavesTitle: '敌机波次', valleyVoidWavesBody: 'Timeline 与 Signal 编排出场，按类型从对象池复用敌机。', valleyVoidFeedbackTitle: '战斗反馈', valleyVoidFeedbackBody: '命中、击毁与计分，以及暂停、胜利和失败结算。', valleyVoidCodeLink: '查看代码 ↗',
           jamTag: 'GAME JAM 2026 · 程序负责人', jamGalleryAria: 'Lucky Break 游戏画面', jamVideoAria: '在页面播放 Lucky Break 演示视频', jamShotTitle: '标题键图', jamKeyArtAlt: 'Lucky Break 标题键图：橙金色水晶与弹球，紫蓝色矿洞背景', jamGroup1Alt: 'Lucky Break 青晶矿洞第 1 关：灰蓝岩块、青色水晶与橙色奖励块', jamGroup2Alt: 'Lucky Break 紫晶矿洞第 4 关：紫色方块与紫水晶', jamGroup3Alt: 'Lucky Break 玫红金晶矿洞第 7 关：玫红岩壁与金色水晶', jamGroup1: '青晶矿洞 · 1–3 关', jamGroup2: '紫晶矿洞 · 4–6 关', jamGroup3: '玫红金晶 · 7–9 关', jamDescription: '一款竖屏 2D 弹球解谜游戏：从矿洞顶部发射小球，借岩壁反弹击碎方块，击碎青色水晶推进关卡，收集橙色奖励让下一关球更多。九关分为三组矿洞，团队参赛，我担任程序负责人。', jamHighlightsAria: 'Lucky Break 技术要点', jamStateTitle: '状态机与流程', jamStateBody: '有限状态机驱动瞄准、发射、回收与结算；命令队列统一暂停、重试和切关，输入代际与会话 ID 校验隔离旧回合回调。', jamPhysicsTitle: '物理与表现', jamPhysicsBody: 'Rigidbody2D 连续碰撞实现无重力弹球，CircleCast 预测首次反弹；同轮球速线性升至 2 倍，World Space uGUI/TMP 适配竖屏。', jamEngineeringTitle: '性能与工程', jamEngineeringBody: '面向移动端 60 帧，按需刷新 TMP 并复用光束缓冲；九关走 ScriptableObject/JSON，配套 259 条测试并完成 Android IL2CPP 出包。', jamTechVisual: '表现与工程', jamCodeLink: '查看代码 ↗', footerTop: '回到顶部 ↑',
           jamBrief: "竖屏弹球解谜，三座矿洞共九关。负责回合流程、弹球物理与 Android 交付。",
@@ -680,13 +707,46 @@
           rcTitle: "交付 Android 试玩版，复查发布候选包",
           rcPreview: "Game Jam 提交包为 Demo 03。后续 RC1 通过 259 项自动化测试。",
           gameOverview: "玩法与技术实现",
-          skillsKicker: '已装备技能', skillsTitle: '技能装备', programmingTitle: '编程语言', programmingBody: '熟悉 C# 的类与封装、枚举、泛型集合、委托与事件；在 Lucky Break 中用于规则层建模、事件驱动的表现刷新与配置校验。', unityTitle: 'Unity 开发', unityBody: '使用场景与预制体、Input System、2D 物理、uGUI / TMP 与对象池；在 Lucky Break 中完成九关弹球玩法、主题呈现与 Android 构建。', engineeringTitle: '工程化与测试', engineeringBody: '为 Lucky Break 搭建规则 / 运行时 / 表现分层，维护 259 条 EditMode + PlayMode 用例（144 + 115）；关卡与音效使用外部 JSON 配置，并做版本与边界校验。', collabTitle: '协作与交付', collabBody: '熟悉 Git 分支、提交与合并流程，按文档驱动交付并归档构建与校验值；使用 Codex、DeepSeek Harness 辅助拆解、定位与验证。',
+          skillsKicker: "已装备技能",
+          skillsTitle: "技能装备",
+          programmingTitle: "编程语言",
+          programmingBody: "熟悉 C# 的面向对象编程、泛型、委托与反射，理解 GC 机制。",
+          unityTitle: "Unity 引擎",
+          unityBody: "熟悉 Unity 核心机制与常用模块，能设计游戏系统、实现玩法功能并分析运行时性能。",
+          csTitle: "计算机基础",
+          csBody: "掌握常用数据结构与算法，具备操作系统和计算机网络基础。",
+          graphicsTitle: "图形渲染",
+          graphicsBody: "了解 Unity 渲染管线与 URP 的基本流程，以及 ShaderLab 和 Shader Graph 的基础用法。",
+          toolsTitle: "开发工具",
+          toolsBody: "熟悉 Git 版本管理和 Visual Studio 开发调试，了解 Blender 的基础操作。",
+          aiTitle: "AI 辅助开发",
+          aiBody: "熟悉 Codex 等编程助手，能借助 AI 开发功能、重构代码、调试和验证测试结果。了解上下文工程、MCP、Agent Skills 与工具集成。",
           contactKicker: '开放通讯', contactTitle: '联络频道', contactIntro: '选择一种方式与我建立联系，期待和你聊聊游戏与开发。', contactSignal: '通讯通道已开启', emailHubTitle: '邮箱通道', emailHubHint: '点击任意邮箱即可复制', emailLabel: '邮箱', qqEmail: 'QQ 邮箱', neteaseEmail: '网易邮箱', gmail: '谷歌邮箱', phoneLabel: '手机号', wechatLabel: '微信', copyAction: '复制', copySuccess: '已复制到剪贴板', copyFailed: '复制失败，请手动复制', qqEmailAria: '复制 QQ 邮箱：2974291990@qq.com', neteaseEmailAria: '复制 网易邮箱：18904860196@163.com', gmailAria: '复制 谷歌邮箱：demetricedominequejulina@gmail.com', phoneAria: '复制手机号：18904860196', qqAria: '复制 QQ：2974291990', wechatAria: '复制微信：wei318047', footerText: '© 2026 王帆 · 游戏客户端开发 · 档案结束'
         },
         en: {
-          pageTitle: 'Wang Fan · Unity Client Developer', pageDescription: 'Wang Fan’s C# / Unity client development portfolio, including the Game Jam project Lucky Break.', loadingLabel: 'LOADING', brandHomeAria: 'Back to home', brandSub: 'PLAYER PORTFOLIO', profileLabel: 'PLAYER CARD', profileRole: 'C# / Unity Client Developer', availability: 'AVAILABLE FOR INTERNSHIP', menuLabel: 'SELECT MISSION', portfolioCrumb: 'PORTFOLIO / PLAYER_01', buildLabel: 'BUILD 1.1 · UNITY CLIENT', heroEyebrow: 'PLAYER 01 · READY', statsTitle: 'PLAYER STATS', navAria: 'Page navigation', navHome: 'Home', navAbout: 'Profile', navProject: 'Featured Projects', navSkills: 'Skills', navContact: 'Contact',
-          heroRole: 'Client Developer', heroCopy: 'A student developer focused on C# and Unity. Game Jam 2026 entrant.', projectCta: 'View Featured Projects', statsAria: 'Developer capability panel', playerNote: 'Target role: C# / Unity client development intern<br>Availability: 4–6 days per week · Long-term internship', jamEntryLabel: 'GAME JAM 2026', jamEntryValue: 'Lucky Break · Lead Programmer',
-          aboutKicker: 'PLAYER INFO', aboutTitle: 'Profile', aboutBody: 'I am a Unity game developer and a player who has always loved games. What draws me in is not only gameplay, but also how an idea becomes tangible through visuals, sound, and interaction—from the first input to the satisfaction of reaching the finish. I hope to keep creating memorable experiences for players.', educationLabel: 'EDUCATION', educationValue: 'Harbin University of Science and Technology · Network Engineering · Undergraduate (Graduating 2027)', jamLabel: 'GAME JAM', jamValue: 'Xueyuan Road Game Jam 2026 · Lucky Break — lead programmer',
+          pageTitle: 'Wang Fan · Unity Client Developer', pageDescription: "Wang Fan is a Network Engineering undergraduate at Harbin University of Science and Technology, graduating in 2027 and available immediately for Unity client development roles in any city.", loadingLabel: 'LOADING', brandHomeAria: 'Back to home', brandSub: 'PLAYER PORTFOLIO', profileLabel: 'PLAYER CARD', menuLabel: 'SELECT MISSION', portfolioCrumb: 'PORTFOLIO / PLAYER_01', buildLabel: 'BUILD 1.1 · UNITY CLIENT', heroEyebrow: 'PLAYER 01 · READY', navAria: 'Page navigation', navHome: 'Home', navAbout: 'Profile', navProject: 'Featured Projects', navSkills: 'Skills', navContact: 'Contact',
+          developerName: "Wang Fan",
+          profileRole: "Unity Client Developer",
+          availability: "Available immediately",
+          heroRole: "Client Developer",
+          heroCopy: "Network Engineering undergraduate at Harbin University of Science and Technology",
+          projectCta: "View Featured Projects",
+          statsTitle: "Job preferences",
+          classYear: "Class of 2027",
+          positionLabel: "Role",
+          positionValue: "Game client internship",
+          startLabel: "Start date",
+          cityLabel: "Location",
+          cityValue: "Any city",
+          contactCta: "Get in touch",
+          aboutKicker: "PLAYER INFO",
+          aboutTitle: "Profile",
+          aboutBody: "I’m a Unity developer and a player who likes to figure out what makes a game feel good. When a move feels especially satisfying, I’ll try it a few more times to see how the motion, sound and visuals fit together. I bring that same curiosity to playtesting, tuning how each input feels.",
+          courseLabel: "Coursework",
+          courseValue: "Data structures and algorithms, operating systems, computer networks, software engineering and databases",
+          englishLabel: "English",
+          englishValue: "College English Test Band 4 (CET-4)",
+          jamCertificate: "Xueyuan Road Game Jam 2026 · Certificate of Completion · Nov 21, 2026",
           projectKicker: 'MAIN QUEST', projectTitle: 'Featured Projects', projectImageAlt: 'Rocket Boost gameplay: a rocket flying through a space-base level', projectCaption: 'GAME SCREEN', projectVideoActionAria: 'Play the Rocket Boost demo here', projectVideoAction: 'Watch Demo', projectVideoCaption: 'DEMO VIDEO · BILIBILI ↗', projectDescription: 'A 3D space-flight platformer. I independently built flight controls, Input System handling, collision resolution, dynamic obstacles, and level flow to create a continuous gameplay loop from launch to finish.', stackAria: 'Project technologies', techHeading: 'Technologies used', techEngine: 'Engine & code', techGameplay: 'Input & gameplay', techVisual: 'Levels & visuals', playLink: '▸ Play', codeLink: 'Code ↗', demoLink: 'Watch Demo ↗', valleyVoidImageAlt: 'Valley Void running in the Unity editor: a ship flies among asteroids and canyons with enemies, a crosshair, and a score visible', valleyVoidImageCaption: 'GAME SCREEN', valleyVoidTitleImageAlt: 'Valley Void title screen with an asteroid backdrop, the game title, and Start and Quit buttons', valleyVoidPauseImageAlt: 'Valley Void paused: ship, asteroids, score, weapon hotbar, and pause menu', valleyVoidGalleryAria: 'Choose a Valley Void game screen', galleryError: 'Image unavailable', valleyVoidBattleThumbAria: 'Show combat screen', valleyVoidTitleThumbAria: 'Show title screen', valleyVoidPauseThumbAria: 'Show pause screen', valleyVoidVideoAria: 'Play the complete Valley Void demo here', valleyVoidDescription: 'An independently developed 3D flight shooter with flight controls, aiming, enemy waves, and scoring. It supports dual-laser and beam-laser selection, with MVC separating input, weapon state, and hotbar feedback. The game is complete and playable online.', valleyVoidHighlightsAria: 'Implemented features', valleyVoidControlTitle: 'Two weapons · MVC', valleyVoidControlBody: 'Press 1/2 to switch between dual and beam lasers; the Model stores state, the Controller handles input, and the View updates the hotbar through an event.', valleyVoidWavesTitle: 'Enemy waves', valleyVoidWavesBody: 'Timeline and Signals schedule spawns; enemies are reused from type-based pools.', valleyVoidFeedbackTitle: 'Combat feedback', valleyVoidFeedbackBody: 'Hits, destruction, scoring, pause, victory, and defeat screens.', valleyVoidCodeLink: 'Code ↗',
           jamTag: 'GAME JAM 2026 · LEAD PROGRAMMER', jamGalleryAria: 'Lucky Break game screens', jamVideoAria: 'Play the Lucky Break demo here', jamShotTitle: 'KEY ART', jamKeyArtAlt: 'Lucky Break key art: an orange-gold crystal and a ball in a violet-blue mine', jamGroup1Alt: 'Lucky Break stage 1 in the cyan-crystal mine: slate blocks, a cyan crystal, and an orange reward block', jamGroup2Alt: 'Lucky Break stage 4 in the violet-crystal mine: purple blocks and amethyst', jamGroup3Alt: 'Lucky Break stage 7 in the magenta-gold mine: magenta rock and golden crystals', jamGroup1: 'CYAN MINE · 1–3', jamGroup2: 'VIOLET MINE · 4–6', jamGroup3: 'MAGENTA-GOLD · 7–9', jamDescription: 'A portrait 2D ball-bouncing puzzle: launch balls from the top of the mine, bounce them off rock walls to break blocks, shatter the cyan crystal to advance, and collect orange rewards to start the next level with more balls. Nine levels across three mine themes; a team entry where I served as lead programmer.', jamHighlightsAria: 'Lucky Break engineering highlights', jamStateTitle: 'State machine & flow', jamStateBody: 'A finite state machine drives aiming, launching, recall, and settlement; a command queue unifies pause, retry, and level switching, while input generations and session IDs isolate stale callbacks.', jamPhysicsTitle: 'Physics & presentation', jamPhysicsBody: 'Rigidbody2D continuous collision gives gravity-free balls, with CircleCast predicting the first bounce; volley speed ramps linearly to 2×, and World Space uGUI/TMP adapts the portrait layout.', jamEngineeringTitle: 'Performance & engineering', jamEngineeringBody: 'Targeting 60 fps on mobile with on-demand TMP refreshes and reused beam buffers; ScriptableObject/JSON drives nine levels, backed by 259 tests and an Android IL2CPP build.', jamTechVisual: 'Presentation & engineering', jamCodeLink: 'View Code ↗', footerTop: 'BACK TO TOP ↑',
           jamBrief: "A portrait puzzle game with nine levels across three mines. I led turn flow, ball physics and Android delivery.",
@@ -754,7 +814,20 @@
           rcTitle: "Deliver the Android demo and verify the release candidate",
           rcPreview: "Demo 03 was the Game Jam submission build. The subsequent RC1 passed all 259 automated tests.",
           gameOverview: "Gameplay & implementation",
-          skillsKicker: 'EQUIPPED SKILLS', skillsTitle: 'Skills', programmingTitle: 'Programming', programmingBody: 'Familiar with classes and encapsulation, enums, generic collections, delegates, and events in C#; applied them to rules-layer modeling, event-driven presentation updates, and config validation in Lucky Break.', unityTitle: 'Unity Development', unityBody: 'Used scenes and prefabs, the Input System, 2D physics, uGUI / TMP, and object pooling to build the nine-level ball-bouncing gameplay, themed presentation, and Android build in Lucky Break.', engineeringTitle: 'Engineering & Testing', engineeringBody: 'Built the rules/runtime/presentation split for Lucky Break and maintain 259 EditMode + PlayMode tests (144 + 115); levels and audio are driven by external JSON with version and bounds validation.', collabTitle: 'Collaboration & Delivery', collabBody: 'Familiar with Git branches, commits, and merges; deliver from written specs and archive builds with checksums; use Codex and DeepSeek Harness to break down tasks, investigate, and verify.',
+          skillsKicker: "EQUIPPED SKILLS",
+          skillsTitle: "Skills",
+          programmingTitle: "Programming",
+          programmingBody: "I work with object-oriented C#, generics, delegates and reflection, and understand how garbage collection works.",
+          unityTitle: "Unity Engine",
+          unityBody: "I use Unity’s core modules to design game systems, implement gameplay features and analyze runtime performance.",
+          csTitle: "Computer Science",
+          csBody: "I’m comfortable with common data structures and algorithms and have a foundation in operating systems and networking.",
+          graphicsTitle: "Graphics & Rendering",
+          graphicsBody: "I understand the basics of Unity’s rendering pipeline, URP, ShaderLab and Shader Graph.",
+          toolsTitle: "Development Tools",
+          toolsBody: "I use Git for version control and Visual Studio for coding and debugging. I also know the basics of Blender.",
+          aiTitle: "AI-Assisted Development",
+          aiBody: "I use Codex and other coding agents to build features, refactor code, debug and verify test results. I’m familiar with context engineering, MCP, Agent Skills and tool integration.",
           contactKicker: 'OPEN COMMS', contactTitle: 'Contact', contactIntro: 'Choose a channel to get in touch and talk games or development.', contactSignal: 'CHANNEL ACTIVE', emailHubTitle: 'EMAIL CHANNELS', emailHubHint: 'Select any address to copy it', emailLabel: 'Email', qqEmail: 'QQ Mail', neteaseEmail: 'NetEase Mail', gmail: 'Gmail', phoneLabel: 'Phone', wechatLabel: 'WeChat', copyAction: 'COPY', copySuccess: 'Copied to clipboard', copyFailed: 'Copy failed — please copy manually', qqEmailAria: 'Copy QQ Mail: 2974291990@qq.com', neteaseEmailAria: 'Copy NetEase Mail: 18904860196@163.com', gmailAria: 'Copy Gmail: demetricedominequejulina@gmail.com', phoneAria: 'Copy Phone: 18904860196', qqAria: 'Copy QQ: 2974291990', wechatAria: 'Copy WeChat: wei318047', footerText: '© 2026 WANG FAN · GAME CLIENT DEVELOPER · END OF PROFILE'
         }
       };
@@ -769,7 +842,6 @@
         const catalogGaps = [...new Set([...zhKeys, ...enKeys])].filter((key) => !(key in translations.zh) || !(key in translations.en));
         const usedKeys = [
           ...[...document.querySelectorAll('[data-i18n]')].map((element) => element.dataset.i18n),
-          ...[...document.querySelectorAll('[data-i18n-html]')].map((element) => element.dataset.i18nHtml),
           ...[...document.querySelectorAll('[data-i18n-aria]')].map((element) => element.dataset.i18nAria),
           ...[...document.querySelectorAll('[data-i18n-alt]')].map((element) => element.dataset.i18nAlt)
         ];
@@ -783,7 +855,6 @@
         document.title = copy.pageTitle;
         description.content = copy.pageDescription;
         document.querySelectorAll('[data-i18n]').forEach((element) => { element.textContent = copy[element.dataset.i18n]; });
-        document.querySelectorAll('[data-i18n-html]').forEach((element) => { element.innerHTML = copy[element.dataset.i18nHtml]; });
         document.querySelectorAll('[data-i18n-aria]').forEach((element) => { element.setAttribute('aria-label', copy[element.dataset.i18nAria]); });
         document.querySelectorAll('[data-i18n-alt]').forEach((element) => { element.alt = copy[element.dataset.i18nAlt]; });
         const targetLanguage = language === 'zh' ? 'EN' : '中文';
