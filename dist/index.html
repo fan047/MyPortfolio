@@ -100,33 +100,71 @@
       .section-title { display:flex; align-items:center; gap:15px; margin:0 0 31px; font:500 clamp(1.65rem,2.8vw,2.5rem)/1.3 var(--body); letter-spacing:-.035em; }
       .section-title:before { content:''; width:17px; height:17px; background:var(--mint); box-shadow:5px 5px 0 var(--hot); flex:none; }
       .section-title em { color:var(--muted); font:700 .45em/1.3 var(--body); letter-spacing:.08em; }
-      .quest { position:relative; display:grid; grid-template-columns:120px minmax(0,1fr); gap:26px; padding:26px; border:2px solid var(--line); background:linear-gradient(135deg,var(--panel) 0 92%,var(--panel-2) 92%); box-shadow:7px 7px 0 rgba(0,0,0,.24); }
-      .quest > div { min-width:0; }
-      .quest + .quest { margin-top:18px; }
-      .quest.is-complete { border-color:#4b68a4; background:linear-gradient(135deg,#111f46 0 92%,#1a315f 92%); }
-      .quest-id { color:var(--sun); font:12px/1.7 var(--pixel); }
-      .quest-id small { display:block; color:var(--muted); font:10px/1.7 var(--mono); }
-      .quest h3 { margin:0; font:clamp(1.35rem,2.5vw,2.15rem)/1.35 var(--pixel); }
-      .quest > div:last-child { container-type:inline-size; }
-      .project-media-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:start; margin-top:19px; }
-      .project-showcase { min-width:0; margin:0; border:1px solid var(--line); background:#0b1530; }
-      .project-showcase img,.project-showcase video,.project-showcase iframe { display:block; width:100%; aspect-ratio:16 / 9; background:#050917; }
-      .project-showcase img { height:auto; object-fit:contain; }
-      .project-showcase video { height:auto; }
-      .project-showcase iframe { border:0; }
-      .project-video-trigger { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; width:100%; aspect-ratio:16 / 9; border:0; color:var(--mint); background:linear-gradient(135deg,#0b1530,#18305a); text-align:center; cursor:pointer; transition:background .16s,color .16s; }
-      .project-video-trigger:hover,.project-video-trigger:focus-visible { color:var(--sun); background:#1a315f; outline:2px solid var(--mint); outline-offset:-2px; }
-      .project-video-trigger svg { width:38px; height:38px; fill:currentColor; }
-      .project-video-trigger small { color:var(--muted); font:11px/1.4 var(--mono); letter-spacing:.12em; }
-      .project-video-trigger strong { font:700 16px/1.4 var(--body); }
-      .project-video-trigger.has-cover { position:relative; isolation:isolate; overflow:hidden; color:#effcff; }
-      .project-video-trigger.has-cover::before { content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg,rgba(5,9,23,.15),rgba(5,9,23,.76)); transition:background .18s; }
-      .project-video-trigger.has-cover:hover::before,.project-video-trigger.has-cover:focus-visible::before { background:linear-gradient(180deg,rgba(5,9,23,.08),rgba(5,9,23,.62)); }
-      .project-showcase .project-video-trigger.has-cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-      .project-video-trigger.has-cover svg,.project-video-trigger.has-cover small,.project-video-trigger.has-cover strong { position:relative; z-index:2; filter:drop-shadow(0 1px 4px #050917); }
+      .quest { --accent:var(--mint); container-type:inline-size; background:var(--panel); border:1px solid var(--line); box-shadow:5px 5px 0 #050917; }
+      .quest.is-jam { --accent:var(--sun); border-color:#917844; }
+      .quest + .quest { margin-top:16px; }
+      .quest-overview { display:grid; grid-template-columns:30% minmax(0,1fr); }
+      .project-video-trigger { position:relative; overflow:hidden; min-height:136px; padding:0; border:0; background:#050917; color:white; cursor:pointer; }
+      .project-video-trigger img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.24); }
+      .is-jam .project-video-trigger img { object-position:center 74%; transform:none; }
+      .project-video-trigger span { position:absolute; inset:auto 0 0; display:flex; align-items:center; gap:8px; padding:32px 14px 12px; background:linear-gradient(transparent,#050917ed); font-size:13px; }
+      .project-video-trigger svg { width:15px; fill:var(--accent); }
+      .project-video-trigger:hover span { color:var(--accent); }
+      .quest-info { padding:16px 22px 10px; }
+      .quest-meta { display:flex; align-items:center; gap:10px; color:var(--accent); font:700 12px/1.5 var(--body); letter-spacing:.05em; }
+      .quest-meta b { padding-right:10px; border-right:1px solid var(--line); font:10px/1.4 var(--pixel); }
+      .quest h3 { margin:9px 0 6px; font:clamp(16px,2cqi,21px)/1.45 var(--pixel); }
+      .quest p { margin:0; color:#c5d3e9; }
+      .quest-info p { font-size:14px; line-height:1.65; }
+      .mission-links { display:flex; align-items:center; flex-wrap:wrap; gap:2px 18px; margin-top:6px; }
+      .mission-links a,.process a,.quest-fold,.quest-toggle { display:inline-flex; align-items:center; min-height:44px; padding:0; border:0; background:none; color:#c5d3e9; font:700 13px/1.45 var(--body); cursor:pointer; }
+      .mission-links a[href*="itch.io"],.process a,.quest-fold,.quest-toggle { color:var(--accent); }
+      .quest-toggle { gap:8px; margin-left:auto; }
+      .quest-toggle svg { width:16px; fill:none; stroke:currentColor; stroke-width:2; transition:transform .2s; }
+      .quest-toggle[aria-expanded="true"] svg { transform:rotate(180deg); }
+      .quest a:hover,.quest-toggle:hover,.quest-fold:hover,.demo-header a:hover { text-decoration:underline; text-underline-offset:4px; color:white; }
+      #project :focus-visible { outline:2px solid var(--sun); outline-offset:2px; }
+      #project .project-video-trigger:focus-visible { outline-offset:-3px; }
+      .quest-details { padding:clamp(16px,3cqi,32px) clamp(16px,3cqi,32px) 10px; border-top:1px solid var(--line); background:#0c1631; overflow-wrap:anywhere; font-size:15px; }
+      .quest-details > p,.process { max-width:82ch; margin-inline:auto; }
+      .quest-details > h4 { text-align:center; }
+      .quest-fold { display:flex; margin:12px auto 0; gap:8px; }
+      .quest-fold::after { content:"↑"; }
+      .quest h4 { margin:0 auto 12px; font-size:1.2rem; line-height:1.45; }
+      .process { margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--line); }
+      .process-steps { padding:0; margin:0; list-style:none; counter-reset:step; }
+      .process-steps > li { counter-increment:step; margin-top:20px; }
+      .process h5 { display:flex; align-items:baseline; gap:12px; margin:0 0 8px; font-size:1rem; color:var(--sun); }
+      .process h5::before { content:counter(step,decimal-leading-zero); font:10px var(--pixel); }
+      .process blockquote,.prompt { padding:14px 18px; background:#132447; border-left:3px solid var(--mint); margin:12px 0 4px; }
+      .process strong { display:block; margin-bottom:6px; color:var(--mint); font-size:13px; }
+      .prompt { margin-bottom:12px; }
+      .prompt ol { margin:0; padding-left:1.35em; }
+      .prompt li + li,.process p + p { margin-top:8px; }
+      .process a { margin-right:16px; }
+      .project-showcase { max-width:680px; margin:20px auto 26px; border:1px solid var(--line); background:#0b1530; }
+      .project-showcase img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; background:#050917; }
       .project-showcase figcaption { padding:9px 12px; border-top:1px solid var(--line); color:var(--muted); font:12px/1.5 var(--mono); }
-      .project-showcase figcaption a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
-      .project-showcase figcaption a:hover { color:var(--mint); }
+      .demo-dialog { width:min(92vw,940px); max-height:95dvh; padding:0; background:#050917; color:var(--text); border:1px solid var(--line); }
+      .demo-dialog::backdrop { background:rgba(2,5,15,.88); }
+      body:has(.demo-dialog[open]) { overflow:hidden; }
+      .demo-header { display:flex; align-items:center; gap:12px; padding-left:14px; background:var(--panel); font-size:14px; }
+      .demo-header a { margin-left:auto; color:var(--mint); font-size:12px; }
+      .demo-header button { width:44px; height:44px; padding:0; border:0; background:none; color:inherit; cursor:pointer; font-size:24px; }
+      .demo-dialog iframe { display:block; width:100%; aspect-ratio:16/9; max-height:80dvh; border:0; }
+      @container (max-width:600px) {
+        .quest-overview { grid-template-columns:minmax(0,1fr); }
+        .project-video-trigger { min-height:0; height:clamp(116px,42cqi,190px); }
+        .quest-info { padding:14px 14px 8px; }
+        .mission-links { column-gap:12px; }
+        .project-highlights { grid-template-columns:1fr; }
+        .jam-strip-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      }
+      @container (max-width:340px) {
+        .mission-links { column-gap:9px; }
+        .mission-links a,.quest-toggle { font-size:12px; }
+        .quest-toggle { gap:3px; }
+      }
       .valley-gallery { position:relative; isolation:isolate; }
       .valley-gallery::before,.valley-gallery::after { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; border:1px solid #496ba9; background:#101e42; transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s; }
       .valley-gallery::before { transform:translate(5px,5px); }
@@ -149,11 +187,7 @@
       .gallery-thumb:hover { transform:translateY(-4px) rotate(0); border-color:var(--sun); }
       .gallery-thumb:focus-visible { z-index:2; outline:2px solid var(--sun); outline-offset:2px; transform:translateY(-4px) rotate(0); }
       .project-showcase .gallery-thumb img { width:100%; height:100%; aspect-ratio:auto; object-fit:cover; }
-      .valley-video figcaption { display:flex; align-items:center; min-height:58px; }
       @container (max-width:340px) { .valley-gallery .gallery-caption { flex-wrap:wrap; } .gallery-stack { width:100%; justify-content:flex-start; } }
-      @container (max-width:600px) { .project-media-grid { grid-template-columns:minmax(0,1fr); } }
-      .quest p { max-width:760px; margin:17px 0 0; color:#c5d3e9; }
-      .project-status { display:inline-flex; margin:14px 0 0; padding:6px 9px; border:1px solid var(--mint); color:var(--mint); background:#0b1530; font:700 11px/1.5 var(--body); letter-spacing:.04em; }
       .project-highlights { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:21px 0 0; padding:0; list-style:none; }
       .project-highlights li { padding:13px; border-left:2px solid var(--mint); background:rgba(7,12,31,.45); }
       .project-highlights strong { display:block; margin-bottom:4px; color:var(--text); font-size:14px; line-height:1.5; }
@@ -165,17 +199,6 @@
       .tag-list { display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none; }
       .tag { padding:4px 8px; border:1px solid #41619c; color:#b8c9e7; background:#0b1530; font:11px/1.5 var(--mono); white-space:nowrap; }
       @container (max-width:440px) { .tech-group { grid-template-columns:minmax(0,1fr); gap:4px; } }
-      .mission-links { display:flex; flex-wrap:wrap; gap:12px; margin-top:25px; }
-      .mission-links a { padding:10px 12px; border:1px solid var(--line); color:var(--text); background:#0b1530; font:700 12px/1.6 var(--body); transition:background .16s,border-color .16s; }
-      .mission-links a:first-child { border-color:var(--mint); color:var(--mint); }
-      .mission-links a:hover, .mission-links a:focus-visible { border-color:var(--sun); background:var(--panel-2); outline:none; }
-
-      .quest.is-jam { border-color:#6b5a2e; }
-      .quest.is-jam .quest-id { color:var(--sun); }
-      .quest.is-jam .quest-id small { color:#b09a68; }
-      .quest-jam-tag { display:inline-block; margin-left:10px; padding:3px 7px; border:1px solid var(--sun); color:var(--sun); background:#0b1530; font:700 10px/1.5 var(--body); letter-spacing:.04em; vertical-align:middle; }
-      .project-status.is-jam { border-color:var(--sun); color:var(--sun); }
-      .jam-video { margin-top:19px; }
       .jam-strip-gallery { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:19px; }
       .jam-shot { position:relative; margin:0; overflow:hidden; border:1px solid var(--line); background:#050917; }
       .jam-shot img { display:block; width:100%; height:auto; aspect-ratio:9 / 16; object-fit:cover; transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s; }
@@ -240,8 +263,8 @@
 
       @media (max-width:900px) { .shell { grid-template-columns:minmax(0,1fr); } .sidebar { position:relative; min-width:0; height:auto; padding:16px; border-right:0; border-bottom:2px solid var(--line); } .brand { padding:5px 6px 17px; } .profile-card,.sidebar-foot,.menu-label { display:none; } .nav-list { display:flex; overflow-x:auto; gap:3px; padding-bottom:3px; scrollbar-width:thin; } .nav-link { white-space:nowrap; border-left:0; border-bottom:3px solid transparent; padding:10px 11px; } .nav-link.active:after { right:8px; top:6px; } .nav-link:hover,.nav-link:focus-visible,.nav-link.active { border-left-color:transparent; border-bottom-color:var(--mint); } .main { padding-top:27px; } .topbar { margin-bottom:30px; } .hero { grid-template-columns:1fr; min-height:0; padding:24px 0 58px; } .player-card { max-width:460px; justify-self:start; } }
       @media (max-width:760px) { .contact-head { align-items:flex-start; flex-direction:column; } .contact-layout { grid-template-columns:1fr; } }
-      @media (max-width:620px) { .main { padding-inline:18px; } .topbar { font-size:10px; } .build { display:none; } .hero { padding-bottom:43px; } .hero-name { margin-bottom:8px; font-size:clamp(2.55rem,12vw,3.55rem); } .hero-role-line { gap:8px 14px; } .hero-unity { font-size:clamp(2.25rem,11vw,3.25rem); } .hero-role { font-size:clamp(1.65rem,8vw,2.35rem); } .button { width:100%; } .section-title { font-size:1.08rem; } .section-title em { display:none; } section { padding:48px 0; } .quest { grid-template-columns:minmax(0,1fr); gap:13px; padding:19px; } .project-highlights { grid-template-columns:1fr; } .skill-grid,.about-grid { grid-template-columns:1fr; } .contact-head { padding:21px 19px 18px; } .contact-layout { padding:14px; } .email-link { grid-template-columns:92px minmax(0,1fr) auto; gap:10px; padding:12px; } .contact-method { min-height:104px; padding:14px; } .data-row { grid-template-columns:1fr; gap:6px; } .mission-links a { width:100%; text-align:center; } .jam-strip-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } footer { flex-direction:column; align-items:flex-start; text-align:left; } }
-      @media (max-width:440px) { .contact-methods { grid-template-columns:1fr; } .contact-method.phone { grid-column:auto; } .email-link { grid-template-columns:1fr auto; } .email-provider { grid-column:1 / -1; } .email-link .copy-action { grid-column:2; grid-row:1 / span 2; align-self:center; } .copy-feedback { right:18px; bottom:18px; } .jam-strip-gallery { gap:6px; } .jam-shot figcaption { font-size:8px; } }
+      @media (max-width:620px) { .main { padding-inline:18px; } .topbar { font-size:10px; } .build { display:none; } .hero { padding-bottom:43px; } .hero-name { margin-bottom:8px; font-size:clamp(2.55rem,12vw,3.55rem); } .hero-role-line { gap:8px 14px; } .hero-unity { font-size:clamp(2.25rem,11vw,3.25rem); } .hero-role { font-size:clamp(1.65rem,8vw,2.35rem); } .button { width:100%; } .section-title { font-size:1.08rem; } .section-title em { display:none; } section { padding:48px 0; } .skill-grid,.about-grid { grid-template-columns:1fr; } .contact-head { padding:21px 19px 18px; } .contact-layout { padding:14px; } .email-link { grid-template-columns:92px minmax(0,1fr) auto; gap:10px; padding:12px; } .contact-method { min-height:104px; padding:14px; } .data-row { grid-template-columns:1fr; gap:6px; } footer { flex-direction:column; align-items:flex-start; text-align:left; } }
+      @media (max-width:440px) { .contact-methods { grid-template-columns:1fr; } .contact-method.phone { grid-column:auto; } .email-link { grid-template-columns:1fr auto; } .email-provider { grid-column:1 / -1; } .email-link .copy-action { grid-column:2; grid-row:1 / span 2; align-self:center; } .copy-feedback { right:18px; bottom:18px; } .jam-shot figcaption { font-size:10px; } }
       @media (prefers-reduced-motion:reduce) { *,*:before,*:after { scroll-behavior:auto!important; transition:none!important; animation:none!important; } .loading-screen { transition:none; } .reveal { opacity:1; transform:none; } }
     </style>
   </head>
@@ -297,98 +320,80 @@
 
         <section id="project" aria-labelledby="project-title">
           <p class="section-kicker" data-i18n="projectKicker">MAIN QUEST</p><h2 class="section-title" id="project-title"><span data-i18n="projectTitle">主线项目</span> <em>01–03 / MAIN QUESTS</em></h2>
-          <article class="quest">
-            <div class="quest-id">MISSION<br>01<small>UNITY 6<br>PERSONAL</small></div>
-            <div>
-              <h3>Rocket Boost</h3>
-              <div class="project-media-grid">
-                <figure class="project-showcase">
-                  <img src="assets/rocket-boost-gameplay.png" alt="Rocket Boost 游戏中，火箭在太空基地关卡中飞行" data-i18n-alt="projectImageAlt" loading="lazy">
-                  <figcaption data-i18n="projectCaption">游戏画面</figcaption>
-                </figure>
-                <figure class="project-showcase">
-                  <button class="project-video-trigger has-cover" type="button" data-bvid="BV1LJeG6mEmC" aria-label="在页面播放 Rocket Boost 演示视频" data-i18n-aria="projectVideoActionAria">
-                    <img src="assets/rocket-boost-gameplay.png" alt="" loading="lazy">
-                    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 11v26l22-13z"/></svg>
-                    <small>BILIBILI</small>
-                    <strong data-i18n="projectVideoAction">观看演示</strong>
+          <article class="quest is-jam" aria-labelledby="jam-title">
+            <div class="quest-overview">
+              <button class="project-video-trigger" type="button" data-bvid="BV1YFW16VEkZ" aria-haspopup="dialog" aria-label="在页面播放 Lucky Break 演示视频" data-i18n-aria="jamVideoAria">
+                <img src="assets/lucky-break-key-art.jpg" alt="" loading="lazy">
+                <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z"/></svg><strong data-i18n="projectVideoAction">观看演示</strong></span>
+              </button>
+              <div class="quest-info">
+                <div class="quest-meta"><b>01</b><span data-i18n="jamTag">GAME JAM 2026 · 程序负责人</span></div>
+                <h3 id="jam-title">Lucky Break</h3>
+                <p data-i18n="jamBrief">竖屏弹球解谜，三座矿洞共九关。负责回合流程、弹球物理与 Android 交付。</p>
+                <div class="mission-links">
+                  <a href="https://github.com/fan047/jamgame2D" target="_blank" rel="noreferrer" data-i18n="jamCodeLink">查看代码 ↗</a>
+                  <button class="quest-toggle" type="button" aria-controls="jam-details" aria-expanded="false">
+                    <span data-i18n="jamMore">提示词与开发复盘</span>
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
                   </button>
-                  <figcaption><a href="https://www.bilibili.com/video/BV1LJeG6mEmC/" target="_blank" rel="noreferrer" data-i18n="projectVideoCaption">演示视频 · B 站 ↗</a></figcaption>
-                </figure>
+                </div>
               </div>
-              <p data-i18n="projectDescription">一款 3D 太空飞行闯关游戏。独立完成物理飞行控制、Input System 输入、碰撞结算、动态障碍与关卡流程，构建从起飞到抵达终点的连续游戏循环。</p>
-              <div class="tech-stack" aria-label="项目应用技术" data-i18n-aria="stackAria">
-                <strong class="tech-heading" data-i18n="techHeading">应用技术</strong>
-                <div class="tech-group"><span class="tech-group-label" data-i18n="techEngine">引擎与语言</span><ul class="tag-list"><li class="tag">Unity 6</li><li class="tag">C#</li><li class="tag">URP</li></ul></div>
-                <div class="tech-group"><span class="tech-group-label" data-i18n="techGameplay">交互与玩法</span><ul class="tag-list"><li class="tag">Input System</li><li class="tag">Rigidbody</li></ul></div>
-                <div class="tech-group"><span class="tech-group-label" data-i18n="techVisual">关卡与表现</span><ul class="tag-list"><li class="tag">Cinemachine</li></ul></div>
-              </div>
-              <div class="mission-links"><a href="https://fan047.itch.io/rocket-boost" target="_blank" rel="noreferrer" data-i18n="playLink">▸ 点击即玩</a><a href="https://github.com/fan047/Rocket-Boost" target="_blank" rel="noreferrer" data-i18n="codeLink">查看代码 ↗</a></div>
             </div>
-          </article>
-          <article class="quest is-complete">
-            <div class="quest-id">MISSION<br>02<small>UNITY 6<br>COMPLETE</small></div>
-            <div>
-              <h3>Valley Void</h3>
-              <p class="project-status" role="status" aria-atomic="true" data-i18n="valleyVoidStatus">已完成 · 可在线试玩</p>
-              <div class="project-media-grid">
-                <figure class="project-showcase valley-gallery">
-                  <img class="gallery-feature" src="assets/valley-void-title-screen.png" width="1192" height="726" alt="Valley Void 标题画面：陨石背景、游戏标题与开始和退出按钮" data-i18n-alt="valleyVoidTitleImageAlt" loading="lazy">
-                  <figcaption class="gallery-caption">
-                    <span class="gallery-label"><span data-i18n="valleyVoidImageCaption">游戏画面</span><small class="gallery-counter" aria-live="polite">01 / 03</small></span>
-                    <span class="gallery-stack" role="group" aria-label="切换 Valley Void 游戏画面" data-i18n-aria="valleyVoidGalleryAria">
-                      <button class="gallery-thumb" type="button" data-src="assets/valley-void-title-screen.png" data-alt-key="valleyVoidTitleImageAlt" aria-pressed="true" aria-label="显示标题画面" data-i18n-aria="valleyVoidTitleThumbAria"><img src="assets/valley-void-title-screen.png" alt="" loading="lazy"></button>
-                      <button class="gallery-thumb" type="button" data-src="assets/valley-void-editor.png" data-alt-key="valleyVoidImageAlt" aria-pressed="false" aria-label="显示战斗画面" data-i18n-aria="valleyVoidBattleThumbAria"><img src="assets/valley-void-editor.png" alt="" loading="lazy"></button>
-                      <button class="gallery-thumb" type="button" data-src="assets/valley-void-pause-menu.png" data-alt-key="valleyVoidPauseImageAlt" aria-pressed="false" aria-label="显示暂停画面" data-i18n-aria="valleyVoidPauseThumbAria"><img src="assets/valley-void-pause-menu.png" alt="" loading="lazy"></button>
-                    </span>
-                  </figcaption>
-                </figure>
-                <figure class="project-showcase valley-video">
-                  <button class="project-video-trigger has-cover" type="button" data-bvid="BV1i7Jk68E74" aria-label="在页面播放 Valley Void 完整演示视频" data-i18n-aria="valleyVoidVideoAria">
-                    <img src="assets/valley-void-poster.jpg" alt="" loading="lazy">
-                    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 11v26l22-13z"/></svg>
-                    <small>BILIBILI</small>
-                    <strong data-i18n="projectVideoAction">观看演示</strong>
-                  </button>
-                  <figcaption><a href="https://www.bilibili.com/video/BV1i7Jk68E74/" target="_blank" rel="noreferrer" data-i18n="valleyVoidCaption">完整演示视频 · B 站 ↗</a></figcaption>
-                </figure>
+            <div class="quest-details" id="jam-details" hidden>
+              <div class="process">
+                <h4 data-i18n="processTitle">矿洞边框、方块预告与发球误触</h4>
+                <p data-i18n="processBrief">“去掉边框、让底部石头藏在装饰物后面、融入场景。” 这条反馈里有两个问题。矿洞边缘怎么画？玩家怎么提前看见下一排方块，又能判断球会在哪里反弹？</p>
+                <ol class="process-steps">
+                  <li>
+                    <h5 data-i18n="artTitle">约束生成范围</h5>
+                    <p data-i18n="artText">把九块同屏截图和 19 张素材总览交给 image_gen。第一版要求保留构图，连突兀的矩形亮框也保留了。修订时把可改范围缩到边缘，锁定方块、数字、发射器和危险线，用断续的暗色岩壁取代亮框。生成图只用于美术对照。</p>
+                    <blockquote>
+                      <strong data-i18n="artLabel">初稿与修订 · 两次提示词原文节选</strong>
+                      <p lang="en">Keep the exact composition of the first input: rectangular mine frame…</p>
+                      <p lang="en">Edit ONLY the decorative perimeter border of this portrait pixel-art game design mockup.</p>
+                    </blockquote>
+                    <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/中期版/视觉重设计/生成记录.md" target="_blank" rel="noreferrer" data-i18n="artSource">查看完整提示词 ↗</a>
+                  </li>
+                  <li>
+                    <h5 data-i18n="inputTitle">复测发现点「开始」就发球</h5>
+                    <div class="prompt">
+                      <strong data-i18n="inputLabel">调试提示词 · 依据构建 20 记录复原</strong>
+                      <p data-i18n="inputPrompt">按住「开始」进入瞄准，检查同一次按下是否被新启用的输入映射再次消费。启用瞄准、召回和暂停时先读取按键状态，已按住的键等松开再响应。请补回归测试，分别验证长按、松开、再次按下。</p>
+                    </div>
+                    <p data-i18n="inputResult">StartClickInputTests 验证了修复。按住「开始」时场上球数保持为 0，松开后再按才正常发射。</p>
+                    <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/中期版/构建20交付说明.md" target="_blank" rel="noreferrer" data-i18n="inputSource">构建 20 复测 ↗</a>
+                  </li>
+                  <li>
+                    <h5 data-i18n="buildTitle">把“藏在后面”拆成可测试的规则</h5>
+                    <p data-i18n="buildText">Locus 的第一版在底部加了一堵深色墙，连原有的岩石轮廓也盖住了。修订时把画面遮挡、下一排预告和物理边界分开处理。</p>
+                    <div class="prompt">
+                      <strong data-i18n="promptLabel">开发提示词 · 依据修改计划和构建记录复原</strong>
+                      <ol>
+                        <li data-i18n="promptOne">只从现有背景原位提取岩石和水晶，其余像素透明。把它们放在方块前、UI 后。保留 y = 0 的反弹面，不加碰撞体。</li>
+                        <li data-i18n="promptTwo">只读预览下一排，列位与宽度对齐棋盘，不推进关卡游标。预告不显示数字，不参与物理。升排时从预告原位接手，到第 0 行再显示数字。</li>
+                        <li data-i18n="promptThree">先把前景叠回背景逐像素比对，再冻结交接首帧检查位置。最后清空棋盘实射，确认球仍在原底边反弹。</li>
+                      </ol>
+                    </div>
+                    <p data-i18n="buildResult">构建 22 用 TryPeekIncomingRow 只读获取下一排。前景叠回原图后像素差异为 0，三个方块在交接首帧都从 y = −0.55 起步。空场实射时球心最低到 y = 0.12，恰好等于球半径。</p>
+                    <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/中期版/待上场区与原生前景修改计划.md" target="_blank" rel="noreferrer" data-i18n="planSource">修改计划 ↗</a>
+                    <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/中期版/构建22交付说明.md" target="_blank" rel="noreferrer" data-i18n="buildSource">构建 22 验收 ↗</a>
+                  </li>
+                  <li>
+                    <h5 data-i18n="rcTitle">用回归测试找出换图后的偏差</h5>
+                    <p data-i18n="rcText">Android RC1 首轮 PlayMode 通过 102/115。其中一项报告前景红色通道偏差。第 1–3 关换了背景，前景仍沿用旧图颜色。给生成脚本加上 --preserve-alpha，保留验收过的遮罩，从新背景重新取色。</p>
+                    <p data-i18n="rcResult">逐项修复 13 个失败用例后，原断言全部保留。EditMode 144/144、PlayMode 115/115 通过，产出 Android ARM64 测试包。真机九关联测与帧率测量仍待验证。</p>
+                    <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/最终版/RC1构建记录.md" target="_blank" rel="noreferrer" data-i18n="rcSource">RC1 构建记录 ↗</a>
+                  </li>
+                </ol>
               </div>
-              <p data-i18n="valleyVoidDescription">独立开发的 3D 飞行射击游戏。实现飞行、瞄准、敌机波次与计分；支持双发激光和光束激光切换，并用 MVC 分层组织输入、武器状态与热键栏反馈。现已完成并开放试玩。</p>
-              <ul class="project-highlights" aria-label="已实现功能" data-i18n-aria="valleyVoidHighlightsAria">
-                <li><strong data-i18n="valleyVoidControlTitle">双武器 · MVC</strong><span data-i18n="valleyVoidControlBody">1/2 键切换双发与光束激光；Model 管理状态，Controller 处理输入，View 响应事件刷新武器栏。</span></li>
-                <li><strong data-i18n="valleyVoidWavesTitle">敌机波次</strong><span data-i18n="valleyVoidWavesBody">Timeline 与 Signal 编排出场，按类型从对象池复用敌机。</span></li>
-                <li><strong data-i18n="valleyVoidFeedbackTitle">战斗反馈</strong><span data-i18n="valleyVoidFeedbackBody">命中、击毁与计分，以及暂停、胜利和失败结算。</span></li>
-              </ul>
-              <div class="tech-stack" aria-label="项目应用技术" data-i18n-aria="stackAria">
-                <strong class="tech-heading" data-i18n="techHeading">应用技术</strong>
-                <div class="tech-group"><span class="tech-group-label" data-i18n="techEngine">引擎与语言</span><ul class="tag-list"><li class="tag">Unity 6</li><li class="tag">C#</li><li class="tag">URP</li></ul></div>
-                <div class="tech-group"><span class="tech-group-label" data-i18n="techGameplay">交互与玩法</span><ul class="tag-list"><li class="tag">Input System</li><li class="tag">MVC</li><li class="tag">Object Pool</li><li class="tag">ScriptableObject</li></ul></div>
-                <div class="tech-group"><span class="tech-group-label" data-i18n="techVisual">关卡与表现</span><ul class="tag-list"><li class="tag">Timeline / Signal</li><li class="tag">LineRenderer</li><li class="tag">uGUI</li></ul></div>
-              </div>
-              <div class="mission-links"><a href="https://fan047.itch.io/valley-void" target="_blank" rel="noreferrer" data-i18n="playLink">▸ 点击即玩</a><a href="https://github.com/fan047/Valley-Void" target="_blank" rel="noreferrer" data-i18n="valleyVoidCodeLink">查看代码 ↗</a></div>
-            </div>
-          </article>
-          <article class="quest is-jam">
-            <div class="quest-id">MISSION<br>03<small>UNITY 6<br>GAME JAM</small></div>
-            <div>
-              <h3>Lucky Break <span class="quest-jam-tag" data-i18n="jamTag">GAME JAM 2026 · 程序负责人</span></h3>
-              <p class="project-status is-jam" role="status" aria-atomic="true" data-i18n="jamStatus">Game Jam 参赛作品 · 已完成</p>
+              <h4 data-i18n="gameOverview">玩法与技术实现</h4>
+              <p data-i18n="jamDescription">一款竖屏 2D 弹球解谜游戏：从矿洞顶部发射小球，借岩壁反弹击碎方块，击碎青色水晶推进关卡，收集橙色奖励让下一关球更多。九关分为三组矿洞，团队参赛，我担任程序负责人。</p>
               <div class="jam-strip-gallery" role="group" aria-label="Lucky Break 游戏画面" data-i18n-aria="jamGalleryAria">
                 <figure class="jam-shot"><img src="assets/lucky-break-key-art.jpg" width="720" height="1276" alt="Lucky Break 标题键图：橙金色水晶与弹球，紫蓝色矿洞背景" data-i18n-alt="jamKeyArtAlt" loading="lazy"><figcaption data-i18n="jamShotTitle">标题键图</figcaption></figure>
                 <figure class="jam-shot"><img src="assets/lucky-break-group1.jpg" width="480" height="853" alt="Lucky Break 青晶矿洞第 1 关：灰蓝岩块、青色水晶与橙色奖励块" data-i18n-alt="jamGroup1Alt" loading="lazy"><figcaption data-i18n="jamGroup1">青晶矿洞 · 1–3 关</figcaption></figure>
                 <figure class="jam-shot"><img src="assets/lucky-break-group2.jpg" width="480" height="853" alt="Lucky Break 紫晶矿洞第 4 关：紫色方块与紫水晶" data-i18n-alt="jamGroup2Alt" loading="lazy"><figcaption data-i18n="jamGroup2">紫晶矿洞 · 4–6 关</figcaption></figure>
                 <figure class="jam-shot"><img src="assets/lucky-break-group3.jpg" width="480" height="853" alt="Lucky Break 玫红金晶矿洞第 7 关：玫红岩壁与金色水晶" data-i18n-alt="jamGroup3Alt" loading="lazy"><figcaption data-i18n="jamGroup3">玫红金晶 · 7–9 关</figcaption></figure>
               </div>
-              <figure class="project-showcase jam-video">
-                <button class="project-video-trigger has-cover" type="button" data-bvid="BV1YFW16VEkZ" aria-label="在页面播放 Lucky Break 演示视频" data-i18n-aria="jamVideoAria">
-                  <img src="assets/lucky-break-key-art.jpg" alt="" loading="lazy">
-                  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 11v26l22-13z"/></svg>
-                  <small>BILIBILI</small>
-                  <strong data-i18n="projectVideoAction">观看演示</strong>
-                </button>
-                <figcaption><a href="https://www.bilibili.com/video/BV1YFW16VEkZ" target="_blank" rel="noreferrer" data-i18n="projectVideoCaption">演示视频 · B 站 ↗</a></figcaption>
-              </figure>
-              <p data-i18n="jamDescription">一款竖屏 2D 弹球解谜游戏：从矿洞顶部发射小球，借岩壁反弹击碎方块，击碎青色水晶推进关卡，收集橙色奖励让下一关球更多。九关分为三组矿洞，团队参赛，我担任程序负责人。</p>
               <ul class="project-highlights" aria-label="Lucky Break 技术要点" data-i18n-aria="jamHighlightsAria">
                 <li><strong data-i18n="jamStateTitle">状态机与流程</strong><span data-i18n="jamStateBody">有限状态机驱动瞄准、发射、回收与结算；命令队列统一暂停、重试和切关，输入代际与会话 ID 校验隔离旧回合回调。</span></li>
                 <li><strong data-i18n="jamPhysicsTitle">物理与表现</strong><span data-i18n="jamPhysicsBody">Rigidbody2D 连续碰撞实现无重力弹球，CircleCast 预测首次反弹；同轮球速线性升至 2 倍，World Space uGUI/TMP 适配竖屏。</span></li>
@@ -400,9 +405,98 @@
                 <div class="tech-group"><span class="tech-group-label" data-i18n="techGameplay">交互与玩法</span><ul class="tag-list"><li class="tag">Rigidbody2D</li><li class="tag">Input System</li><li class="tag">FSM</li></ul></div>
                 <div class="tech-group"><span class="tech-group-label" data-i18n="jamTechVisual">表现与工程</span><ul class="tag-list"><li class="tag">uGUI / TMP</li><li class="tag">JSON Config</li><li class="tag">EditMode / PlayMode</li><li class="tag">IL2CPP / ARM64</li></ul></div>
               </div>
-              <div class="mission-links"><a href="https://github.com/fan047/jamgame2D" target="_blank" rel="noreferrer" data-i18n="jamCodeLink">查看代码 ↗</a></div>
+              <button class="quest-fold" type="button" data-i18n="foldProject">收起详情</button>
             </div>
           </article>
+          <article class="quest" aria-labelledby="valley-title">
+            <div class="quest-overview">
+              <button class="project-video-trigger" type="button" data-bvid="BV1i7Jk68E74" aria-haspopup="dialog" aria-label="在页面播放 Valley Void 演示视频" data-i18n-aria="valleyVoidVideoAria">
+                <img src="assets/valley-void-poster.jpg" alt="" loading="lazy">
+                <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z"/></svg><strong data-i18n="projectVideoAction">观看演示</strong></span>
+              </button>
+              <div class="quest-info">
+                <div class="quest-meta"><b>02</b><span data-i18n="valleyMeta">个人开发 · 3D 飞行射击</span></div>
+                <h3 id="valley-title">Valley Void</h3>
+                <p data-i18n="valleyBrief">驾驶战机穿越峡谷，切换两种激光迎击敌机。用 MVC 管理武器栏，用对象池复用敌机。</p>
+                <div class="mission-links">
+                  <a href="https://fan047.itch.io/valley-void" target="_blank" rel="noreferrer" data-i18n="playLink">▸ 点击即玩</a>
+                  <a href="https://github.com/fan047/Valley-Void" target="_blank" rel="noreferrer" data-i18n="valleyVoidCodeLink">查看代码 ↗</a>
+                  <button class="quest-toggle" type="button" aria-controls="valley-details" aria-expanded="false">
+                    <span data-i18n="moreProject">项目详情</span>
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="quest-details" id="valley-details" hidden>
+              <p data-i18n="valleyVoidDescription">独立开发的 3D 飞行射击游戏。实现飞行、瞄准、敌机波次与计分；支持双发激光和光束激光切换，并用 MVC 分层组织输入、武器状态与热键栏反馈。现已完成并开放试玩。</p>
+              <figure class="project-showcase valley-gallery">
+                <img class="gallery-feature" src="assets/valley-void-title-screen.png" width="1192" height="726" alt="Valley Void 标题画面：陨石背景、游戏标题与开始和退出按钮" data-i18n-alt="valleyVoidTitleImageAlt" loading="lazy">
+                <figcaption class="gallery-caption">
+                  <span class="gallery-label"><span data-i18n="valleyVoidImageCaption">游戏画面</span><small class="gallery-counter" aria-live="polite">01 / 03</small></span>
+                  <span class="gallery-stack" role="group" aria-label="切换 Valley Void 游戏画面" data-i18n-aria="valleyVoidGalleryAria">
+                    <button class="gallery-thumb" type="button" data-src="assets/valley-void-title-screen.png" data-alt-key="valleyVoidTitleImageAlt" aria-pressed="true" aria-label="显示标题画面" data-i18n-aria="valleyVoidTitleThumbAria"><img src="assets/valley-void-title-screen.png" alt="" loading="lazy"></button>
+                    <button class="gallery-thumb" type="button" data-src="assets/valley-void-editor.png" data-alt-key="valleyVoidImageAlt" aria-pressed="false" aria-label="显示战斗画面" data-i18n-aria="valleyVoidBattleThumbAria"><img src="assets/valley-void-editor.png" alt="" loading="lazy"></button>
+                    <button class="gallery-thumb" type="button" data-src="assets/valley-void-pause-menu.png" data-alt-key="valleyVoidPauseImageAlt" aria-pressed="false" aria-label="显示暂停画面" data-i18n-aria="valleyVoidPauseThumbAria"><img src="assets/valley-void-pause-menu.png" alt="" loading="lazy"></button>
+                  </span>
+                </figcaption>
+              </figure>
+              <ul class="project-highlights" aria-label="已实现功能" data-i18n-aria="valleyVoidHighlightsAria">
+                <li><strong data-i18n="valleyVoidControlTitle">双武器 · MVC</strong><span data-i18n="valleyVoidControlBody">1/2 键切换双发与光束激光；Model 管理状态，Controller 处理输入，View 响应事件刷新武器栏。</span></li>
+                <li><strong data-i18n="valleyVoidWavesTitle">敌机波次</strong><span data-i18n="valleyVoidWavesBody">Timeline 与 Signal 编排出场，按类型从对象池复用敌机。</span></li>
+                <li><strong data-i18n="valleyVoidFeedbackTitle">战斗反馈</strong><span data-i18n="valleyVoidFeedbackBody">命中、击毁与计分，以及暂停、胜利和失败结算。</span></li>
+              </ul>
+              <div class="tech-stack" aria-label="项目应用技术" data-i18n-aria="stackAria">
+                <strong class="tech-heading" data-i18n="techHeading">应用技术</strong>
+                <div class="tech-group"><span class="tech-group-label" data-i18n="techEngine">引擎与语言</span><ul class="tag-list"><li class="tag">Unity 6</li><li class="tag">C#</li><li class="tag">URP</li></ul></div>
+                <div class="tech-group"><span class="tech-group-label" data-i18n="techGameplay">交互与玩法</span><ul class="tag-list"><li class="tag">Input System</li><li class="tag">MVC</li><li class="tag">Object Pool</li><li class="tag">ScriptableObject</li></ul></div>
+                <div class="tech-group"><span class="tech-group-label" data-i18n="techVisual">关卡与表现</span><ul class="tag-list"><li class="tag">Timeline / Signal</li><li class="tag">LineRenderer</li><li class="tag">uGUI</li></ul></div>
+              </div>
+              <button class="quest-fold" type="button" data-i18n="foldProject">收起详情</button>
+            </div>
+          </article>
+          <article class="quest" aria-labelledby="rocket-title">
+            <div class="quest-overview">
+              <button class="project-video-trigger" type="button" data-bvid="BV1LJeG6mEmC" aria-haspopup="dialog" aria-label="在页面播放 Rocket Boost 演示视频" data-i18n-aria="projectVideoActionAria">
+                <img src="assets/rocket-boost-gameplay.png" alt="" loading="lazy">
+                <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z"/></svg><strong data-i18n="projectVideoAction">观看演示</strong></span>
+              </button>
+              <div class="quest-info">
+                <div class="quest-meta"><b>03</b><span data-i18n="rocketMeta">个人开发 · 3D 飞行闯关</span></div>
+                <h3 id="rocket-title">Rocket Boost</h3>
+                <p data-i18n="rocketBrief">控制火箭推力与旋转，避开移动障碍，降落到终点平台。独立实现飞行手感、碰撞判定与关卡切换。</p>
+                <div class="mission-links">
+                  <a href="https://fan047.itch.io/rocket-boost" target="_blank" rel="noreferrer" data-i18n="playLink">▸ 点击即玩</a>
+                  <a href="https://github.com/fan047/Rocket-Boost" target="_blank" rel="noreferrer" data-i18n="codeLink">查看代码 ↗</a>
+                  <button class="quest-toggle" type="button" aria-controls="rocket-details" aria-expanded="false">
+                    <span data-i18n="moreProject">项目详情</span>
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="quest-details" id="rocket-details" hidden>
+              <p data-i18n="projectDescription">一款 3D 太空飞行闯关游戏。独立完成物理飞行控制、Input System 输入、碰撞结算、动态障碍与关卡流程，构建从起飞到抵达终点的连续游戏循环。</p>
+              <figure class="project-showcase">
+                <img src="assets/rocket-boost-gameplay.png" alt="Rocket Boost 游戏中，火箭在太空基地关卡中飞行" data-i18n-alt="projectImageAlt" loading="lazy">
+                <figcaption data-i18n="projectCaption">游戏画面</figcaption>
+              </figure>
+              <div class="tech-stack" aria-label="项目应用技术" data-i18n-aria="stackAria">
+                <strong class="tech-heading" data-i18n="techHeading">应用技术</strong>
+                <div class="tech-group"><span class="tech-group-label" data-i18n="techEngine">引擎与语言</span><ul class="tag-list"><li class="tag">Unity 6</li><li class="tag">C#</li><li class="tag">URP</li></ul></div>
+                <div class="tech-group"><span class="tech-group-label" data-i18n="techGameplay">交互与玩法</span><ul class="tag-list"><li class="tag">Input System</li><li class="tag">Rigidbody</li></ul></div>
+                <div class="tech-group"><span class="tech-group-label" data-i18n="techVisual">关卡与表现</span><ul class="tag-list"><li class="tag">Cinemachine</li></ul></div>
+              </div>
+              <button class="quest-fold" type="button" data-i18n="foldProject">收起详情</button>
+            </div>
+          </article>
+          <dialog class="demo-dialog" aria-labelledby="demo-title">
+            <div class="demo-header">
+              <strong id="demo-title"></strong>
+              <a target="_blank" rel="noreferrer" data-i18n="projectVideoCaption">演示视频 · B 站 ↗</a>
+              <form method="dialog"><button type="submit" aria-label="关闭视频" data-i18n-aria="closeVideo" autofocus>×</button></form>
+            </div>
+          </dialog>
         </section>
 
         <section id="skills" aria-labelledby="skills-title">
@@ -445,17 +539,85 @@
           pageTitle: '王帆 · Unity 客户端开发', pageDescription: '王帆的 C# / Unity 客户端开发作品集，含 Game Jam 作品《Lucky Break》。', loadingLabel: 'LOADING', brandHomeAria: '返回首页', brandSub: '玩家作品集', profileLabel: '玩家卡片', profileRole: 'C# / Unity 客户端开发', availability: '可参与实习', menuLabel: '选择任务', portfolioCrumb: '作品集 / 玩家_01', buildLabel: '版本 1.1 · UNITY 客户端', heroEyebrow: '玩家 01 · 就绪', statsTitle: '能力面板', navAria: '页面目录', navHome: '玩家档案', navAbout: '角色资料', navProject: '主线项目', navSkills: '技能装备', navContact: '联络频道',
           heroRole: '客户端开发', heroCopy: '专注 C# 与 Unity 的在校开发者，2026 学院路 Game Jam 参赛。', projectCta: '进入主线项目', statsAria: '开发者能力面板', playerNote: '目标职业：C# / Unity 客户端开发实习<br>可到岗：每周 4-6 天 · 可长期实习', jamEntryLabel: 'GAME JAM 2026', jamEntryValue: '《Lucky Break》· 程序负责人',
           aboutKicker: '玩家信息', aboutTitle: '角色资料', aboutBody: '我是一名使用 Unity 创作游戏的开发者，也是一名始终热爱游戏的玩家。吸引我的，不只是玩法本身，更是一个想法如何在画面、声音与交互中变得真实可感——从第一次按下按键，到抵达终点时的成就感。我希望持续参与这样的创作，把值得被记住的体验交到玩家手中。', educationLabel: '教育经历', educationValue: '哈尔滨理工大学 · 网络工程 · 本科在读（2027 年毕业）', jamLabel: 'GAME JAM', jamValue: '学院路 Game Jam 2026 · 《Lucky Break》程序负责人',
-          projectKicker: '主线任务', projectTitle: '主线项目', projectImageAlt: 'Rocket Boost 游戏中，火箭在太空基地关卡中飞行', projectCaption: '游戏画面', projectVideoActionAria: '在页面播放 Rocket Boost 演示视频', projectVideoAction: '观看演示', projectVideoCaption: '演示视频 · B 站 ↗', projectDescription: '一款 3D 太空飞行闯关游戏。独立完成物理飞行控制、Input System 输入、碰撞结算、动态障碍与关卡流程，构建从起飞到抵达终点的连续游戏循环。', stackAria: '项目应用技术', techHeading: '应用技术', techEngine: '引擎与语言', techGameplay: '交互与玩法', techVisual: '关卡与表现', playLink: '▸ 点击即玩', codeLink: '查看代码 ↗', demoLink: '观看演示 ↗', valleyVoidStatus: '已完成 · 可在线试玩', valleyVoidImageAlt: 'Valley Void 在 Unity 编辑器中运行：飞船穿行于陨石和峡谷之间，前方有敌机、准星和分数', valleyVoidImageCaption: '游戏画面', valleyVoidTitleImageAlt: 'Valley Void 标题画面：陨石背景、游戏标题与开始和退出按钮', valleyVoidPauseImageAlt: 'Valley Void 暂停画面：飞船、陨石、分数、武器栏与暂停菜单', valleyVoidGalleryAria: '切换 Valley Void 游戏画面', galleryError: '图片加载失败', valleyVoidBattleThumbAria: '显示战斗画面', valleyVoidTitleThumbAria: '显示标题画面', valleyVoidPauseThumbAria: '显示暂停画面', valleyVoidVideoAria: '在页面播放 Valley Void 完整演示视频', valleyVoidCaption: '完整演示视频 · B 站 ↗', valleyVoidDescription: '独立开发的 3D 飞行射击游戏。实现飞行、瞄准、敌机波次与计分；支持双发激光和光束激光切换，并用 MVC 分层组织输入、武器状态与热键栏反馈。现已完成并开放试玩。', valleyVoidHighlightsAria: '已实现功能', valleyVoidControlTitle: '双武器 · MVC', valleyVoidControlBody: '1/2 键切换双发与光束激光；Model 管理状态，Controller 处理输入，View 响应事件刷新武器栏。', valleyVoidWavesTitle: '敌机波次', valleyVoidWavesBody: 'Timeline 与 Signal 编排出场，按类型从对象池复用敌机。', valleyVoidFeedbackTitle: '战斗反馈', valleyVoidFeedbackBody: '命中、击毁与计分，以及暂停、胜利和失败结算。', valleyVoidCodeLink: '查看代码 ↗',
-          jamTag: 'GAME JAM 2026 · 程序负责人', jamStatus: 'Game Jam 参赛作品 · 已完成', jamGalleryAria: 'Lucky Break 游戏画面', jamVideoAria: '在页面播放 Lucky Break 演示视频', jamShotTitle: '标题键图', jamKeyArtAlt: 'Lucky Break 标题键图：橙金色水晶与弹球，紫蓝色矿洞背景', jamGroup1Alt: 'Lucky Break 青晶矿洞第 1 关：灰蓝岩块、青色水晶与橙色奖励块', jamGroup2Alt: 'Lucky Break 紫晶矿洞第 4 关：紫色方块与紫水晶', jamGroup3Alt: 'Lucky Break 玫红金晶矿洞第 7 关：玫红岩壁与金色水晶', jamGroup1: '青晶矿洞 · 1–3 关', jamGroup2: '紫晶矿洞 · 4–6 关', jamGroup3: '玫红金晶 · 7–9 关', jamDescription: '一款竖屏 2D 弹球解谜游戏：从矿洞顶部发射小球，借岩壁反弹击碎方块，击碎青色水晶推进关卡，收集橙色奖励让下一关球更多。九关分为三组矿洞，团队参赛，我担任程序负责人。', jamHighlightsAria: 'Lucky Break 技术要点', jamStateTitle: '状态机与流程', jamStateBody: '有限状态机驱动瞄准、发射、回收与结算；命令队列统一暂停、重试和切关，输入代际与会话 ID 校验隔离旧回合回调。', jamPhysicsTitle: '物理与表现', jamPhysicsBody: 'Rigidbody2D 连续碰撞实现无重力弹球，CircleCast 预测首次反弹；同轮球速线性升至 2 倍，World Space uGUI/TMP 适配竖屏。', jamEngineeringTitle: '性能与工程', jamEngineeringBody: '面向移动端 60 帧，按需刷新 TMP 并复用光束缓冲；九关走 ScriptableObject/JSON，配套 259 条测试并完成 Android IL2CPP 出包。', jamTechVisual: '表现与工程', jamCodeLink: '查看代码 ↗', footerTop: '回到顶部 ↑',
+          projectKicker: '主线任务', projectTitle: '主线项目', projectImageAlt: 'Rocket Boost 游戏中，火箭在太空基地关卡中飞行', projectCaption: '游戏画面', projectVideoActionAria: '在页面播放 Rocket Boost 演示视频', projectVideoAction: '观看演示', projectVideoCaption: '演示视频 · B 站 ↗', projectDescription: '一款 3D 太空飞行闯关游戏。独立完成物理飞行控制、Input System 输入、碰撞结算、动态障碍与关卡流程，构建从起飞到抵达终点的连续游戏循环。', stackAria: '项目应用技术', techHeading: '应用技术', techEngine: '引擎与语言', techGameplay: '交互与玩法', techVisual: '关卡与表现', playLink: '▸ 点击即玩', codeLink: '查看代码 ↗', demoLink: '观看演示 ↗', valleyVoidImageAlt: 'Valley Void 在 Unity 编辑器中运行：飞船穿行于陨石和峡谷之间，前方有敌机、准星和分数', valleyVoidImageCaption: '游戏画面', valleyVoidTitleImageAlt: 'Valley Void 标题画面：陨石背景、游戏标题与开始和退出按钮', valleyVoidPauseImageAlt: 'Valley Void 暂停画面：飞船、陨石、分数、武器栏与暂停菜单', valleyVoidGalleryAria: '切换 Valley Void 游戏画面', galleryError: '图片加载失败', valleyVoidBattleThumbAria: '显示战斗画面', valleyVoidTitleThumbAria: '显示标题画面', valleyVoidPauseThumbAria: '显示暂停画面', valleyVoidVideoAria: '在页面播放 Valley Void 完整演示视频', valleyVoidDescription: '独立开发的 3D 飞行射击游戏。实现飞行、瞄准、敌机波次与计分；支持双发激光和光束激光切换，并用 MVC 分层组织输入、武器状态与热键栏反馈。现已完成并开放试玩。', valleyVoidHighlightsAria: '已实现功能', valleyVoidControlTitle: '双武器 · MVC', valleyVoidControlBody: '1/2 键切换双发与光束激光；Model 管理状态，Controller 处理输入，View 响应事件刷新武器栏。', valleyVoidWavesTitle: '敌机波次', valleyVoidWavesBody: 'Timeline 与 Signal 编排出场，按类型从对象池复用敌机。', valleyVoidFeedbackTitle: '战斗反馈', valleyVoidFeedbackBody: '命中、击毁与计分，以及暂停、胜利和失败结算。', valleyVoidCodeLink: '查看代码 ↗',
+          jamTag: 'GAME JAM 2026 · 程序负责人', jamGalleryAria: 'Lucky Break 游戏画面', jamVideoAria: '在页面播放 Lucky Break 演示视频', jamShotTitle: '标题键图', jamKeyArtAlt: 'Lucky Break 标题键图：橙金色水晶与弹球，紫蓝色矿洞背景', jamGroup1Alt: 'Lucky Break 青晶矿洞第 1 关：灰蓝岩块、青色水晶与橙色奖励块', jamGroup2Alt: 'Lucky Break 紫晶矿洞第 4 关：紫色方块与紫水晶', jamGroup3Alt: 'Lucky Break 玫红金晶矿洞第 7 关：玫红岩壁与金色水晶', jamGroup1: '青晶矿洞 · 1–3 关', jamGroup2: '紫晶矿洞 · 4–6 关', jamGroup3: '玫红金晶 · 7–9 关', jamDescription: '一款竖屏 2D 弹球解谜游戏：从矿洞顶部发射小球，借岩壁反弹击碎方块，击碎青色水晶推进关卡，收集橙色奖励让下一关球更多。九关分为三组矿洞，团队参赛，我担任程序负责人。', jamHighlightsAria: 'Lucky Break 技术要点', jamStateTitle: '状态机与流程', jamStateBody: '有限状态机驱动瞄准、发射、回收与结算；命令队列统一暂停、重试和切关，输入代际与会话 ID 校验隔离旧回合回调。', jamPhysicsTitle: '物理与表现', jamPhysicsBody: 'Rigidbody2D 连续碰撞实现无重力弹球，CircleCast 预测首次反弹；同轮球速线性升至 2 倍，World Space uGUI/TMP 适配竖屏。', jamEngineeringTitle: '性能与工程', jamEngineeringBody: '面向移动端 60 帧，按需刷新 TMP 并复用光束缓冲；九关走 ScriptableObject/JSON，配套 259 条测试并完成 Android IL2CPP 出包。', jamTechVisual: '表现与工程', jamCodeLink: '查看代码 ↗', footerTop: '回到顶部 ↑',
+          jamBrief: "竖屏弹球解谜，三座矿洞共九关。负责回合流程、弹球物理与 Android 交付。",
+          valleyBrief: "驾驶战机穿越峡谷，切换两种激光迎击敌机。用 MVC 管理武器栏，用对象池复用敌机。",
+          rocketBrief: "控制火箭推力与旋转，避开移动障碍，降落到终点平台。独立实现飞行手感、碰撞判定与关卡切换。",
+          valleyMeta: "个人开发 · 3D 飞行射击",
+          rocketMeta: "个人开发 · 3D 飞行闯关",
+          jamMore: "提示词与开发复盘",
+          moreProject: "项目详情",
+          foldProject: "收起详情",
+          closeVideo: "关闭视频",
+          processTitle: "矿洞边框、方块预告与发球误触",
+          processBrief: "“去掉边框、让底部石头藏在装饰物后面、融入场景。” 这条反馈里有两个问题。矿洞边缘怎么画？玩家怎么提前看见下一排方块，又能判断球会在哪里反弹？",
+          artTitle: "约束生成范围",
+          artText: "把九块同屏截图和 19 张素材总览交给 image_gen。第一版要求保留构图，连突兀的矩形亮框也保留了。修订时把可改范围缩到边缘，锁定方块、数字、发射器和危险线，用断续的暗色岩壁取代亮框。生成图只用于美术对照。",
+          artLabel: "初稿与修订 · 两次提示词原文节选",
+          artSource: "查看完整提示词 ↗",
+          buildTitle: "把“藏在后面”拆成可测试的规则",
+          buildText: "Locus 的第一版在底部加了一堵深色墙，连原有的岩石轮廓也盖住了。修订时把画面遮挡、下一排预告和物理边界分开处理。",
+          inputTitle: "复测发现点「开始」就发球",
+          inputLabel: "调试提示词 · 依据构建 20 记录复原",
+          inputPrompt: "按住「开始」进入瞄准，检查同一次按下是否被新启用的输入映射再次消费。启用瞄准、召回和暂停时先读取按键状态，已按住的键等松开再响应。请补回归测试，分别验证长按、松开、再次按下。",
+          inputResult: "StartClickInputTests 验证了修复。按住「开始」时场上球数保持为 0，松开后再按才正常发射。",
+          inputSource: "构建 20 复测 ↗",
+          promptLabel: "开发提示词 · 依据修改计划和构建记录复原",
+          promptOne: "只从现有背景原位提取岩石和水晶，其余像素透明。把它们放在方块前、UI 后。保留 y = 0 的反弹面，不加碰撞体。",
+          promptTwo: "只读预览下一排，列位与宽度对齐棋盘，不推进关卡游标。预告不显示数字，不参与物理。升排时从预告原位接手，到第 0 行再显示数字。",
+          promptThree: "先把前景叠回背景逐像素比对，再冻结交接首帧检查位置。最后清空棋盘实射，确认球仍在原底边反弹。",
+          buildResult: "构建 22 用 TryPeekIncomingRow 只读获取下一排。前景叠回原图后像素差异为 0，三个方块在交接首帧都从 y = −0.55 起步。空场实射时球心最低到 y = 0.12，恰好等于球半径。",
+          planSource: "修改计划 ↗",
+          buildSource: "构建 22 验收 ↗",
+          rcTitle: "用回归测试找出换图后的偏差",
+          rcText: "Android RC1 首轮 PlayMode 通过 102/115。其中一项报告前景红色通道偏差。第 1–3 关换了背景，前景仍沿用旧图颜色。给生成脚本加上 --preserve-alpha，保留验收过的遮罩，从新背景重新取色。",
+          rcResult: "逐项修复 13 个失败用例后，原断言全部保留。EditMode 144/144、PlayMode 115/115 通过，产出 Android ARM64 测试包。真机九关联测与帧率测量仍待验证。",
+          rcSource: "RC1 构建记录 ↗",
+          gameOverview: "玩法与技术实现",
           skillsKicker: '已装备技能', skillsTitle: '技能装备', programmingTitle: '编程语言', programmingBody: '熟悉 C# 的类与封装、枚举、泛型集合、委托与事件；在 Lucky Break 中用于规则层建模、事件驱动的表现刷新与配置校验。', unityTitle: 'Unity 开发', unityBody: '使用场景与预制体、Input System、2D 物理、uGUI / TMP 与对象池；在 Lucky Break 中完成九关弹球玩法、主题呈现与 Android 构建。', engineeringTitle: '工程化与测试', engineeringBody: '为 Lucky Break 搭建规则 / 运行时 / 表现分层，维护 259 条 EditMode + PlayMode 用例（144 + 115）；关卡与音效使用外部 JSON 配置，并做版本与边界校验。', collabTitle: '协作与交付', collabBody: '熟悉 Git 分支、提交与合并流程，按文档驱动交付并归档构建与校验值；使用 Codex、DeepSeek Harness 辅助拆解、定位与验证。',
           contactKicker: '开放通讯', contactTitle: '联络频道', contactIntro: '选择一种方式与我建立联系，期待和你聊聊游戏与开发。', contactSignal: '通讯通道已开启', emailHubTitle: '邮箱通道', emailHubHint: '点击任意邮箱即可复制', emailLabel: '邮箱', qqEmail: 'QQ 邮箱', neteaseEmail: '网易邮箱', gmail: '谷歌邮箱', phoneLabel: '手机号', wechatLabel: '微信', copyAction: '复制', copySuccess: '已复制到剪贴板', copyFailed: '复制失败，请手动复制', qqEmailAria: '复制 QQ 邮箱：2974291990@qq.com', neteaseEmailAria: '复制 网易邮箱：18904860196@163.com', gmailAria: '复制 谷歌邮箱：demetricedominequejulina@gmail.com', phoneAria: '复制手机号：18904860196', qqAria: '复制 QQ：2974291990', wechatAria: '复制微信：wei318047', footerText: '© 2026 王帆 · 游戏客户端开发 · 档案结束'
         },
         en: {
-          pageTitle: 'Wang Fan · Unity Client Developer', pageDescription: 'Wang Fan’s C# / Unity client development portfolio, including the Game Jam project Lucky Break.', loadingLabel: 'LOADING', brandHomeAria: 'Back to home', brandSub: 'PLAYER PORTFOLIO', profileLabel: 'PLAYER CARD', profileRole: 'C# / Unity Client Developer', availability: 'AVAILABLE FOR INTERNSHIP', menuLabel: 'SELECT MISSION', portfolioCrumb: 'PORTFOLIO / PLAYER_01', buildLabel: 'BUILD 1.1 · UNITY CLIENT', heroEyebrow: 'PLAYER 01 · READY', statsTitle: 'PLAYER STATS', navAria: 'Page navigation', navHome: 'Home', navAbout: 'Profile', navProject: 'Featured Project', navSkills: 'Skills', navContact: 'Contact',
-          heroRole: 'Client Developer', heroCopy: 'A student developer focused on C# and Unity. Game Jam 2026 entrant.', projectCta: 'View Featured Project', statsAria: 'Developer capability panel', playerNote: 'Target role: C# / Unity client development intern<br>Availability: 4–6 days per week · Long-term internship', jamEntryLabel: 'GAME JAM 2026', jamEntryValue: 'Lucky Break · Program Lead',
-          aboutKicker: 'PLAYER INFO', aboutTitle: 'Profile', aboutBody: 'I am a Unity game developer and a player who has always loved games. What draws me in is not only gameplay, but also how an idea becomes tangible through visuals, sound, and interaction—from the first input to the satisfaction of reaching the finish. I hope to keep creating memorable experiences for players.', educationLabel: 'EDUCATION', educationValue: 'Harbin University of Science and Technology · Network Engineering · Undergraduate (Graduating 2027)', jamLabel: 'GAME JAM', jamValue: 'Xueyuan Road Game Jam 2026 · Lucky Break — program lead',
-          projectKicker: 'MAIN QUEST', projectTitle: 'Featured Project', projectImageAlt: 'Rocket Boost gameplay: a rocket flying through a space-base level', projectCaption: 'GAME SCREEN', projectVideoActionAria: 'Play the Rocket Boost demo here', projectVideoAction: 'Watch Demo', projectVideoCaption: 'DEMO VIDEO · BILIBILI ↗', projectDescription: 'A 3D space-flight platformer. I independently built flight controls, Input System handling, collision resolution, dynamic obstacles, and level flow to create a continuous gameplay loop from launch to finish.', stackAria: 'Project technologies', techHeading: 'Technologies used', techEngine: 'Engine & code', techGameplay: 'Input & gameplay', techVisual: 'Levels & visuals', playLink: '▸ Play Now', codeLink: 'View Code ↗', demoLink: 'Watch Demo ↗', valleyVoidStatus: 'COMPLETE · PLAY ONLINE', valleyVoidImageAlt: 'Valley Void running in the Unity editor: a ship flies among asteroids and canyons with enemies, a crosshair, and a score visible', valleyVoidImageCaption: 'GAME SCREEN', valleyVoidTitleImageAlt: 'Valley Void title screen with an asteroid backdrop, the game title, and Start and Quit buttons', valleyVoidPauseImageAlt: 'Valley Void paused: ship, asteroids, score, weapon hotbar, and pause menu', valleyVoidGalleryAria: 'Choose a Valley Void game screen', galleryError: 'Image unavailable', valleyVoidBattleThumbAria: 'Show combat screen', valleyVoidTitleThumbAria: 'Show title screen', valleyVoidPauseThumbAria: 'Show pause screen', valleyVoidVideoAria: 'Play the complete Valley Void demo here', valleyVoidCaption: 'COMPLETE DEMO · BILIBILI ↗', valleyVoidDescription: 'An independently developed 3D flight shooter with flight controls, aiming, enemy waves, and scoring. It supports dual-laser and beam-laser selection, with MVC separating input, weapon state, and hotbar feedback. The game is complete and playable online.', valleyVoidHighlightsAria: 'Implemented features', valleyVoidControlTitle: 'Two weapons · MVC', valleyVoidControlBody: 'Press 1/2 to switch between dual and beam lasers; the Model stores state, the Controller handles input, and the View updates the hotbar through an event.', valleyVoidWavesTitle: 'Enemy waves', valleyVoidWavesBody: 'Timeline and Signals schedule spawns; enemies are reused from type-based pools.', valleyVoidFeedbackTitle: 'Combat feedback', valleyVoidFeedbackBody: 'Hits, destruction, scoring, pause, victory, and defeat screens.', valleyVoidCodeLink: 'View Code ↗',
-          jamTag: 'GAME JAM 2026 · PROGRAM LEAD', jamStatus: 'GAME JAM ENTRY · COMPLETE', jamGalleryAria: 'Lucky Break game screens', jamVideoAria: 'Play the Lucky Break demo here', jamShotTitle: 'KEY ART', jamKeyArtAlt: 'Lucky Break key art: an orange-gold crystal and a ball in a violet-blue mine', jamGroup1Alt: 'Lucky Break stage 1 in the cyan-crystal mine: slate blocks, a cyan crystal, and an orange reward block', jamGroup2Alt: 'Lucky Break stage 4 in the violet-crystal mine: purple blocks and amethyst', jamGroup3Alt: 'Lucky Break stage 7 in the magenta-gold mine: magenta rock and golden crystals', jamGroup1: 'CYAN MINE · 1–3', jamGroup2: 'VIOLET MINE · 4–6', jamGroup3: 'MAGENTA-GOLD · 7–9', jamDescription: 'A portrait 2D ball-bouncing puzzle: launch balls from the top of the mine, bounce them off rock walls to break blocks, shatter the cyan crystal to advance, and collect orange rewards to grow the next level. Nine levels across three mine themes; a team entry where I served as program lead.', jamHighlightsAria: 'Lucky Break engineering highlights', jamStateTitle: 'State machine & flow', jamStateBody: 'A finite state machine drives aiming, launching, recall, and settlement; a command queue unifies pause, retry, and level switching, while input generations and session IDs isolate stale callbacks.', jamPhysicsTitle: 'Physics & presentation', jamPhysicsBody: 'Rigidbody2D continuous collision gives gravity-free balls, with CircleCast predicting the first bounce; volley speed ramps linearly to 2×, and World Space uGUI/TMP adapts the portrait layout.', jamEngineeringTitle: 'Performance & engineering', jamEngineeringBody: 'Targeting 60 fps on mobile with on-demand TMP refreshes and reused beam buffers; ScriptableObject/JSON drives nine levels, backed by 259 tests and an Android IL2CPP build.', jamTechVisual: 'Presentation & engineering', jamCodeLink: 'View Code ↗', footerTop: 'BACK TO TOP ↑',
+          pageTitle: 'Wang Fan · Unity Client Developer', pageDescription: 'Wang Fan’s C# / Unity client development portfolio, including the Game Jam project Lucky Break.', loadingLabel: 'LOADING', brandHomeAria: 'Back to home', brandSub: 'PLAYER PORTFOLIO', profileLabel: 'PLAYER CARD', profileRole: 'C# / Unity Client Developer', availability: 'AVAILABLE FOR INTERNSHIP', menuLabel: 'SELECT MISSION', portfolioCrumb: 'PORTFOLIO / PLAYER_01', buildLabel: 'BUILD 1.1 · UNITY CLIENT', heroEyebrow: 'PLAYER 01 · READY', statsTitle: 'PLAYER STATS', navAria: 'Page navigation', navHome: 'Home', navAbout: 'Profile', navProject: 'Featured Projects', navSkills: 'Skills', navContact: 'Contact',
+          heroRole: 'Client Developer', heroCopy: 'A student developer focused on C# and Unity. Game Jam 2026 entrant.', projectCta: 'View Featured Projects', statsAria: 'Developer capability panel', playerNote: 'Target role: C# / Unity client development intern<br>Availability: 4–6 days per week · Long-term internship', jamEntryLabel: 'GAME JAM 2026', jamEntryValue: 'Lucky Break · Lead Programmer',
+          aboutKicker: 'PLAYER INFO', aboutTitle: 'Profile', aboutBody: 'I am a Unity game developer and a player who has always loved games. What draws me in is not only gameplay, but also how an idea becomes tangible through visuals, sound, and interaction—from the first input to the satisfaction of reaching the finish. I hope to keep creating memorable experiences for players.', educationLabel: 'EDUCATION', educationValue: 'Harbin University of Science and Technology · Network Engineering · Undergraduate (Graduating 2027)', jamLabel: 'GAME JAM', jamValue: 'Xueyuan Road Game Jam 2026 · Lucky Break — lead programmer',
+          projectKicker: 'MAIN QUEST', projectTitle: 'Featured Projects', projectImageAlt: 'Rocket Boost gameplay: a rocket flying through a space-base level', projectCaption: 'GAME SCREEN', projectVideoActionAria: 'Play the Rocket Boost demo here', projectVideoAction: 'Watch Demo', projectVideoCaption: 'DEMO VIDEO · BILIBILI ↗', projectDescription: 'A 3D space-flight platformer. I independently built flight controls, Input System handling, collision resolution, dynamic obstacles, and level flow to create a continuous gameplay loop from launch to finish.', stackAria: 'Project technologies', techHeading: 'Technologies used', techEngine: 'Engine & code', techGameplay: 'Input & gameplay', techVisual: 'Levels & visuals', playLink: '▸ Play', codeLink: 'Code ↗', demoLink: 'Watch Demo ↗', valleyVoidImageAlt: 'Valley Void running in the Unity editor: a ship flies among asteroids and canyons with enemies, a crosshair, and a score visible', valleyVoidImageCaption: 'GAME SCREEN', valleyVoidTitleImageAlt: 'Valley Void title screen with an asteroid backdrop, the game title, and Start and Quit buttons', valleyVoidPauseImageAlt: 'Valley Void paused: ship, asteroids, score, weapon hotbar, and pause menu', valleyVoidGalleryAria: 'Choose a Valley Void game screen', galleryError: 'Image unavailable', valleyVoidBattleThumbAria: 'Show combat screen', valleyVoidTitleThumbAria: 'Show title screen', valleyVoidPauseThumbAria: 'Show pause screen', valleyVoidVideoAria: 'Play the complete Valley Void demo here', valleyVoidDescription: 'An independently developed 3D flight shooter with flight controls, aiming, enemy waves, and scoring. It supports dual-laser and beam-laser selection, with MVC separating input, weapon state, and hotbar feedback. The game is complete and playable online.', valleyVoidHighlightsAria: 'Implemented features', valleyVoidControlTitle: 'Two weapons · MVC', valleyVoidControlBody: 'Press 1/2 to switch between dual and beam lasers; the Model stores state, the Controller handles input, and the View updates the hotbar through an event.', valleyVoidWavesTitle: 'Enemy waves', valleyVoidWavesBody: 'Timeline and Signals schedule spawns; enemies are reused from type-based pools.', valleyVoidFeedbackTitle: 'Combat feedback', valleyVoidFeedbackBody: 'Hits, destruction, scoring, pause, victory, and defeat screens.', valleyVoidCodeLink: 'Code ↗',
+          jamTag: 'GAME JAM 2026 · LEAD PROGRAMMER', jamGalleryAria: 'Lucky Break game screens', jamVideoAria: 'Play the Lucky Break demo here', jamShotTitle: 'KEY ART', jamKeyArtAlt: 'Lucky Break key art: an orange-gold crystal and a ball in a violet-blue mine', jamGroup1Alt: 'Lucky Break stage 1 in the cyan-crystal mine: slate blocks, a cyan crystal, and an orange reward block', jamGroup2Alt: 'Lucky Break stage 4 in the violet-crystal mine: purple blocks and amethyst', jamGroup3Alt: 'Lucky Break stage 7 in the magenta-gold mine: magenta rock and golden crystals', jamGroup1: 'CYAN MINE · 1–3', jamGroup2: 'VIOLET MINE · 4–6', jamGroup3: 'MAGENTA-GOLD · 7–9', jamDescription: 'A portrait 2D ball-bouncing puzzle: launch balls from the top of the mine, bounce them off rock walls to break blocks, shatter the cyan crystal to advance, and collect orange rewards to start the next level with more balls. Nine levels across three mine themes; a team entry where I served as lead programmer.', jamHighlightsAria: 'Lucky Break engineering highlights', jamStateTitle: 'State machine & flow', jamStateBody: 'A finite state machine drives aiming, launching, recall, and settlement; a command queue unifies pause, retry, and level switching, while input generations and session IDs isolate stale callbacks.', jamPhysicsTitle: 'Physics & presentation', jamPhysicsBody: 'Rigidbody2D continuous collision gives gravity-free balls, with CircleCast predicting the first bounce; volley speed ramps linearly to 2×, and World Space uGUI/TMP adapts the portrait layout.', jamEngineeringTitle: 'Performance & engineering', jamEngineeringBody: 'Targeting 60 fps on mobile with on-demand TMP refreshes and reused beam buffers; ScriptableObject/JSON drives nine levels, backed by 259 tests and an Android IL2CPP build.', jamTechVisual: 'Presentation & engineering', jamCodeLink: 'View Code ↗', footerTop: 'BACK TO TOP ↑',
+          jamBrief: "A portrait puzzle game with nine levels across three mines. I led turn flow, ball physics and Android delivery.",
+          valleyBrief: "Fly through a canyon and switch between two lasers. I built an MVC weapon bar and pooled enemies for each wave.",
+          rocketBrief: "Steer a rocket past moving obstacles and land on the finish pad. I built the flight controls, collision rules and level transitions.",
+          valleyMeta: "Solo project · 3D flight shooter",
+          rocketMeta: "Solo project · 3D flight platformer",
+          jamMore: "Prompts & process",
+          moreProject: "Details",
+          foldProject: "Close details",
+          closeVideo: "Close video",
+          processTitle: "Cave edges, row previews and an accidental launch",
+          processBrief: "“Remove the frame, tuck the bottom blocks behind the scenery and make them blend in.” This raised two questions. How should the cave edges look? How can players see the incoming row and still predict where the ball will bounce?",
+          artTitle: "Define what the model can change",
+          artText: "The first image_gen prompt used a nine-block game screen and a sheet of 19 sprites. Preserving the whole composition kept the distracting frame. The revision limited edits to the edges and locked the blocks, numbers, launcher and danger line. Broken, dark rock edges replaced the bright frame in the concept art.",
+          artLabel: "Initial and revised prompts · Original excerpts",
+          artSource: "Full design prompts ↗",
+          buildTitle: "Turn “behind the scenery” into testable rules",
+          buildText: "The first Locus pass added a dark wall that hid the original rock silhouettes. The revised brief separated foreground masking, the incoming row and the physics boundary.",
+          inputTitle: "Playtest bug · Start also fired a ball",
+          inputLabel: "Debugging prompt · Reconstructed from Build 20",
+          inputPrompt: "Hold Start while entering aim mode. Check if the newly enabled input map consumes the same press twice. Read held inputs when enabling aim, recall and pause. Ignore held buttons until release. Cover the hold, release and second press in a regression test.",
+          inputResult: "StartClickInputTests confirmed that the active ball count stayed at zero while Start was held. Releasing and pressing again fired normally.",
+          inputSource: "Build 20 regression tests ↗",
+          promptLabel: "Development prompt · Reconstructed from the plan and build notes",
+          promptOne: "Extract rocks and crystals in place from the existing background. Make all other pixels transparent. Draw this layer above blocks and below the UI. Keep the bounce plane at y = 0. Add no colliders.",
+          promptTwo: "Peek at the next row without advancing the level cursor. Match each column and width. Hide numbers and disable physics on previews. Start the real row at the preview position and show numbers only when it lands in row 0.",
+          promptThree: "Compare the composited image to the original pixel by pixel. Freeze the first handoff frame to check alignment. Then fire on an empty board to verify the original floor bounce.",
+          buildResult: "Build 22 used TryPeekIncomingRow to read the next row. The composite had zero pixel differences. All three blocks started at y = −0.55 on the handoff frame. The ball bounced with its center at y = 0.12, exactly one radius above the floor.",
+          planSource: "Revised brief ↗",
+          buildSource: "Build 22 checks ↗",
+          rcTitle: "Catch a regression after an art update",
+          rcText: "The first Android RC1 PlayMode run passed 102 of 115 tests. One check flagged a red-channel mismatch. Levels 1–3 had new backgrounds but the foreground still used the old colors. Adding --preserve-alpha to the generator kept the approved mask and sampled colors from the new art.",
+          rcResult: "After fixes for all 13 failures, the original assertions passed in EditMode (144/144) and PlayMode (115/115). The team built an Android ARM64 test package. A full nine-level device playthrough and frame-rate measurements were still pending at RC1.",
+          rcSource: "RC1 build report ↗",
+          gameOverview: "Gameplay & implementation",
           skillsKicker: 'EQUIPPED SKILLS', skillsTitle: 'Skills', programmingTitle: 'Programming', programmingBody: 'Familiar with classes and encapsulation, enums, generic collections, delegates, and events in C#; applied them to rules-layer modeling, event-driven presentation updates, and config validation in Lucky Break.', unityTitle: 'Unity Development', unityBody: 'Used scenes and prefabs, the Input System, 2D physics, uGUI / TMP, and object pooling to build the nine-level ball-bouncing gameplay, themed presentation, and Android build in Lucky Break.', engineeringTitle: 'Engineering & Testing', engineeringBody: 'Built the rules/runtime/presentation split for Lucky Break and maintain 259 EditMode + PlayMode tests (144 + 115); levels and audio are driven by external JSON with version and bounds validation.', collabTitle: 'Collaboration & Delivery', collabBody: 'Familiar with Git branches, commits, and merges; deliver from written specs and archive builds with checksums; use Codex and DeepSeek Harness to break down tasks, investigate, and verify.',
           contactKicker: 'OPEN COMMS', contactTitle: 'Contact', contactIntro: 'Choose a channel to get in touch and talk games or development.', contactSignal: 'CHANNEL ACTIVE', emailHubTitle: 'EMAIL CHANNELS', emailHubHint: 'Select any address to copy it', emailLabel: 'Email', qqEmail: 'QQ Mail', neteaseEmail: 'NetEase Mail', gmail: 'Gmail', phoneLabel: 'Phone', wechatLabel: 'WeChat', copyAction: 'COPY', copySuccess: 'Copied to clipboard', copyFailed: 'Copy failed — please copy manually', qqEmailAria: 'Copy QQ Mail: 2974291990@qq.com', neteaseEmailAria: 'Copy NetEase Mail: 18904860196@163.com', gmailAria: 'Copy Gmail: demetricedominequejulina@gmail.com', phoneAria: 'Copy Phone: 18904860196', qqAria: 'Copy QQ: 2974291990', wechatAria: 'Copy WeChat: wei318047', footerText: '© 2026 WANG FAN · GAME CLIENT DEVELOPER · END OF PROFILE'
         }
@@ -677,6 +839,22 @@
         });
       });
 
+      document.querySelectorAll('.quest-toggle').forEach((toggle) => {
+        const details = document.getElementById(toggle.getAttribute('aria-controls'));
+        toggle.addEventListener('click', () => {
+          details.hidden = !details.hidden;
+          toggle.setAttribute('aria-expanded', String(!details.hidden));
+          requestScrollSpyUpdate();
+        });
+        details.querySelector('.quest-fold').addEventListener('click', () => {
+          toggle.click();
+          toggle.focus({ preventScroll:true });
+          toggle.closest('.quest').scrollIntoView({ block:'start', behavior:'instant' });
+        });
+      });
+
+      const demoDialog = document.querySelector('.demo-dialog');
+      demoDialog.addEventListener('close', () => demoDialog.querySelector('iframe')?.remove());
       document.querySelectorAll('.project-video-trigger[data-bvid]').forEach((trigger) => {
         trigger.addEventListener('click', () => {
           const player = document.createElement('iframe');
@@ -685,7 +863,10 @@
           player.allow = 'autoplay; fullscreen; picture-in-picture';
           player.setAttribute('allowfullscreen', '');
           player.referrerPolicy = 'strict-origin-when-cross-origin';
-          trigger.replaceWith(player);
+          demoDialog.querySelector('#demo-title').textContent = trigger.closest('.quest').querySelector('h3').textContent;
+          demoDialog.querySelector('a').href = 'https://www.bilibili.com/video/' + trigger.dataset.bvid + '/';
+          demoDialog.append(player);
+          demoDialog.showModal();
         });
       });
 
