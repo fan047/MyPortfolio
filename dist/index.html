@@ -100,15 +100,21 @@
       .quest.is-jam { --accent:var(--sun); border-color:#917844; }
       .quest + .quest { margin-top:16px; }
       .quest-overview { display:grid; grid-template-columns:30% minmax(0,1fr); }
-      .project-video-trigger { position:relative; overflow:hidden; min-height:136px; padding:0; border:0; background:#050917; color:white; cursor:pointer; }
-      .project-video-trigger img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.24); }
-      .is-jam .project-video-trigger img { object-position:center 74%; transform:none; }
-      .project-video-trigger span { position:absolute; inset:auto 0 0; display:flex; align-items:center; gap:8px; padding:32px 14px 12px; background:linear-gradient(transparent,#050917ed); font-size:13px; }
-      .project-video-trigger svg { width:15px; fill:var(--accent); }
-      .project-video-trigger:hover span { color:var(--accent); }
+      .project-cover { position:relative; overflow:hidden; min-height:136px; padding:0; border:0; background:#050917; color:white; cursor:pointer; }
+      .project-cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+      .project-video-trigger img { transform:scale(1.24); }
+      .project-cover[aria-controls="adventure-shot"] img { object-position:left 10%; }
+      .is-jam .project-cover img { object-position:center 74%; transform:none; }
+      .project-cover span { position:absolute; inset:auto 0 0; display:flex; align-items:center; gap:8px; padding:32px 14px 12px; background:linear-gradient(transparent,#050917ed); font-size:13px; }
+      .project-cover svg { width:15px; fill:var(--accent); }
+      .project-cover:hover span { color:var(--accent); }
       .quest-info { padding:16px 22px 10px; }
       .quest-meta { display:flex; align-items:center; gap:10px; color:var(--accent); font:700 12px/1.5 var(--body); letter-spacing:.05em; }
       .quest-meta b { padding-right:10px; border-right:1px solid var(--line); font:10px/1.4 var(--pixel); }
+      .dev-status { padding:2px 7px; background:var(--sun); color:var(--night); font-size:11px; letter-spacing:.04em; }
+      .quest-notes { margin-top:18px; font-size:14px; }
+      .quest-notes p + p { margin-top:10px; }
+      .quest-notes a { color:var(--mint); white-space:nowrap; }
       .quest h3 { margin:9px 0 6px; font:clamp(16px,2cqi,21px)/1.45 var(--pixel); }
       .quest p { margin:0; color:#c5d3e9; }
       .quest-info p { font-size:14px; line-height:1.65; }
@@ -120,7 +126,7 @@
       .quest-toggle[aria-expanded="true"] svg { transform:rotate(180deg); }
       .quest a:hover,.quest-toggle:hover,.quest-fold:hover,.demo-header a:hover { text-decoration:underline; text-underline-offset:4px; color:white; }
       #project :focus-visible { outline:2px solid var(--sun); outline-offset:2px; }
-      #project .project-video-trigger:focus-visible { outline-offset:-3px; }
+      #project .project-cover:focus-visible { outline-offset:-3px; }
       .quest-details { padding:clamp(16px,3cqi,32px) clamp(16px,3cqi,32px) 10px; border-top:1px solid var(--line); background:#0c1631; overflow-wrap:anywhere; font-size:15px; }
       .quest-details > p,.process { max-width:82ch; margin-inline:auto; }
       .quest-details > h4 { text-align:center; }
@@ -157,16 +163,21 @@
       .demo-header a { margin-left:auto; color:var(--mint); font-size:12px; }
       .demo-header button { width:44px; height:44px; padding:0; border:0; background:none; color:inherit; cursor:pointer; font-size:24px; }
       .demo-dialog iframe { display:block; width:100%; aspect-ratio:16/9; max-height:80dvh; border:0; }
+      #adventure-shot .demo-header { justify-content:space-between; }
+      #adventure-shot img { display:block; width:100%; height:auto; max-height:80dvh; object-fit:contain; }
       @container (max-width:600px) {
         .quest-overview { grid-template-columns:minmax(0,1fr); }
-        .project-video-trigger { min-height:0; height:clamp(116px,42cqi,190px); }
+        .project-cover { min-height:0; height:clamp(116px,42cqi,190px); }
         .quest-info { padding:14px 14px 8px; }
         .mission-links { column-gap:12px; }
-        .project-highlights { grid-template-columns:1fr; }
+        .quest-details .project-highlights { grid-template-columns:1fr; }
+        .quest-meta { flex-wrap:wrap; gap:6px 9px; }
         .jam-strip-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
       }
       @container (max-width:340px) {
         .mission-links { column-gap:9px; }
+        .quest-meta:has(.dev-status) { font-size:11px; gap:5px; letter-spacing:0; }
+        .dev-status { padding:2px 4px; font-size:10px; }
         .mission-links a,.quest-toggle { font-size:12px; }
         .quest-toggle { gap:3px; }
       }
@@ -332,10 +343,10 @@
         </section>
 
         <section id="project" aria-labelledby="project-title">
-          <p class="section-kicker" data-i18n="projectKicker">MAIN QUEST</p><h2 class="section-title" id="project-title"><span data-i18n="projectTitle">主线项目</span> <em>01–03 / MAIN QUESTS</em></h2>
+          <p class="section-kicker" data-i18n="projectKicker">MAIN QUEST</p><h2 class="section-title" id="project-title"><span data-i18n="projectTitle">主线项目</span> <em>01–04 / MAIN QUESTS</em></h2>
           <article class="quest is-jam" aria-labelledby="jam-title">
             <div class="quest-overview">
-              <button class="project-video-trigger" type="button" data-bvid="BV1YFW16VEkZ" aria-haspopup="dialog" aria-label="在页面播放 Lucky Break 演示视频" data-i18n-aria="jamVideoAria">
+              <button class="project-cover project-video-trigger" type="button" data-bvid="BV1YFW16VEkZ" aria-haspopup="dialog" aria-label="在页面播放 Lucky Break 演示视频" data-i18n-aria="jamVideoAria">
                 <img src="assets/lucky-break-key-art.jpg" alt="" loading="lazy">
                 <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z"/></svg><strong data-i18n="projectVideoAction">观看演示</strong></span>
               </button>
@@ -489,7 +500,7 @@
           </article>
           <article class="quest" aria-labelledby="valley-title">
             <div class="quest-overview">
-              <button class="project-video-trigger" type="button" data-bvid="BV1i7Jk68E74" aria-haspopup="dialog" aria-label="在页面播放 Valley Void 演示视频" data-i18n-aria="valleyVoidVideoAria">
+              <button class="project-cover project-video-trigger" type="button" data-bvid="BV1i7Jk68E74" aria-haspopup="dialog" aria-label="在页面播放 Valley Void 演示视频" data-i18n-aria="valleyVoidVideoAria">
                 <img src="assets/valley-void-poster.jpg" alt="" loading="lazy">
                 <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z"/></svg><strong data-i18n="projectVideoAction">观看演示</strong></span>
               </button>
@@ -536,7 +547,7 @@
           </article>
           <article class="quest" aria-labelledby="rocket-title">
             <div class="quest-overview">
-              <button class="project-video-trigger" type="button" data-bvid="BV1LJeG6mEmC" aria-haspopup="dialog" aria-label="在页面播放 Rocket Boost 演示视频" data-i18n-aria="projectVideoActionAria">
+              <button class="project-cover project-video-trigger" type="button" data-bvid="BV1LJeG6mEmC" aria-haspopup="dialog" aria-label="在页面播放 Rocket Boost 演示视频" data-i18n-aria="projectVideoActionAria">
                 <img src="assets/rocket-boost-gameplay.png" alt="" loading="lazy">
                 <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z"/></svg><strong data-i18n="projectVideoAction">观看演示</strong></span>
               </button>
@@ -569,7 +580,54 @@
               <button class="quest-fold" type="button" data-i18n="foldProject">收起详情</button>
             </div>
           </article>
-          <dialog class="demo-dialog" aria-labelledby="demo-title">
+          <article class="quest" aria-labelledby="adventure-title">
+            <div class="quest-overview">
+              <button class="project-cover" type="button" aria-haspopup="dialog" aria-controls="adventure-shot" aria-label="查看 LittleAdventure 主菜单实机截图" data-i18n-aria="laShotTitle">
+                <img src="assets/little-adventure-menu.png" alt="" width="1280" height="720" loading="lazy">
+                <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h6v2H3v4H1zm8 0h6v6h-2V3H9zM1 9h2v4h4v2H1zm12 0h2v6H9v-2h4z"/></svg><strong data-i18n="laShot">查看截图</strong></span>
+              </button>
+              <div class="quest-info">
+                <div class="quest-meta"><b>04</b><span data-i18n="laGenre">3D 动作冒险</span><span class="dev-status" data-i18n="laStatus">开发中</span></div>
+                <h3 id="adventure-title">LittleAdventure</h3>
+                <p data-i18n="laBrief">单人近战原型。玩家可以衔接三段普攻，用翻滚取消后摇，清理两波敌人后通关。</p>
+                <div class="mission-links">
+                  <a href="https://github.com/fan047/LittleAdventure" target="_blank" rel="noreferrer" data-i18n="codeLink">查看代码 ↗</a>
+                  <a href="https://github.com/fan047/LittleAdventure/blob/main/PLAYABLE_LOOP.md" target="_blank" rel="noreferrer" data-i18n="laGuide">代码导读 ↗</a>
+                  <button class="quest-toggle" type="button" aria-controls="adventure-details" aria-expanded="false">
+                    <span data-i18n="moreProject">项目详情</span>
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="quest-details" id="adventure-details" hidden>
+              <p data-i18n="laIntro">角色按相机朝向移动，敌人通过 NavMesh 寻路追击。第一波清空后，等栅栏完全降下才生成第二波。战斗中可以暂停，胜利或阵亡后可以重开或返回主菜单。</p>
+              <ul class="project-highlights">
+                <li><strong data-i18n="laCombo">连击与输入缓冲</strong><span data-i18n="laComboText">每段攻击最多缓存一次提前输入。比如在第 0.20 秒点击，角色会在第 0.34 秒进入下一段，连续点击也不会跳过一段。</span></li>
+                <li><strong data-i18n="laRoll">翻滚取消</strong><span data-i18n="laRollText">攻击开始 0.28 秒后，若翻滚冷却已结束，就能翻滚并清除待执行的连击。起滚时锁定方向，前 0.22 秒免伤。</span></li>
+                <li><strong data-i18n="laHit">动画与命中判定</strong><span data-i18n="laHitText">动画事件控制命中判定的起止。每次判定用 HashSet 记录命中过的角色，同一角色的多个碰撞体只计一次伤害。</span></li>
+              </ul>
+              <div class="tech-stack" aria-label="项目应用技术" data-i18n-aria="stackAria">
+                <strong class="tech-heading" data-i18n="techHeading">应用技术</strong>
+                <div class="tech-group"><span class="tech-group-label" data-i18n="techEngine">引擎与语言</span><ul class="tag-list"><li class="tag">Unity 6</li><li class="tag">C#</li><li class="tag">URP</li></ul></div>
+                <div class="tech-group"><span class="tech-group-label" data-i18n="techGameplay">交互与玩法</span><ul class="tag-list"><li class="tag">Rigidbody</li><li class="tag">NavMeshAgent</li><li class="tag">ScriptableObject</li></ul></div>
+                <div class="tech-group"><span class="tech-group-label" data-i18n="techVisual">关卡与表现</span><ul class="tag-list"><li class="tag">Animator</li><li class="tag">Animation Event</li><li class="tag">MaterialPropertyBlock</li></ul></div>
+              </div>
+              <div class="quest-notes">
+                <p><span data-i18n="laTest">动作规则检查脚本覆盖连击时机、翻滚冷却、受击与死亡状态。动画和碰撞效果还需在场景中验证。</span> <a href="https://github.com/fan047/LittleAdventure/blob/main/Tools/PlayerActionChecks.cs" target="_blank" rel="noreferrer" data-i18n="laChecks">查看检查脚本 ↗</a></p>
+                <p><span data-i18n="laCredit">角色、场景、动画及部分特效来自 Single-Minded Ryan 的 Unity 课程，用于学习与非商业展示。</span> <a href="https://www.udemy.com/course/project-little-adventurer-learn-to-create-a-3d-action-game/" target="_blank" rel="noreferrer" data-i18n="laCourse">课程来源 ↗</a></p>
+              </div>
+              <button class="quest-fold" type="button" data-i18n="foldProject">收起详情</button>
+            </div>
+          </article>
+          <dialog class="demo-dialog" id="adventure-shot" aria-labelledby="adventure-shot-title">
+            <div class="demo-header">
+              <strong id="adventure-shot-title" data-i18n="laShotTitle">LittleAdventure · 主菜单实机截图</strong>
+              <form method="dialog"><button type="submit" aria-label="关闭截图" data-i18n-aria="laClose" autofocus>×</button></form>
+            </div>
+            <img src="assets/little-adventure-menu.png" width="1280" height="720" alt="LittleAdventure 主菜单，装甲角色站在遗迹中，右下角是开始和退出按钮。" data-i18n-alt="laAlt" loading="lazy">
+          </dialog>
+          <dialog class="demo-dialog" id="video-dialog" aria-labelledby="demo-title">
             <div class="demo-header">
               <strong id="demo-title"></strong>
               <a target="_blank" rel="noreferrer" data-i18n="projectVideoCaption">演示视频 · B 站 ↗</a>
@@ -645,6 +703,25 @@
           jamBrief: "竖屏弹球解谜，三座矿洞共九关。负责回合流程、弹球物理与 Android 交付。",
           valleyBrief: "驾驶战机穿越峡谷，切换两种激光迎击敌机。用 MVC 管理武器栏，用对象池复用敌机。",
           rocketBrief: "控制火箭推力与旋转，避开移动障碍，降落到终点平台。独立实现飞行手感、碰撞判定与关卡切换。",
+          laStatus: "开发中",
+          laGenre: "3D 动作冒险",
+          laBrief: "单人近战原型。玩家可以衔接三段普攻，用翻滚取消后摇，清理两波敌人后通关。",
+          laGuide: "代码导读 ↗",
+          laShot: "查看截图",
+          laShotTitle: "LittleAdventure · 主菜单实机截图",
+          laAlt: "LittleAdventure 主菜单，装甲角色站在遗迹中，右下角是开始和退出按钮。",
+          laClose: "关闭截图",
+          laIntro: "角色按相机朝向移动，敌人通过 NavMesh 寻路追击。第一波清空后，等栅栏完全降下才生成第二波。战斗中可以暂停，胜利或阵亡后可以重开或返回主菜单。",
+          laCombo: "连击与输入缓冲",
+          laComboText: "每段攻击最多缓存一次提前输入。比如在第 0.20 秒点击，角色会在第 0.34 秒进入下一段，连续点击也不会跳过一段。",
+          laRoll: "翻滚取消",
+          laRollText: "攻击开始 0.28 秒后，若翻滚冷却已结束，就能翻滚并清除待执行的连击。起滚时锁定方向，前 0.22 秒免伤。",
+          laHit: "动画与命中判定",
+          laHitText: "动画事件控制命中判定的起止。每次判定用 HashSet 记录命中过的角色，同一角色的多个碰撞体只计一次伤害。",
+          laTest: "动作规则检查脚本覆盖连击时机、翻滚冷却、受击与死亡状态。动画和碰撞效果还需在场景中验证。",
+          laCredit: "角色、场景、动画及部分特效来自 Single-Minded Ryan 的 Unity 课程，用于学习与非商业展示。",
+          laCourse: "课程来源 ↗",
+          laChecks: "查看检查脚本 ↗",
           valleyMeta: "个人开发 · 3D 飞行射击",
           rocketMeta: "个人开发 · 3D 飞行闯关",
           jamMore: "提示词与开发复盘",
@@ -752,6 +829,25 @@
           jamBrief: "A portrait puzzle game with nine levels across three mines. I led turn flow, ball physics and Android delivery.",
           valleyBrief: "Fly through a canyon and switch between two lasers. I built an MVC weapon bar and pooled enemies for each wave.",
           rocketBrief: "Steer a rocket past moving obstacles and land on the finish pad. I built the flight controls, collision rules and level transitions.",
+          laStatus: "IN DEVELOPMENT",
+          laGenre: "3D Action Adventure",
+          laBrief: "A single-player melee prototype. Chain three attacks, roll out of recovery and clear two waves of enemies.",
+          laGuide: "Code guide ↗",
+          laShot: "View screenshot",
+          laShotTitle: "LittleAdventure · Main menu screenshot",
+          laAlt: "LittleAdventure main menu with armored characters among ruins and Start and Quit buttons at the bottom right.",
+          laClose: "Close screenshot",
+          laIntro: "Movement is camera-relative. Enemies use NavMesh to chase the player. The second wave spawns only after the first wave is cleared and the gate has fully lowered. Players can pause combat, restart after a win or defeat, or return to the main menu.",
+          laCombo: "Combo input buffer",
+          laComboText: "Each attack stores one early input. A click at 0.20 s triggers the next attack at 0.34 s. Repeated clicks cannot skip a step.",
+          laRoll: "Roll cancels",
+          laRollText: "Once 0.28 s has elapsed and the roll is ready, rolling cancels the attack and clears the queued input. It locks the direction and grants 0.22 s of invulnerability.",
+          laHit: "Animation and hit detection",
+          laHitText: "Animation events open and close the hit window. A HashSet tracks characters hit during that window, so multiple colliders on one character register only once.",
+          laTest: "The action checks cover combo timing, roll cooldown, hit reactions and death. Animation and collision behavior still need in-scene verification.",
+          laCredit: "Characters, environments, animations and some effects come from Single-Minded Ryan’s Unity course for learning and non-commercial use.",
+          laCourse: "Course credits ↗",
+          laChecks: "View action checks ↗",
           valleyMeta: "Solo project · 3D flight shooter",
           rocketMeta: "Solo project · 3D flight platformer",
           jamMore: "Prompts & process",
@@ -1060,7 +1156,10 @@
         });
       });
 
-      const demoDialog = document.querySelector('.demo-dialog');
+      const screenshotDialog = document.getElementById('adventure-shot');
+      document.querySelector('[aria-controls="adventure-shot"]').addEventListener('click', () => screenshotDialog.showModal());
+
+      const demoDialog = document.getElementById('video-dialog');
       demoDialog.addEventListener('close', () => demoDialog.querySelector('iframe')?.remove());
       document.querySelectorAll('.project-video-trigger[data-bvid]').forEach((trigger) => {
         trigger.addEventListener('click', () => {
