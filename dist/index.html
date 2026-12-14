@@ -132,10 +132,19 @@
       .quest-fold::after { content:"↑"; }
       .quest h4 { margin:0 auto 12px; font-size:1.2rem; line-height:1.45; }
       .process { margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--line); }
-      .process-steps { padding:0; margin:0; list-style:none; counter-reset:step; }
-      .process-steps > li { counter-increment:step; margin-top:20px; }
-      .process h5 { display:flex; align-items:baseline; gap:12px; margin:0 0 8px; font-size:1rem; color:var(--sun); }
-      .process h5::before { content:counter(step,decimal-leading-zero); font:10px var(--pixel); }
+      .process-steps { padding:0; margin:20px 0 0; list-style:none; counter-reset:step; }
+      .process-steps > li { counter-increment:step; border-top:1px solid var(--line); }
+      .process summary { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:baseline; gap:5px 12px; padding:16px 3px; cursor:pointer; list-style:none; }
+      .process summary::-webkit-details-marker { display:none; }
+      .process summary::before { content:counter(step,decimal-leading-zero); color:var(--sun); font:10px var(--pixel); }
+      .process summary::after { content:""; grid-area:1 / 3; align-self:center; width:8px; height:8px; border:solid var(--mint); border-width:0 2px 2px 0; transform:rotate(45deg); }
+      .process details[open] > summary::after { transform:rotate(225deg); }
+      .process summary span { font-weight:700; font-size:1rem; line-height:1.55; }
+      .process summary small { grid-column:2; font-size:14px; color:#bdcce7; }
+      .process summary:hover span,.process details[open] > summary span { color:var(--sun); }
+      .process details[open] { padding-bottom:8px; }
+      .process summary + .prompt { margin-top:0; }
+      .process h5 { margin:10px 0 8px; font-size:1rem; color:var(--sun); }
       .process blockquote,.prompt { padding:14px 18px; background:#132447; border-left:3px solid var(--mint); margin:12px 0 4px; }
       .process strong { display:block; margin-bottom:6px; color:var(--mint); font-size:13px; }
       .prompt { margin-bottom:12px; }
@@ -341,48 +350,113 @@
             </div>
             <div class="quest-details" id="jam-details" hidden>
               <div class="process">
-                <h4 data-i18n="processTitle">矿洞边框、方块预告与发球误触</h4>
-                <p data-i18n="processBrief">“去掉边框、让底部石头藏在装饰物后面、融入场景。” 这条反馈里有两个问题。矿洞边缘怎么画？玩家怎么提前看见下一排方块，又能判断球会在哪里反弹？</p>
+                <h4 data-i18n="processTitle">Lucky Break · 从单关原型到九关 Android 试玩版</h4>
+                <p data-i18n="processBrief">我们四人组队参加 Game Jam。我负责程序，和一名策划、两名美术一起做这款游戏。最初想验证的玩法很简单，找准角度把一串球打进缝隙，让它们来回反弹，连续击碎方块。</p>
                 <ol class="process-steps">
                   <li>
-                    <h5 data-i18n="artTitle">约束生成范围</h5>
-                    <p data-i18n="artText">把九块同屏截图和 19 张素材总览交给 image_gen。第一版要求保留构图，连突兀的矩形亮框也保留了。修订时把可改范围缩到边缘，锁定方块、数字、发射器和危险线，用断续的暗色岩壁取代亮框。生成图只用于美术对照。</p>
-                    <blockquote>
-                      <strong data-i18n="artLabel">初稿与修订 · 提示词节选（中译）</strong>
-                      <p data-i18n="artInitialPrompt">严格保留第一张参考图的构图，包括矿洞的矩形边框……</p>
-                      <p data-i18n="artRevisedPrompt">只修改这张竖屏像素风游戏设计稿四周的装饰边框。</p>
-                    </blockquote>
-                    <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/中期版/视觉重设计/生成记录.md" target="_blank" rel="noreferrer" data-i18n="artSource">查看完整提示词 ↗</a>
+                    <details open>
+                      <summary>
+                        <span data-i18n="mvpTitle">先做一关，验证反弹玩法</span>
+                        <small data-i18n="mvpPreview">把首日的 8 小时预算留给一局能玩完、能重开的 Windows 原型。</small>
+                      </summary>
+                      <div class="prompt">
+                        <strong data-i18n="mvpLabel">首轮开发提示词 · 根据 MVP 产品设计与技术方案复原</strong>
+                        <ol>
+                          <li data-i18n="mvpOne">用 Unity 6 做一个竖屏 2D 弹球原型。先用占位图形和一关固定布局，暂不做成长、存档和正式美术。</li>
+                          <li data-i18n="mvpTwo">棋盘宽 8 格。鼠标移动时预览到第一次碰撞的轨迹，左键锁定方向，从顶部每隔 0.08 秒发一颗球，共 12 颗。球碰左右墙和底边反弹，每次有效撞击让方块扣 1 点血。</li>
+                          <li data-i18n="mvpThree">球向上越过顶线时回收。点击「召回」可取消待发球、收回场上的球并保留伤害。全部球收回后先检查目标块。击碎目标就判胜，否则棋盘上移一格，从底部补行。方块越过危险线就判负。交付可独立运行的 Windows 包，验证胜负后都能重开。</li>
+                        </ol>
+                      </div>
+                      <p data-i18n="mvpResult">验收时用鼠标打完一局，再连续提前召回，故意让方块越线。无论胜负，点「重开」都应该回到第 1 轮。</p>
+                      <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/MVP/产品设计.md" target="_blank" rel="noreferrer" data-i18n="mvpSource">MVP 产品设计 ↗</a>
+                      <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/MVP/技术方案.md" target="_blank" rel="noreferrer" data-i18n="techSource">技术方案 ↗</a>
+                    </details>
                   </li>
                   <li>
-                    <h5 data-i18n="inputTitle">复测发现点「开始」就发球</h5>
-                    <div class="prompt">
-                      <strong data-i18n="inputLabel">调试提示词 · 依据构建 20 记录复原</strong>
-                      <p data-i18n="inputPrompt">按住「开始」进入瞄准，检查同一次按下是否被新启用的输入映射再次消费。启用瞄准、召回和暂停时先读取按键状态，已按住的键等松开再响应。请补回归测试，分别验证长按、松开、再次按下。</p>
-                    </div>
-                    <p data-i18n="inputResult">StartClickInputTests 验证了修复。按住「开始」时场上球数保持为 0，松开后再按才正常发射。</p>
-                    <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/中期版/构建20交付说明.md" target="_blank" rel="noreferrer" data-i18n="inputSource">构建 20 复测 ↗</a>
+                    <details>
+                      <summary>
+                        <span data-i18n="loopTitle">拆开棋盘规则、弹球物理和回合结算</span>
+                        <small data-i18n="loopPreview">Windows 实测五轮直射获胜，每轮发射后立即召回则在第五轮失败。首版 33 项自动化测试通过。</small>
+                      </summary>
+                      <p data-i18n="loopText">一轮 12 颗球分批发射。前面的球可能已经回收，后面的还没出发。只看场上有没有球，就可能让棋盘提前上移。</p>
+                      <div class="prompt">
+                        <strong data-i18n="loopLabel">分步实现提示词 · 根据 MVP 技术方案与提交记录复原</strong>
+                        <p data-i18n="loopPrompt">先用纯 C# 的 BoardState 处理占格、扣血和补行，再用 Rigidbody2D 处理反弹、CircleCast 预览首次碰撞。让 GameSession 分别记录待发球和在场球。两项都归零才结算，每轮只结算一次。逐项自测，通过一项再提交一项。</p>
+                      </div>
+                      <p data-i18n="loopResult">回归测试覆盖连发中途召回、重复召回和超时召回。直射能通关证明流程跑通了，但还得由策划试玩，判断借墙反弹是否值得。</p>
+                      <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/MVP/交付说明.md" target="_blank" rel="noreferrer" data-i18n="loopSource">MVP 构建与自测 ↗</a>
+                    </details>
                   </li>
                   <li>
-                    <h5 data-i18n="buildTitle">把“藏在后面”拆成可测试的规则</h5>
-                    <p data-i18n="buildText">Locus 的第一版在底部加了一堵深色墙，连原有的岩石轮廓也盖住了。修订时把画面遮挡、下一排预告和物理边界分开处理。</p>
-                    <div class="prompt">
-                      <strong data-i18n="promptLabel">开发提示词 · 依据修改计划和构建记录复原</strong>
-                      <ol>
-                        <li data-i18n="promptOne">只从现有背景原位提取岩石和水晶，其余像素透明。把它们放在方块前、UI 后。保留 y = 0 的反弹面，不加碰撞体。</li>
-                        <li data-i18n="promptTwo">只读预览下一排，列位与宽度对齐棋盘，不推进关卡游标。预告不显示数字，不参与物理。升排时从预告原位接手，到第 0 行再显示数字。</li>
-                        <li data-i18n="promptThree">先把前景叠回背景逐像素比对，再冻结交接首帧检查位置。最后清空棋盘实射，确认球仍在原底边反弹。</li>
-                      </ol>
-                    </div>
-                    <p data-i18n="buildResult">构建 22 用 TryPeekIncomingRow 只读获取下一排。前景叠回原图后像素差异为 0，三个方块在交接首帧都从 y = −0.55 起步。空场实射时球心最低到 y = 0.12，恰好等于球半径。</p>
-                    <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/中期版/待上场区与原生前景修改计划.md" target="_blank" rel="noreferrer" data-i18n="planSource">修改计划 ↗</a>
-                    <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/中期版/构建22交付说明.md" target="_blank" rel="noreferrer" data-i18n="buildSource">构建 22 验收 ↗</a>
+                    <details>
+                      <summary>
+                        <span data-i18n="growthTitle">从一关扩到九关，给策划留出调参空间</span>
+                        <small data-i18n="growthPreview">先做三关验证跨关加球，再用离线编辑器接入策划的九关配置。</small>
+                      </summary>
+                      <p data-i18n="growthText">成长版里，打碎奖励块后要等通关才加球，失败重试不能重复领取。策划用浏览器调整布局和血量，导出 JSON 后就能在游戏里重载。</p>
+                      <div class="prompt">
+                        <strong data-i18n="growthLabel">修订提示词 · 根据成长版 P0 交付记录复原</strong>
+                        <p data-i18n="growthPrompt">三关配置已经导出，Unity 里第一关却显示 Stage 1/1，打完直接结束。请从默认入口复现，不要给测试指定配置路径。检查编辑器和独立包各自读取的目录。修复后实射打通第一关，确认拿到 +3 奖励，带 15 颗球进入第二关。</p>
+                      </div>
+                      <p data-i18n="growthResult">Unity 编辑器原先回退到了内置单关。改为读取项目的 Config 目录后，三关版 PlayMode 通过 27/27。构建 15 的独立包里，选关列表已能显示全部九关。</p>
+                      <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/成长版/交付说明.md" target="_blank" rel="noreferrer" data-i18n="growthSource">三关与编辑器验收 ↗</a>
+                      <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/中期版/构建15交付说明.md" target="_blank" rel="noreferrer" data-i18n="nineSource">九关构建记录 ↗</a>
+                    </details>
                   </li>
                   <li>
-                    <h5 data-i18n="rcTitle">用回归测试找出换图后的偏差</h5>
-                    <p data-i18n="rcText">Android RC1 首轮 PlayMode 通过 102/115。其中一项报告前景红色通道偏差。第 1–3 关换了背景，前景仍沿用旧图颜色。给生成脚本加上 --preserve-alpha，保留验收过的遮罩，从新背景重新取色。</p>
-                    <p data-i18n="rcResult">逐项修复 13 个失败用例后，原断言全部保留。EditMode 144/144、PlayMode 115/115 通过，产出 Android ARM64 测试包。真机九关联测与帧率测量仍待验证。</p>
-                    <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/最终版/RC1构建记录.md" target="_blank" rel="noreferrer" data-i18n="rcSource">RC1 构建记录 ↗</a>
+                    <details>
+                      <summary>
+                        <span data-i18n="inputTitle">修复点击「开始」时的误发球</span>
+                        <small data-i18n="inputPreview">一次按下跨过了两个界面。新启用的瞄准输入把它当成了发球指令。</small>
+                      </summary>
+                      <div class="prompt">
+                        <strong data-i18n="inputLabel">调试提示词 · 依据构建 20 记录复原</strong>
+                        <p data-i18n="inputPrompt">按住「开始」进入瞄准，检查同一次按下是否被新启用的输入映射再次消费。启用瞄准、召回和暂停时先读取按键状态，已按住的键等松开再响应。请补回归测试，分别验证长按、松开、再次按下。</p>
+                      </div>
+                      <p data-i18n="inputResult">StartClickInputTests 验证了修复。按住「开始」时场上球数保持为 0，松开后再按才正常发射。</p>
+                      <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/中期版/构建20交付说明.md" target="_blank" rel="noreferrer" data-i18n="inputSource">构建 20 复测 ↗</a>
+                    </details>
+                  </li>
+                  <li>
+                    <details>
+                      <summary>
+                        <span data-i18n="artTitle">让矿洞融入棋盘，保留清晰的反弹边界</span>
+                        <small data-i18n="artPreview">分两步处理美术参考图和游戏内遮挡，再逐帧检查下一排方块如何升起。</small>
+                      </summary>
+                      <p data-i18n="artText">用九块同屏截图和 19 张素材总览生成矿洞概念图。初稿要求保留整体构图，突兀的矩形亮框也跟着保留了。修订时把可改范围缩到边缘，锁定方块、数字、发射器和危险线，让 image_gen 用断续的暗色岩壁取代亮框。生成图只用于美术对照。</p>
+                      <blockquote>
+                        <strong data-i18n="artLabel">初稿与修订 · 提示词节选（中译）</strong>
+                        <p data-i18n="artInitialPrompt">严格保留第一张参考图的构图，包括矿洞的矩形边框……</p>
+                        <p data-i18n="artRevisedPrompt">只修改这张竖屏像素风游戏设计稿四周的装饰边框。</p>
+                      </blockquote>
+                      <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/中期版/视觉重设计/生成记录.md" target="_blank" rel="noreferrer" data-i18n="artSource">查看完整提示词 ↗</a>
+                      <h5 data-i18n="buildTitle">把「藏在岩石后面」拆成可测试的规则</h5>
+                      <p data-i18n="buildText">Locus 的第一版在底部加了一堵深色墙，连原有的岩石轮廓也盖住了。修订时把画面遮挡、下一排预告和物理边界分开处理。</p>
+                      <div class="prompt">
+                        <strong data-i18n="promptLabel">开发提示词 · 依据修改计划和构建记录复原</strong>
+                        <ol>
+                          <li data-i18n="promptOne">只从现有背景原位提取岩石和水晶，其余像素透明。把它们放在方块前、UI 后。保留 y = 0 的反弹面，不加碰撞体。</li>
+                          <li data-i18n="promptTwo">只读预览下一排，列位与宽度对齐棋盘，不推进关卡游标。预告不显示数字，不参与物理。升排时从预告原位接手，到第 0 行再显示数字。</li>
+                          <li data-i18n="promptThree">先把前景叠回背景逐像素比对，再冻结交接首帧检查位置。最后清空棋盘实射，确认球仍在原底边反弹。</li>
+                        </ol>
+                      </div>
+                      <p data-i18n="buildResult">构建 22 用 TryPeekIncomingRow 只读获取下一排。前景叠回原图后像素差异为 0，三个方块在交接首帧都从 y = −0.55 起步。空场实射时球心最低到 y = 0.12，恰好等于球半径。</p>
+                      <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/中期版/待上场区与原生前景修改计划.md" target="_blank" rel="noreferrer" data-i18n="planSource">修改计划 ↗</a>
+                      <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/中期版/构建22交付说明.md" target="_blank" rel="noreferrer" data-i18n="buildSource">构建 22 验收 ↗</a>
+                    </details>
+                  </li>
+                  <li>
+                    <details>
+                      <summary>
+                        <span data-i18n="rcTitle">交付 Android 试玩版，复查发布候选包</span>
+                        <small data-i18n="rcPreview">Game Jam 提交包为 Demo 03。后续 RC1 通过 259 项自动化测试。</small>
+                      </summary>
+                      <p data-i18n="deliveryText">最终的九关分为青晶、紫晶和玫红金晶三组矿洞。手机上改用拖动瞄准、松手发射，底部保留召回按钮。团队将 ARM64 安装包和操作说明一起打包。</p>
+                      <p data-i18n="rcText">Android RC1 首轮 PlayMode 通过 102/115。其中一项报告前景红色通道偏差。第 1–3 关换了背景，前景仍沿用旧图颜色。给生成脚本加上 --preserve-alpha，保留验收过的遮罩，从新背景重新取色。</p>
+                      <p data-i18n="rcResult">逐项修复 13 个失败用例，保留原有断言，EditMode 144/144、PlayMode 115/115 全部通过。RC1 记录中，真机连续打完九关和逐帧测量仍待验证。</p>
+                      <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/最终版/GameJam提交信息.md" target="_blank" rel="noreferrer" data-i18n="demoSource">Game Jam 提交资料 ↗</a>
+                      <a href="https://github.com/fan047/jamgame2D/blob/main/Docs/最终版/RC1构建记录.md" target="_blank" rel="noreferrer" data-i18n="rcSource">RC1 构建记录 ↗</a>
+                    </details>
                   </li>
                 </ol>
               </div>
@@ -550,21 +624,45 @@
           moreProject: "项目详情",
           foldProject: "收起详情",
           closeVideo: "关闭视频",
-          processTitle: "矿洞边框、方块预告与发球误触",
-          processBrief: "“去掉边框、让底部石头藏在装饰物后面、融入场景。” 这条反馈里有两个问题。矿洞边缘怎么画？玩家怎么提前看见下一排方块，又能判断球会在哪里反弹？",
-          artTitle: "约束生成范围",
-          artText: "把九块同屏截图和 19 张素材总览交给 image_gen。第一版要求保留构图，连突兀的矩形亮框也保留了。修订时把可改范围缩到边缘，锁定方块、数字、发射器和危险线，用断续的暗色岩壁取代亮框。生成图只用于美术对照。",
-          artLabel: "初稿与修订 · 提示词节选（中译）",
-          artInitialPrompt: "严格保留第一张参考图的构图，包括矿洞的矩形边框……",
-          artRevisedPrompt: "只修改这张竖屏像素风游戏设计稿四周的装饰边框。",
-          artSource: "查看完整提示词 ↗",
-          buildTitle: "把“藏在后面”拆成可测试的规则",
-          buildText: "Locus 的第一版在底部加了一堵深色墙，连原有的岩石轮廓也盖住了。修订时把画面遮挡、下一排预告和物理边界分开处理。",
-          inputTitle: "复测发现点「开始」就发球",
+          processTitle: "Lucky Break · 从单关原型到九关 Android 试玩版",
+          processBrief: "我们四人组队参加 Game Jam。我负责程序，和一名策划、两名美术一起做这款游戏。最初想验证的玩法很简单，找准角度把一串球打进缝隙，让它们来回反弹，连续击碎方块。",
+          mvpLabel: "首轮开发提示词 · 根据 MVP 产品设计与技术方案复原",
+          mvpOne: "用 Unity 6 做一个竖屏 2D 弹球原型。先用占位图形和一关固定布局，暂不做成长、存档和正式美术。",
+          mvpTwo: "棋盘宽 8 格。鼠标移动时预览到第一次碰撞的轨迹，左键锁定方向，从顶部每隔 0.08 秒发一颗球，共 12 颗。球碰左右墙和底边反弹，每次有效撞击让方块扣 1 点血。",
+          mvpThree: "球向上越过顶线时回收。点击「召回」可取消待发球、收回场上的球并保留伤害。全部球收回后先检查目标块。击碎目标就判胜，否则棋盘上移一格，从底部补行。方块越过危险线就判负。交付可独立运行的 Windows 包，验证胜负后都能重开。",
+          mvpResult: "验收时用鼠标打完一局，再连续提前召回，故意让方块越线。无论胜负，点「重开」都应该回到第 1 轮。",
+          mvpSource: "MVP 产品设计 ↗",
+          techSource: "技术方案 ↗",
+          mvpTitle: "先做一关，验证反弹玩法",
+          mvpPreview: "把首日的 8 小时预算留给一局能玩完、能重开的 Windows 原型。",
+          loopText: "一轮 12 颗球分批发射。前面的球可能已经回收，后面的还没出发。只看场上有没有球，就可能让棋盘提前上移。",
+          loopLabel: "分步实现提示词 · 根据 MVP 技术方案与提交记录复原",
+          loopPrompt: "先用纯 C# 的 BoardState 处理占格、扣血和补行，再用 Rigidbody2D 处理反弹、CircleCast 预览首次碰撞。让 GameSession 分别记录待发球和在场球。两项都归零才结算，每轮只结算一次。逐项自测，通过一项再提交一项。",
+          loopResult: "回归测试覆盖连发中途召回、重复召回和超时召回。直射能通关证明流程跑通了，但还得由策划试玩，判断借墙反弹是否值得。",
+          loopSource: "MVP 构建与自测 ↗",
+          loopTitle: "拆开棋盘规则、弹球物理和回合结算",
+          loopPreview: "Windows 实测五轮直射获胜，每轮发射后立即召回则在第五轮失败。首版 33 项自动化测试通过。",
+          growthText: "成长版里，打碎奖励块后要等通关才加球，失败重试不能重复领取。策划用浏览器调整布局和血量，导出 JSON 后就能在游戏里重载。",
+          growthLabel: "修订提示词 · 根据成长版 P0 交付记录复原",
+          growthPrompt: "三关配置已经导出，Unity 里第一关却显示 Stage 1/1，打完直接结束。请从默认入口复现，不要给测试指定配置路径。检查编辑器和独立包各自读取的目录。修复后实射打通第一关，确认拿到 +3 奖励，带 15 颗球进入第二关。",
+          growthResult: "Unity 编辑器原先回退到了内置单关。改为读取项目的 Config 目录后，三关版 PlayMode 通过 27/27。构建 15 的独立包里，选关列表已能显示全部九关。",
+          growthSource: "三关与编辑器验收 ↗",
+          nineSource: "九关构建记录 ↗",
+          growthTitle: "从一关扩到九关，给策划留出调参空间",
+          growthPreview: "先做三关验证跨关加球，再用离线编辑器接入策划的九关配置。",
           inputLabel: "调试提示词 · 依据构建 20 记录复原",
           inputPrompt: "按住「开始」进入瞄准，检查同一次按下是否被新启用的输入映射再次消费。启用瞄准、召回和暂停时先读取按键状态，已按住的键等松开再响应。请补回归测试，分别验证长按、松开、再次按下。",
           inputResult: "StartClickInputTests 验证了修复。按住「开始」时场上球数保持为 0，松开后再按才正常发射。",
           inputSource: "构建 20 复测 ↗",
+          inputTitle: "修复点击「开始」时的误发球",
+          inputPreview: "一次按下跨过了两个界面。新启用的瞄准输入把它当成了发球指令。",
+          artText: "用九块同屏截图和 19 张素材总览生成矿洞概念图。初稿要求保留整体构图，突兀的矩形亮框也跟着保留了。修订时把可改范围缩到边缘，锁定方块、数字、发射器和危险线，让 image_gen 用断续的暗色岩壁取代亮框。生成图只用于美术对照。",
+          artLabel: "初稿与修订 · 提示词节选（中译）",
+          artInitialPrompt: "严格保留第一张参考图的构图，包括矿洞的矩形边框……",
+          artRevisedPrompt: "只修改这张竖屏像素风游戏设计稿四周的装饰边框。",
+          artSource: "查看完整提示词 ↗",
+          buildTitle: "把「藏在岩石后面」拆成可测试的规则",
+          buildText: "Locus 的第一版在底部加了一堵深色墙，连原有的岩石轮廓也盖住了。修订时把画面遮挡、下一排预告和物理边界分开处理。",
           promptLabel: "开发提示词 · 依据修改计划和构建记录复原",
           promptOne: "只从现有背景原位提取岩石和水晶，其余像素透明。把它们放在方块前、UI 后。保留 y = 0 的反弹面，不加碰撞体。",
           promptTwo: "只读预览下一排，列位与宽度对齐棋盘，不推进关卡游标。预告不显示数字，不参与物理。升排时从预告原位接手，到第 0 行再显示数字。",
@@ -572,10 +670,15 @@
           buildResult: "构建 22 用 TryPeekIncomingRow 只读获取下一排。前景叠回原图后像素差异为 0，三个方块在交接首帧都从 y = −0.55 起步。空场实射时球心最低到 y = 0.12，恰好等于球半径。",
           planSource: "修改计划 ↗",
           buildSource: "构建 22 验收 ↗",
-          rcTitle: "用回归测试找出换图后的偏差",
+          artTitle: "让矿洞融入棋盘，保留清晰的反弹边界",
+          artPreview: "分两步处理美术参考图和游戏内遮挡，再逐帧检查下一排方块如何升起。",
+          deliveryText: "最终的九关分为青晶、紫晶和玫红金晶三组矿洞。手机上改用拖动瞄准、松手发射，底部保留召回按钮。团队将 ARM64 安装包和操作说明一起打包。",
           rcText: "Android RC1 首轮 PlayMode 通过 102/115。其中一项报告前景红色通道偏差。第 1–3 关换了背景，前景仍沿用旧图颜色。给生成脚本加上 --preserve-alpha，保留验收过的遮罩，从新背景重新取色。",
-          rcResult: "逐项修复 13 个失败用例后，原断言全部保留。EditMode 144/144、PlayMode 115/115 通过，产出 Android ARM64 测试包。真机九关联测与帧率测量仍待验证。",
+          rcResult: "逐项修复 13 个失败用例，保留原有断言，EditMode 144/144、PlayMode 115/115 全部通过。RC1 记录中，真机连续打完九关和逐帧测量仍待验证。",
+          demoSource: "Game Jam 提交资料 ↗",
           rcSource: "RC1 构建记录 ↗",
+          rcTitle: "交付 Android 试玩版，复查发布候选包",
+          rcPreview: "Game Jam 提交包为 Demo 03。后续 RC1 通过 259 项自动化测试。",
           gameOverview: "玩法与技术实现",
           skillsKicker: '已装备技能', skillsTitle: '技能装备', programmingTitle: '编程语言', programmingBody: '熟悉 C# 的类与封装、枚举、泛型集合、委托与事件；在 Lucky Break 中用于规则层建模、事件驱动的表现刷新与配置校验。', unityTitle: 'Unity 开发', unityBody: '使用场景与预制体、Input System、2D 物理、uGUI / TMP 与对象池；在 Lucky Break 中完成九关弹球玩法、主题呈现与 Android 构建。', engineeringTitle: '工程化与测试', engineeringBody: '为 Lucky Break 搭建规则 / 运行时 / 表现分层，维护 259 条 EditMode + PlayMode 用例（144 + 115）；关卡与音效使用外部 JSON 配置，并做版本与边界校验。', collabTitle: '协作与交付', collabBody: '熟悉 Git 分支、提交与合并流程，按文档驱动交付并归档构建与校验值；使用 Codex、DeepSeek Harness 辅助拆解、定位与验证。',
           contactKicker: '开放通讯', contactTitle: '联络频道', contactIntro: '选择一种方式与我建立联系，期待和你聊聊游戏与开发。', contactSignal: '通讯通道已开启', emailHubTitle: '邮箱通道', emailHubHint: '点击任意邮箱即可复制', emailLabel: '邮箱', qqEmail: 'QQ 邮箱', neteaseEmail: '网易邮箱', gmail: '谷歌邮箱', phoneLabel: '手机号', wechatLabel: '微信', copyAction: '复制', copySuccess: '已复制到剪贴板', copyFailed: '复制失败，请手动复制', qqEmailAria: '复制 QQ 邮箱：2974291990@qq.com', neteaseEmailAria: '复制 网易邮箱：18904860196@163.com', gmailAria: '复制 谷歌邮箱：demetricedominequejulina@gmail.com', phoneAria: '复制手机号：18904860196', qqAria: '复制 QQ：2974291990', wechatAria: '复制微信：wei318047', footerText: '© 2026 王帆 · 游戏客户端开发 · 档案结束'
@@ -595,21 +698,45 @@
           moreProject: "Details",
           foldProject: "Close details",
           closeVideo: "Close video",
-          processTitle: "Cave edges, row previews and an accidental launch",
-          processBrief: "“Remove the frame, tuck the bottom blocks behind the scenery and make them blend in.” This raised two questions. How should the cave edges look? How can players see the incoming row and still predict where the ball will bounce?",
-          artTitle: "Define what the model can change",
+          processTitle: "Lucky Break · From a one-level prototype to nine levels on Android",
+          processBrief: "I led programming alongside a designer and two artists. Our first question was simple. Could a player find an angle that would send a volley through a gap and break several blocks as the balls ricocheted?",
+          mvpLabel: "Initial development prompt · Reconstructed from the MVP brief and technical plan",
+          mvpOne: "Build a portrait 2D ball game in Unity 6. Use placeholder shapes and one fixed level. Leave progression, saves and final art for later.",
+          mvpTwo: "Use an eight-column board. Preview the path to the first collision as the mouse moves. On click, lock the direction and fire 12 balls from the top, 0.08 seconds apart. Bounce off the sides and floor. Each valid hit removes one point of health.",
+          mvpThree: "Collect balls that cross the top line on the way up. Tapping Recall cancels queued shots and returns active balls without undoing damage. Once all balls return, check the target first. If it broke, award a win. Otherwise move the board up one row and refill from below. Lose if a block crosses the danger line. Deliver a standalone Windows build and verify restart after both outcomes.",
+          mvpResult: "The acceptance check used two runs with real mouse input. Play to a win, then force a loss by recalling each volley early. Both runs had to restart at round one.",
+          mvpSource: "MVP brief ↗",
+          techSource: "Technical plan ↗",
+          mvpTitle: "Test the core mechanic in one level",
+          mvpPreview: "We budgeted eight hours for a playable, restartable Windows prototype.",
+          loopText: "The 12 balls launch in sequence. A ball can return while others are still queued. Checking only the balls on the board could advance the turn too soon.",
+          loopLabel: "Implementation prompt · Reconstructed from the MVP plan and commit log",
+          loopPrompt: "Start with a plain C# BoardState for occupancy, damage and row insertion. Use Rigidbody2D for bounces and CircleCast for the first impact preview. Have GameSession track queued and active balls separately. Resolve the turn exactly once, only when both counts reach zero. Test and commit each step before moving on.",
+          loopResult: "Regression tests covered mid-volley, repeated and timed recalls. Winning with straight shots verified the loop. The designer still needed to playtest whether bank shots were worth taking.",
+          loopSource: "MVP build and tests ↗",
+          loopTitle: "Separate board rules, physics and turn flow",
+          loopPreview: "Five straight volleys won. Five immediate recalls lost. All 33 MVP tests passed.",
+          growthText: "Bonus blocks paid out only after a win, so retrying a level could not duplicate a reward. The designer could edit layouts and health in a browser, export JSON and reload it in the game.",
+          growthLabel: "Revised prompt · Reconstructed from the P0 delivery notes",
+          growthPrompt: "The three-level configuration is exported, but Unity shows Stage 1/1 and ends the run after one level. Reproduce from the default entry without injecting a config path. Check the editor and standalone directories separately. After the fix, play through level one, earn +3 and enter level two with 15 balls.",
+          growthResult: "Unity had fallen back to the built-in level. Reading the project Config directory in the editor fixed it. All 27 PlayMode tests passed, and Build 15 exposed nine selectable levels in the standalone game.",
+          growthSource: "Three-level build and editor ↗",
+          nineSource: "Nine-level build ↗",
+          growthTitle: "Scale to nine levels and give the designer tuning tools",
+          growthPreview: "We tested bonus balls across three levels, then loaded nine levels from the offline editor.",
+          inputLabel: "Debugging prompt · Reconstructed from Build 20",
+          inputPrompt: "Hold Start while entering aim mode. Check if the newly enabled input map consumes the same press twice. Read held inputs when enabling aim, recall and pause. Ignore held buttons until release. Cover the hold, release and second press in a regression test.",
+          inputResult: "StartClickInputTests confirmed that the active ball count stayed at zero while Start was held. Releasing and pressing again fired normally.",
+          inputSource: "Build 20 regression tests ↗",
+          inputTitle: "Fix an unintended launch on Start",
+          inputPreview: "One click crossed two screens. The newly enabled aiming controls treated it as a shot.",
           artText: "The first image_gen prompt used a nine-block game screen and a sheet of 19 sprites. Preserving the whole composition kept the distracting frame. The revision limited edits to the edges and locked the blocks, numbers, launcher and danger line. Broken, dark rock edges replaced the bright frame in the concept art.",
           artLabel: "Initial and revised prompts · Original excerpts",
           artInitialPrompt: "Keep the exact composition of the first input: rectangular mine frame…",
           artRevisedPrompt: "Edit ONLY the decorative perimeter border of this portrait pixel-art game design mockup.",
           artSource: "Full design prompts ↗",
-          buildTitle: "Turn “behind the scenery” into testable rules",
+          buildTitle: "Turn “behind the rocks” into testable rules",
           buildText: "The first Locus pass added a dark wall that hid the original rock silhouettes. The revised brief separated foreground masking, the incoming row and the physics boundary.",
-          inputTitle: "Playtest bug · Start also fired a ball",
-          inputLabel: "Debugging prompt · Reconstructed from Build 20",
-          inputPrompt: "Hold Start while entering aim mode. Check if the newly enabled input map consumes the same press twice. Read held inputs when enabling aim, recall and pause. Ignore held buttons until release. Cover the hold, release and second press in a regression test.",
-          inputResult: "StartClickInputTests confirmed that the active ball count stayed at zero while Start was held. Releasing and pressing again fired normally.",
-          inputSource: "Build 20 regression tests ↗",
           promptLabel: "Development prompt · Reconstructed from the plan and build notes",
           promptOne: "Extract rocks and crystals in place from the existing background. Make all other pixels transparent. Draw this layer above blocks and below the UI. Keep the bounce plane at y = 0. Add no colliders.",
           promptTwo: "Peek at the next row without advancing the level cursor. Match each column and width. Hide numbers and disable physics on previews. Start the real row at the preview position and show numbers only when it lands in row 0.",
@@ -617,10 +744,15 @@
           buildResult: "Build 22 used TryPeekIncomingRow to read the next row. The composite had zero pixel differences. All three blocks started at y = −0.55 on the handoff frame. The ball bounced with its center at y = 0.12, exactly one radius above the floor.",
           planSource: "Revised brief ↗",
           buildSource: "Build 22 checks ↗",
-          rcTitle: "Catch a regression after an art update",
+          artTitle: "Blend the cave into the board without hiding the bounce line",
+          artPreview: "We refined the concept art, built the foreground layer and checked the incoming row frame by frame.",
+          deliveryText: "The nine levels span three mines with cyan, violet and magenta-gold crystals. On mobile, players drag to aim, release to fire and tap Recall at the bottom. The team packaged the ARM64 APK with play instructions.",
           rcText: "The first Android RC1 PlayMode run passed 102 of 115 tests. One check flagged a red-channel mismatch. Levels 1–3 had new backgrounds but the foreground still used the old colors. Adding --preserve-alpha to the generator kept the approved mask and sampled colors from the new art.",
-          rcResult: "After fixes for all 13 failures, the original assertions passed in EditMode (144/144) and PlayMode (115/115). The team built an Android ARM64 test package. A full nine-level device playthrough and frame-rate measurements were still pending at RC1.",
+          rcResult: "After fixes for all 13 failures, the original assertions passed in EditMode (144/144) and PlayMode (115/115). The RC1 report still listed a continuous nine-level device playthrough and frame-rate measurements as pending.",
+          demoSource: "Game Jam submission ↗",
           rcSource: "RC1 build report ↗",
+          rcTitle: "Deliver the Android demo and verify the release candidate",
+          rcPreview: "Demo 03 was the Game Jam submission build. The subsequent RC1 passed all 259 automated tests.",
           gameOverview: "Gameplay & implementation",
           skillsKicker: 'EQUIPPED SKILLS', skillsTitle: 'Skills', programmingTitle: 'Programming', programmingBody: 'Familiar with classes and encapsulation, enums, generic collections, delegates, and events in C#; applied them to rules-layer modeling, event-driven presentation updates, and config validation in Lucky Break.', unityTitle: 'Unity Development', unityBody: 'Used scenes and prefabs, the Input System, 2D physics, uGUI / TMP, and object pooling to build the nine-level ball-bouncing gameplay, themed presentation, and Android build in Lucky Break.', engineeringTitle: 'Engineering & Testing', engineeringBody: 'Built the rules/runtime/presentation split for Lucky Break and maintain 259 EditMode + PlayMode tests (144 + 115); levels and audio are driven by external JSON with version and bounds validation.', collabTitle: 'Collaboration & Delivery', collabBody: 'Familiar with Git branches, commits, and merges; deliver from written specs and archive builds with checksums; use Codex and DeepSeek Harness to break down tasks, investigate, and verify.',
           contactKicker: 'OPEN COMMS', contactTitle: 'Contact', contactIntro: 'Choose a channel to get in touch and talk games or development.', contactSignal: 'CHANNEL ACTIVE', emailHubTitle: 'EMAIL CHANNELS', emailHubHint: 'Select any address to copy it', emailLabel: 'Email', qqEmail: 'QQ Mail', neteaseEmail: 'NetEase Mail', gmail: 'Gmail', phoneLabel: 'Phone', wechatLabel: 'WeChat', copyAction: 'COPY', copySuccess: 'Copied to clipboard', copyFailed: 'Copy failed — please copy manually', qqEmailAria: 'Copy QQ Mail: 2974291990@qq.com', neteaseEmailAria: 'Copy NetEase Mail: 18904860196@163.com', gmailAria: 'Copy Gmail: demetricedominequejulina@gmail.com', phoneAria: 'Copy Phone: 18904860196', qqAria: 'Copy QQ: 2974291990', wechatAria: 'Copy WeChat: wei318047', footerText: '© 2026 WANG FAN · GAME CLIENT DEVELOPER · END OF PROFILE'
