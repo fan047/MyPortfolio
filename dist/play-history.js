@@ -5,10 +5,18 @@ const playHistory = [
     games: [
       { zh: "原神", en: "Genshin Impact", hours: 200, plus: true },
       { zh: "鸣潮", en: "Wuthering Waves", hours: 150, plus: true },
-      { zh: "黑神话：悟空", en: "Black Myth: Wukong", hours: 62.4 },
-      { zh: "明日方舟：终末地", en: "Arknights: Endfield", hours: 50, plus: true },
-      { zh: "艾尔登法环", en: "Elden Ring", hours: 50, plus: true },
-      { zh: "神之天平", en: "ASTLIBRA Revision", hours: 34.5 },
+      { zh: "黑神话：悟空", en: "Black Myth: Wukong", hours: 62.4,
+        noteZh: "魂系 ARPG，后期感觉明显有点赶工，但整体还是很棒的，特别是杨戬战，做得很好。",
+        noteEn: "A Soulslike action RPG. The late game felt pretty rushed to me, but I still loved it overall. The fight with Erlang Shen was a real highlight." },
+      { zh: "明日方舟：终末地", en: "Arknights: Endfield", hours: 50, plus: true,
+        noteZh: "第一次体验工厂玩法，虽然复杂，但是很有趣。不过后期就跟不上了，只能用别人的蓝图。",
+        noteEn: "My first taste of factory building. Complicated, but a lot of fun. By the late game I was in over my head and had to borrow other people’s blueprints." },
+      { zh: "艾尔登法环", en: "Elden Ring", hours: 50, plus: true,
+        noteZh: "魂系开放世界 RPG，我的第一款魂游。从那以后，玩什么游戏进房间都得先看角落和天花板。",
+        noteEn: "An open-world RPG and my first Souls game. Ever since, whenever I walk into a room in any game, I check the corners and the ceiling first." },
+      { zh: "神之天平", en: "ASTLIBRA Revision", hours: 34.5,
+        noteZh: "独游制作人都该玩一玩的作品。很佩服作者在目标驱动上的设计，能让我一遍遍跑同样的地图还不觉得腻。",
+        noteEn: "Every indie dev should give this one a go. I’m impressed by how the developer kept giving me reasons to revisit the same maps without ever getting bored." },
       { zh: "剑星", en: "Stellar Blade", hours: 23.2 }
     ] },
   { code: 'JRPG', zh: '日式角色扮演', en: 'Japanese RPG', color: 'gold',
@@ -39,7 +47,9 @@ const playHistory = [
   { code: 'SIM', zh: '模拟经营', en: 'Simulation', color: 'leaf',
     icon: 'M2 4h7v2h2v2h2V5h3V3h6v6h-2v2h-6v7h4v3H6v-3h5v-5H6v-2H4V9H2z',
     games: [
-      { zh: "星露谷物语", en: "Stardew Valley", hours: 184.4 },
+      { zh: "星露谷物语", en: "Stardew Valley", hours: 184.4,
+        noteZh: "让我着魔的一部作品。感觉作者在目标驱动这块做得真的好，原版通关后又打了一堆 Mod，就为了能再玩久一点。",
+        noteEn: "I was hooked. The developer has a real knack for giving me one more thing to work toward. Once I’d finished the vanilla game, I installed a ton of mods just to keep playing." },
       { zh: "放松时光：与你共享 Lo-Fi 故事", en: "Chill with You: Lo-Fi Story", hours: 92.8 },
       { zh: "欧洲卡车模拟2", en: "Euro Truck Simulator 2", hours: 16 },
       { zh: "梦幻魔法公主", en: "Magical Princess", hours: 10.7 }
@@ -48,7 +58,9 @@ const playHistory = [
     icon: 'M2 3h20v13h-3v3h-4v3H9v-3H5v-3H2zM6 7v7h3v3h3V7z',
     games: [
       { zh: "崩坏：星穹铁道", en: "Honkai: Star Rail", hours: 200, plus: true },
-      { zh: "光与影：33号远征队", en: "Clair Obscur: Expedition 33", hours: 40, plus: true },
+      { zh: "光与影：33号远征队", en: "Clair Obscur: Expedition 33", hours: 40, plus: true,
+        noteZh: "法兰西的 JRPG。战斗里加了即时操作，意外地不错。剧情更是跳出了传统 JRPG 的叙事框架，很大胆，很有想法。",
+        noteEn: "A French JRPG. The real-time inputs in combat worked surprisingly well. What really got me was how far the story strayed from the usual JRPG formula. Bold and inventive." },
       { zh: "三角符文", en: "DELTARUNE", hours: 17.9 },
       { zh: "边狱巴士公司", en: "Limbus Company", hours: 13.6 }
     ] },
@@ -56,23 +68,33 @@ const playHistory = [
     icon: 'M4 3h4v4h2V3h4v4h2V3h4v8h-2v8h2v3H4v-3h2v-8H4zM10 13v6h4v-6z',
     games: [
       { zh: "明日方舟", en: "Arknights", hours: 200, plus: true },
-      { zh: "植物大战僵尸", en: "Plants vs. Zombies", hours: 12.1 }
+      { zh: "植物大战僵尸", en: "Plants vs. Zombies", hours: 12.1,
+        noteZh: "伟大无需多言，我的电子游戏启蒙作。",
+        noteEn: "Its greatness speaks for itself. This is the game that got me into gaming." }
     ] },
   { code: 'AAVG', zh: '动作冒险', en: 'Action adventure', color: 'sky',
     icon: 'M8 2h8v2h4v4h2v8h-2v4h-4v2H8v-2H4v-4H2V8h2V4h4zM17 7h-4v2H9v4H7v4h4v-2h4v-4h2z',
     games: [
-      { zh: "塞尔达传说系列", en: "The Legend of Zelda series", hours: 60, plus: true },
-      { zh: "荒野大镖客：救赎2", en: "Red Dead Redemption 2", hours: 56.9 },
+      { zh: "塞尔达传说系列", en: "The Legend of Zelda series", hours: 60, plus: true,
+        noteZh: "天才般的设计，领先业界的创意。",
+        noteEn: "Genius design, with ideas years ahead of the industry." },
+      { zh: "荒野大镖客：救赎2", en: "Red Dead Redemption 2", hours: 56.9,
+        noteZh: "完全沉浸式的开放世界体验，R 星对细节的把控真的强。",
+        noteEn: "I got completely lost in this open world. Rockstar’s attention to detail is unreal." },
       { zh: "侠盗猎车手 V", en: "Grand Theft Auto V", hours: 52.1 },
       { zh: "双影奇境", en: "Split Fiction", hours: 14.8 },
-      { zh: "双人成行", en: "It Takes Two", hours: 9.7 },
+      { zh: "双人成行", en: "It Takes Two", hours: 9.7,
+        noteZh: "双人游戏的巅峰之作。",
+        noteEn: "Two-player games don’t get any better than this." },
       { zh: "古墓丽影：崛起", en: "Rise of the Tomb Raider", hours: 9.6 }
     ] },
   { code: 'SBG', zh: '沙盒建造', en: 'Sandbox', color: 'gold',
     icon: 'M9 2h6v2h5v2h2v12h-4v2h-4v2h-4v-2H6v-2H2V6h2V4h5zM5 8v2h4v2h2v7h2v-7h2v-2h4V8h-5v2h-4V8z',
     games: [
       { zh: "我的世界", en: "Minecraft", hours: 100, plus: true },
-      { zh: "泰拉瑞亚", en: "Terraria", hours: 97.6 }
+      { zh: "泰拉瑞亚", en: "Terraria", hours: 97.6,
+        noteZh: "目标驱动。打 Boss 为了拿更好的装备，拿更好的装备为了打 Boss。",
+        noteEn: "The goal is simple. Beat bosses to get better gear. Get better gear to beat bosses." }
     ] },
   { code: 'AVG', zh: '冒险解谜', en: 'Adventure', color: 'sky',
     icon: 'M5 2h9v2h3v3h2v7h-3v2h3v2h3v4h-4v-2h-2v-2h-3v-2H5v-2H2V5h3zM7 5v2H5v5h3v1h5v-2h2V7h-2V5z',
