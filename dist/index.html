@@ -260,6 +260,8 @@
       .play-head[aria-expanded="true"]::after { transform:rotate(225deg); margin-block:4px 0; border-color:var(--tone); }
       .play-notes { grid-column:1/-1; margin:0 0 8px; padding:0 clamp(16px,3cqi,32px); list-style:none; background:#0c1530; border-left:3px solid var(--tone); }
       .play-notes li { display:grid; grid-template-columns:minmax(0,28%) minmax(0,1fr) 74px; gap:24px; align-items:baseline; padding:19px 0; }
+      .play-notes li:has(p:empty) { grid-template-columns:minmax(0,1fr) auto; padding-block:13px; }
+      .play-notes p:empty { display:none; }
       .play-notes li + li { border-top:1px solid #23375c; }
       .play-notes h3 { margin:0; font:700 16px/1.55 var(--body); overflow-wrap:anywhere; }
       .play-notes p { margin:0; color:#c6d4ed; font-size:14px; line-height:1.8; text-wrap:pretty; }
@@ -1070,7 +1072,7 @@
           for (const game of genre.games) {
             const item = noteTemplate.content.firstElementChild.cloneNode(true);
             item.querySelector('h3').textContent = game[language];
-            item.querySelector('p').textContent = language === 'zh' ? game.noteZh : game.noteEn;
+            item.querySelector('p').textContent = (language === 'zh' ? game.noteZh : game.noteEn) ?? '';
             item.querySelector('strong').textContent = playtime([game]).label;
             list.append(item);
           }
