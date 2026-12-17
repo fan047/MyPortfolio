@@ -236,29 +236,56 @@
         .profile-card { margin-bottom:14px; padding:12px; }
       }
 
-      .game-log { container-type:inline-size; border:1px solid var(--line); background:rgba(16,28,64,.76); }
-      .game-summary { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; padding:20px 24px; background:var(--panel); border-bottom:1px solid var(--line); }
-      .game-pad { width:54px; flex:none; }
-      .game-total { display:grid; gap:3px; color:var(--muted); font:500 13px/1.4 var(--body); }
-      .game-total strong { color:var(--mint); font:700 24px/1.2 var(--mono); }
-      .game-note { margin:0 0 0 auto; color:var(--muted); font-size:13px; }
-      .game-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:36px; margin:0; padding:0 24px; list-style:none; }
-      .game-list li { display:grid; grid-template-columns:52px minmax(0,1fr) auto; gap:12px; align-items:center; min-height:62px; padding:13px 0; border-bottom:1px solid #243962; font:500 14px/1.5 var(--body); }
-      .game-genre { color:var(--mint); background:rgba(89,241,206,.08); border:1px solid rgba(89,241,206,.24); text-align:center; font:700 12px/1.9 var(--mono); }
-      .game-name { overflow-wrap:anywhere; }
-      .game-name::after { content:''; display:block; height:3px; margin-top:7px; background:linear-gradient(to right,var(--mint) var(--time),var(--line) var(--time)); mask:repeating-linear-gradient(to right,black 0 7px,transparent 7px 9px); }
-      .game-hours { color:var(--sun); font:700 14px/1.5 var(--mono); }
-      .game-toggle { display:flex; align-items:center; justify-content:center; gap:12px; width:100%; padding:15px; color:var(--mint); font:700 14px/1.5 var(--body); border:0; background:none; cursor:pointer; }
-      .game-toggle[hidden] { display:none; }
-      .game-toggle::after { content:''; width:7px; height:7px; border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg); }
-      .game-toggle[aria-expanded=true]::after { transform:translateY(2px) rotate(225deg); }
-      .game-toggle:hover, .game-toggle:focus-visible { background:var(--panel-2); }
-      @container (max-width:760px) {
-        .game-list { grid-template-columns:1fr; padding-inline:15px; }
-        .game-summary { padding:16px 15px; gap:10px 14px; }
-        .game-note { margin-left:0; width:100%; }
-        .game-list li { grid-template-columns:44px minmax(0,1fr) auto; gap:9px; }
-        .game-hours { font-size:13px; }
+      #games { container-type:inline-size; }
+      .play-banner { display:flex; flex-wrap:wrap; align-items:center; gap:10px 34px; min-height:128px; margin-bottom:16px; padding:22px 28px; border:1px solid #3d5289; background:#101d40 url("assets/play-summit.svg") right center / auto 100% no-repeat; }
+      .play-banner div { display:grid; gap:4px; color:#c1d2ee; font-size:13px; font-weight:500; }
+      .play-banner strong { color:var(--text); font:700 23px/1.25 var(--mono); }
+      .play-banner div:first-child strong { color:var(--mint); }
+      .play-pair + .play-pair { margin-top:8px; }
+      .play-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:18px; row-gap:8px; }
+      .play-group { --tone:var(--mint); display:contents; }
+      .play-group:nth-child(2) .play-head { grid-area:1 / 2; }
+      .play-group[data-color="gold"] { --tone:var(--sun); }
+      .play-group[data-color="sky"] { --tone:#77caff; }
+      .play-group[data-color="violet"] { --tone:#c1abff; }
+      .play-group[data-color="leaf"] { --tone:#a3e98f; }
+      .play-group[data-color="coral"] { --tone:#ff8999; }
+      .play-head { display:grid; grid-template-columns:30px 64px minmax(0,1fr) auto 14px; align-items:center; gap:12px; text-align:left; width:100%; min-height:68px; padding:12px 18px; color:var(--text); border:1px solid transparent; background:#101c39; cursor:pointer; transition:background .16s,border-color .16s; }
+      .play-head svg { width:26px; fill:var(--tone); filter:drop-shadow(2px 2px 0 #040a1a); }
+      .play-head b { font:700 18px/1.3 var(--mono); }
+      .play-head span { color:#b4c6e6; font:500 14px/1.45 var(--body); }
+      .play-head strong { color:var(--tone); font:700 15px/1.4 var(--mono); }
+      .play-head::after { content:''; width:7px; height:7px; justify-self:end; margin:0 3px 4px 0; border:solid var(--muted); border-width:0 2px 2px 0; transform:rotate(45deg); }
+      .play-head:hover,.play-head:focus-visible,.play-head[aria-expanded="true"] { background:#182c52; border-color:var(--tone); }
+      .play-head[aria-expanded="true"]::after { transform:rotate(225deg); margin-block:4px 0; border-color:var(--tone); }
+      .play-notes { grid-column:1/-1; margin:0 0 8px; padding:0 clamp(16px,3cqi,32px); list-style:none; background:#0c1530; border-left:3px solid var(--tone); }
+      .play-notes li { display:grid; grid-template-columns:minmax(0,28%) minmax(0,1fr) 74px; gap:24px; align-items:baseline; padding:19px 0; }
+      .play-notes li + li { border-top:1px solid #23375c; }
+      .play-notes h3 { margin:0; font:700 16px/1.55 var(--body); overflow-wrap:anywhere; }
+      .play-notes p { margin:0; color:#c6d4ed; font-size:14px; line-height:1.8; text-wrap:pretty; }
+      .play-notes strong { justify-self:end; color:var(--tone); font:700 14px/1.6 var(--mono); }
+      .play-caption { margin:14px 0 0; color:var(--muted); font-size:13px; }
+      @container (max-width:850px) {
+        .play-head { gap:9px; padding:12px; grid-template-columns:26px 1fr auto 14px; grid-template-rows:auto auto; row-gap:2px; }
+        .play-head span { grid-area:2 / 2; font-size:13px; }
+        .play-head svg,.play-head strong,.play-head::after { grid-row:1/3; }
+        .play-head strong { grid-column:3; }
+        .play-head::after { grid-column:4; }
+        .play-head b { grid-area:1 / 2; font-size:16px; }
+        .play-banner { background-image:linear-gradient(90deg,#101d40 30%,transparent 85%),url("assets/play-summit.svg"); background-size:100% 100%,auto 100%; }
+        .play-notes li { grid-template-columns:1fr auto; gap:6px 12px; }
+        .play-notes p { grid-area:2 / 1 / auto / -1; }
+      }
+      @container (max-width:620px) {
+        .play-pair { grid-template-columns:minmax(0,1fr); }
+        .play-group:nth-child(2) .play-head { grid-area:auto; }
+        .play-banner { display:grid; grid-template-columns:1.4fr 1fr .8fr; min-height:146px; gap:8px; padding:12px; align-content:start; background-image:linear-gradient(180deg,#101d40 24%,transparent 74%),url("assets/play-summit.svg"); background-size:100% 100%,auto 75%; background-position:right bottom; }
+        .play-banner strong { font-size:clamp(15px,5cqi,20px); }
+        .play-banner div { font-size:12px; }
+        .play-head { grid-template-rows:auto; grid-template-columns:26px 52px minmax(0,1fr) auto 13px; gap:8px; min-height:60px; }
+        .play-head :is(svg,b,span,strong),.play-head::after { grid-area:auto; }
+        .play-head strong { font-size:13px; }
+        .play-notes h3 { font-size:15px; }
       }
 
       .skill-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
@@ -689,21 +716,26 @@
         </section>
 
         <section id="games" aria-labelledby="games-title">
-          <p class="section-kicker" data-i18n="gamesKicker">游玩记录</p>
           <h2 class="section-title" id="games-title"><span data-i18n="navGames">游戏经历</span> <em>PLAY LOG</em></h2>
-          <div class="game-log">
-            <div class="game-summary">
-              <svg class="game-pad" viewBox="0 0 27 19" shape-rendering="crispEdges" aria-hidden="true">
-                <path fill="var(--mint)" d="M4 2h6v1h7V2h6v2h2v4h1v5h1v4h-2v2h-4v-2h-2v-2H8v2H6v2H2v-2H0v-4h1V8h1V4h2z"/>
-                <path fill="var(--night)" d="M6 6h2v2h2v2H8v2H6v-2H4V8h2zM18 9h3v3h-3zM21 6h3v3h-3zM12 11h3v1h-3z"/>
-                <path fill="var(--hot)" d="M18 9h2v2h-2z"/><path fill="var(--sun)" d="M21 6h2v2h-2z"/>
-              </svg>
-              <div class="game-total"><span data-i18n="gameTime">累计游玩时长</span><strong id="game-time"></strong></div>
-              <p class="game-note" data-i18n="gameNote">同系列合并计时，+ 表示实际时长不低于所列数值。</p>
-            </div>
-            <ol class="game-list" id="game-list"></ol>
-            <button class="game-toggle" type="button" aria-expanded="false" aria-controls="game-list"></button>
+          <div class="play-banner">
+            <div><span data-i18n="gameTime">累计时长</span><strong id="game-time"></strong></div>
+            <div><span data-i18n="gameCount">游戏与系列</span><strong id="game-count"></strong></div>
+            <div><span data-i18n="genreCount">游戏类型</span><strong id="genre-count"></strong></div>
           </div>
+          <div class="play-groups"></div>
+          <p class="play-caption" data-i18n="gameNote">部分系列合并计时，+ 表示至少玩了这么久。</p>
+          <template id="play-template">
+            <div class="play-group">
+              <button class="play-head" type="button" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><path fill-rule="evenodd"/></svg>
+                <b></b><span></span><strong></strong>
+              </button>
+              <ul class="play-notes" hidden></ul>
+            </div>
+          </template>
+          <template id="note-template">
+            <li><h3></h3><p></p><strong></strong></li>
+          </template>
         </section>
 
         <section id="contact" aria-labelledby="contact-title">
@@ -730,12 +762,12 @@
         <footer><a class="footer-top" href="#home" data-i18n="footerTop">回到顶部 ↑</a><span data-i18n="footerText">© 2026 WANG FAN · GAME CLIENT DEVELOPER · END OF PROFILE</span></footer>
       </main>
     </div>
+    <script src="play-history.js"></script>
     <script>
       const translations = {
         zh: {
-          navGames: "游戏经历", gamesKicker: "游玩记录", gameTime: "累计游玩时长",
-          gameNote: "同系列合并计时，+ 表示实际时长不低于所列数值。",
-          gameMore: "展开全部 {count} 项", gameLess: "收起列表",
+          navGames: "游戏经历", gameTime: "累计时长", gameCount: "游戏与系列", genreCount: "游戏类型",
+          gameNote: "部分系列合并计时，+ 表示至少玩了这么久。",
           pageTitle: '王帆 · Unity 客户端开发', pageDescription: "王帆，哈尔滨理工大学网络工程专业 2027 届本科生，求职方向为 Unity 客户端开发，可随时到岗，城市不限。", loadingLabel: 'LOADING', brandHomeAria: '返回首页', brandSub: '玩家作品集', profileLabel: '玩家卡片', menuLabel: '选择任务', portfolioCrumb: '作品集 / 玩家_01', buildLabel: '版本 1.1 · UNITY 客户端', heroEyebrow: '玩家 01 · 就绪', navAria: '页面目录', navHome: '玩家档案', navAbout: '角色资料', navProject: '主线项目', navSkills: '技能装备', navContact: '联络频道',
           developerName: "王帆",
           profileRole: "Unity 客户端开发",
@@ -861,9 +893,8 @@
           contactKicker: '开放通讯', contactTitle: '联络频道', contactIntro: '选择一种方式与我建立联系，期待和你聊聊游戏与开发。', contactSignal: '通讯通道已开启', emailHubTitle: '邮箱通道', emailHubHint: '点击任意邮箱即可复制', emailLabel: '邮箱', qqEmail: 'QQ 邮箱', neteaseEmail: '网易邮箱', gmail: '谷歌邮箱', phoneLabel: '手机号', wechatLabel: '微信', copyAction: '复制', copySuccess: '已复制到剪贴板', copyFailed: '复制失败，请手动复制', qqEmailAria: '复制 QQ 邮箱：2974291990@qq.com', neteaseEmailAria: '复制 网易邮箱：18904860196@163.com', gmailAria: '复制 谷歌邮箱：demetricedominequejulina@gmail.com', phoneAria: '复制手机号：18904860196', qqAria: '复制 QQ：2974291990', wechatAria: '复制微信：wei318047', footerText: '© 2026 王帆 · 游戏客户端开发 · 档案结束'
         },
         en: {
-          navGames: "Gaming History", gamesKicker: "PLAYER RECORD", gameTime: "Total playtime",
-          gameNote: "Times are combined by series. A + marks a minimum.",
-          gameMore: "Show all {count} entries", gameLess: "Show less",
+          navGames: "Gaming History", gameTime: "Total playtime", gameCount: "Entries", genreCount: "Genres",
+          gameNote: "Some series share a single total. A + indicates a minimum playtime.",
           pageTitle: 'Wang Fan · Unity Client Developer', pageDescription: "Wang Fan is a Network Engineering undergraduate at Harbin University of Science and Technology, graduating in 2027 and available immediately for Unity client development roles in any city.", loadingLabel: 'LOADING', brandHomeAria: 'Back to home', brandSub: 'PLAYER PORTFOLIO', profileLabel: 'PLAYER CARD', menuLabel: 'SELECT MISSION', portfolioCrumb: 'PORTFOLIO / PLAYER_01', buildLabel: 'BUILD 1.1 · UNITY CLIENT', heroEyebrow: 'PLAYER 01 · READY', navAria: 'Page navigation', navHome: 'Home', navAbout: 'Profile', navProject: 'Featured Projects', navSkills: 'Skills', navContact: 'Contact',
           developerName: "Wang Fan",
           profileRole: "Unity Client Developer",
@@ -990,88 +1021,76 @@
         }
       };
 
-      // Chinese name, English name, genre, hours (series totals), lower-bound flag.
-      const playHistory = [
-        ["异度之刃三部曲", "Xenoblade Chronicles Trilogy", "JRPG", 200, true],
-        ["星露谷物语", "Stardew Valley", "SIM", 184.4],
-        ["八方旅人系列", "Octopath Traveler series", "JRPG", 100, true],
-        ["我的世界", "Minecraft", "SBG", 100, true],
-        ["泰拉瑞亚", "Terraria", "SBG", 97.6],
-        ["放松时光：与你共享 Lo-Fi 故事", "Chill with You: Lo-Fi Story", "SIM", 92.8],
-        ["弹丸论破系列", "Danganronpa series", "AVG", 88.7],
-        ["女神异闻录5 皇家版", "Persona 5 Royal", "JRPG", 63.3],
-        ["黑神话：悟空", "Black Myth: Wukong", "ARPG", 62.4],
-        ["塞尔达传说系列", "The Legend of Zelda series", "AAVG", 60, true],
-        ["荒野大镖客：救赎2", "Red Dead Redemption 2", "AAVG", 56.9],
-        ["饥荒联机版", "Don’t Starve Together", "SURV", 55.6],
-        ["暗喻幻想：ReFantazio", "Metaphor: ReFantazio", "JRPG", 54.4],
-        ["侠盗猎车手 V", "Grand Theft Auto V", "AAVG", 52.1],
-        ["雀魂麻将", "Mahjong Soul", "TBG", 49.3],
-        ["喵斯快跑", "Muse Dash", "MUG", 47.6],
-        ["勇者斗恶龙 XI S", "Dragon Quest XI S", "JRPG", 44.1],
-        ["真·女神转生 V Vengeance", "Shin Megami Tensei V: Vengeance", "JRPG", 42.9],
-        ["神之天平", "ASTLIBRA Revision", "ARPG", 34.5],
-        ["空之轨迹 the 1st", "Trails in the Sky 1st Chapter", "JRPG", 31.7],
-        ["死亡细胞", "Dead Cells", "ACT", 25.5],
-        ["少女理论以及周边", "Otome Riron to Sono Shuuhen", "VN", 25.3],
-        ["剑星", "Stellar Blade", "ARPG", 23.2],
-        ["超侦探事件簿 雾雨谜宫 Plus", "Master Detective Archives: RAIN CODE Plus", "AVG", 22.9],
-        ["堡垒之夜", "Fortnite", "TPS", 20, true],
-        ["生化危机4 重制版", "Resident Evil 4 (Remake)", "TPS", 18.8],
-        ["人狼村之谜", "Raging Loop", "VN", 18.1],
-        ["三角符文", "DELTARUNE", "RPG", 17.9],
-        ["魔法少女的魔女审判", "Magical Girl Witch Trials", "AVG", 17.8],
-        ["精灵与萤火意志", "Ori and the Will of the Wisps", "ACT", 16.8],
-        ["魔法使之夜", "Witch on the Holy Night", "VN", 16.5],
-        ["欧洲卡车模拟2", "Euro Truck Simulator 2", "SIM", 16],
-        ["双影奇境", "Split Fiction", "AAVG", 14.8],
-        ["边狱巴士公司", "Limbus Company", "RPG", 13.6],
-        ["森林", "The Forest", "SURV", 12.2],
-        ["植物大战僵尸", "Plants vs. Zombies", "TD", 12.1],
-        ["梦幻魔法公主", "Magical Princess", "SIM", 10.7],
-        ["武士 零", "Katana ZERO", "ACT", 10.6],
-        ["苍翼：混沌效应", "BlazBlue Entropy Effect", "ACT", 10.4],
-        ["双人成行", "It Takes Two", "AAVG", 9.7],
-        ["古墓丽影：崛起", "Rise of the Tomb Raider", "AAVG", 9.6],
-        ["鬼泣5", "Devil May Cry 5", "ACT", 9.6],
-        ["完美音浪", "Hi-Fi RUSH", "ACT", 9.5]
-      ].sort((a, b) => b[3] - a[3]);
-
-      const gameList = document.getElementById('game-list');
-      const gameToggle = document.querySelector('.game-toggle');
-      const totalTenths = playHistory.reduce((sum, game) => sum + Math.round(game[3] * 10), 0);
-      document.getElementById('game-time').textContent = (totalTenths / 10).toLocaleString('en-US') +
-        (playHistory.some(game => game[4]) ? 'h+' : 'h');
-
-      function renderGames(language) {
-        const expanded = gameToggle.getAttribute('aria-expanded') === 'true';
-        const copy = translations[language];
-        const previewSize = 10;
-        gameToggle.hidden = playHistory.length <= previewSize;
-        gameToggle.textContent = expanded ? copy.gameLess : copy.gameMore.replace('{count}', playHistory.length);
-        const visibleGames = expanded ? playHistory : playHistory.slice(0, previewSize);
-        gameList.replaceChildren(...visibleGames.map(([zh, en, genre, hours, atLeast]) => {
-          const row = document.createElement('li');
-          const tag = document.createElement('span');
-          tag.className = 'game-genre';
-          tag.textContent = genre;
-          const name = document.createElement('span');
-          name.className = 'game-name';
-          name.textContent = language === 'en' ? en : zh;
-          name.style.setProperty('--time', (100 * hours / playHistory[0][3]) + '%');
-          const time = document.createElement('span');
-          time.className = 'game-hours';
-          time.textContent = hours + (atLeast ? 'h+' : 'h');
-          row.append(tag, name, time);
-          return row;
-        }));
+      function playtime(games) {
+        const tenths = games.reduce((sum, game) => sum + Math.round(game.hours * 10), 0);
+        return {
+          tenths,
+          label: (tenths / 10).toLocaleString('en-US') + (games.some(game => game.plus) ? 'h+' : 'h')
+        };
       }
 
-      gameToggle.addEventListener('click', () => {
-        const wasExpanded = gameToggle.getAttribute('aria-expanded') === 'true';
-        gameToggle.setAttribute('aria-expanded', String(!wasExpanded));
-        renderGames(currentLanguage);
-        if (wasExpanded) gameToggle.scrollIntoView({ block:'nearest', behavior:'instant' });
+      const playGroups = document.querySelector('.play-groups');
+      const genreTemplate = document.getElementById('play-template');
+      const noteTemplate = document.getElementById('note-template');
+
+      function renderGames(language) {
+        if (typeof playHistory === 'undefined') {
+          document.getElementById('games').hidden = true;
+          document.querySelector('.nav-link[href="#games"]').parentElement.hidden = true;
+          return;
+        }
+        const genres = playHistory.map(genre => ({ ...genre, total: playtime(genre.games) }))
+          .sort((a, b) => b.total.tenths - a.total.tenths);
+        const games = genres.flatMap(genre => genre.games);
+        document.getElementById('game-time').textContent = playtime(games).label;
+        document.getElementById('game-count').textContent = games.length;
+        document.getElementById('genre-count').textContent = genres.length;
+
+        const openIds = new Set([...playGroups.querySelectorAll('.play-notes:not([hidden])')].map(list => list.id));
+        playGroups.replaceChildren();
+        genres.forEach((genre, index) => {
+          if (index % 2 === 0) {
+            const pair = document.createElement('div');
+            pair.className = 'play-pair';
+            playGroups.append(pair);
+          }
+          const group = genreTemplate.content.firstElementChild.cloneNode(true);
+          group.dataset.color = genre.color;
+          const head = group.querySelector('button');
+          head.querySelector('path').setAttribute('d', genre.icon);
+          head.querySelector('b').textContent = genre.code;
+          head.querySelector('span').textContent = genre[language];
+          head.querySelector('strong').textContent = genre.total.label;
+          const list = group.querySelector('ul');
+          list.id = 'notes-' + genre.code;
+          list.setAttribute('aria-label', genre[language]);
+          head.setAttribute('aria-controls', list.id);
+          head.setAttribute('aria-expanded', String(openIds.has(list.id)));
+          list.hidden = !openIds.has(list.id);
+          for (const game of genre.games) {
+            const item = noteTemplate.content.firstElementChild.cloneNode(true);
+            item.querySelector('h3').textContent = game[language];
+            item.querySelector('p').textContent = language === 'zh' ? game.noteZh : game.noteEn;
+            item.querySelector('strong').textContent = playtime([game]).label;
+            list.append(item);
+          }
+          playGroups.lastElementChild.append(group);
+        });
+      }
+
+      playGroups.addEventListener('click', event => {
+        const head = event.target.closest('.play-head');
+        if (!head) return;
+        const list = document.getElementById(head.getAttribute('aria-controls'));
+        const opening = list.hidden;
+        const pair = head.closest('.play-pair');
+        // Both buttons share a full-width reading area on desktop.
+        for (const button of pair.querySelectorAll('.play-head')) {
+          const expanded = button === head && opening;
+          button.setAttribute('aria-expanded', String(expanded));
+          document.getElementById(button.getAttribute('aria-controls')).hidden = !expanded;
+        }
+        if (head.getBoundingClientRect().top < 0) head.scrollIntoView({ block: 'start', behavior: 'instant' });
       });
 
       const links = document.querySelectorAll('.nav-link');
@@ -1159,7 +1178,7 @@
         control.addEventListener('click', () => copyContactValue(control));
       });
 
-      const sections = [...document.querySelectorAll('main > section[id]')];
+      const sections = [...document.querySelectorAll('main > section[id]:not([hidden])')];
       let activeSectionId = '';
       let scrollUpdateQueued = false;
 
