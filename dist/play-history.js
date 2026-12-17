@@ -172,9 +172,6 @@ const playHistory = [
   { code: 'VN', zh: '视觉小说', en: 'Visual novel', color: 'violet',
     icon: 'M1 4h8v2h6V4h8v15h-8v2H9v-2H1zM4 7v9h6V8H8V7zM14 8v8h6V7h-4v1z',
     games: [
-      { zh: "少女理论以及周边", en: "Otome Riron to Sono Shuuhen", hours: 25.3,
-        noteZh: "角色在不同人面前换一种说话方式，比大段自白更能让我听出他们之间的距离。",
-        noteEn: "I learn more about two characters from the way they change their tone around each other than from a long monologue." },
       { zh: "人狼村之谜", en: "Raging Loop", hours: 18.1,
         noteZh: "再看一遍同一场讨论，知道了新的身份信息，先前听着合理的发言就有了另一层意思。",
         noteEn: "Going back into a debate with a new piece of information about someone’s role changes how I read an innocent remark." },
