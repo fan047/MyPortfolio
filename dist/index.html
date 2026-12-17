@@ -256,7 +256,12 @@
       .play-head span { color:#b4c6e6; font:500 14px/1.45 var(--body); }
       .play-head strong { color:var(--tone); font:700 15px/1.4 var(--mono); }
       .play-head::after { content:''; width:7px; height:7px; justify-self:end; margin:0 3px 4px 0; border:solid var(--muted); border-width:0 2px 2px 0; transform:rotate(45deg); }
-      .play-head:hover,.play-head:focus-visible,.play-head[aria-expanded="true"] { background:#182c52; border-color:var(--tone); }
+      .play-head { -webkit-user-select:none; user-select:none; }
+      @media (hover:hover) and (pointer:fine) {
+        .play-head:hover { background:#152647; }
+      }
+      .play-head:focus-visible { outline:2px dashed var(--text); outline-offset:-5px; }
+      .play-head[aria-expanded="true"] { background:#182c52; border-color:var(--tone); }
       .play-head[aria-expanded="true"]::after { transform:rotate(225deg); margin-block:4px 0; border-color:var(--tone); }
       .play-notes { grid-column:1/-1; margin:0 0 8px; padding:0 clamp(16px,3cqi,32px); list-style:none; background:#0c1530; border-left:3px solid var(--tone); }
       .play-notes li { display:grid; grid-template-columns:minmax(0,28%) minmax(0,1fr) 74px; gap:24px; align-items:baseline; padding:19px 0; }
@@ -1083,6 +1088,8 @@
       playGroups.addEventListener('click', event => {
         const head = event.target.closest('.play-head');
         if (!head) return;
+        // Pointer clicks can leave Edge's previous keyboard focus ring on the button.
+        if (event.detail > 0 && document.activeElement === head) head.blur();
         const list = document.getElementById(head.getAttribute('aria-controls'));
         const opening = list.hidden;
         const pair = head.closest('.play-pair');
