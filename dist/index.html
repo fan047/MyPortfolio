@@ -8,27 +8,34 @@
     <title>王帆 · Unity 客户端开发</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070c1f'/%3E%3Cpath fill='%2359f1ce' d='M29 8h6v15h9v7h-9v26h-6V30h-9v-7h9z'/%3E%3C/svg%3E" />
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+      @font-face { font-family:'Press Start 2P'; font-display:swap; src:url('assets/fonts/press-start-2p-400-latin.woff2') format('woff2'); }
+      @font-face { font-family:'Space Mono'; font-display:swap; src:url('assets/fonts/space-mono-400-latin.woff2') format('woff2'); }
+      @font-face { font-family:'Space Mono'; font-weight:700; font-display:swap; src:url('assets/fonts/space-mono-700-latin.woff2') format('woff2'); }
 
-      :root { --night:#070c1f; --ink:#101a38; --panel:#101c40; --panel-2:#152852; --line:#324c81; --text:#e9f3ff; --muted:#9bb0d6; --mint:#59f1ce; --sun:#ffd260; --hot:#ff647c; --pixel:'Press Start 2P', monospace; --mono:'Space Mono', monospace; --body:'Noto Sans SC', sans-serif; }
+      :root { --night:#070c1f; --ink:#101a38; --panel:#101c40; --panel-2:#152852; --line:#324c81; --text:#e9f3ff; --muted:#9bb0d6; --mint:#59f1ce; --sun:#ffd260; --hot:#ff647c; --pixel:'Press Start 2P', monospace; --mono:'Space Mono', Consolas, monospace; --body:system-ui, 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
       * { box-sizing:border-box; }
-      html { scroll-behavior:smooth; }
+      html { scroll-behavior:smooth; scrollbar-color:var(--line) var(--night); }
       body { min-width:320px; margin:0; color:var(--text); background:var(--night); font:16px/1.7 var(--body); }
       body.is-loading { overflow:hidden; }
+      body:not(.is-loading) .loading-screen { display:none; }
       body:before { content:''; position:fixed; inset:0; z-index:-2; opacity:.32; background-image:linear-gradient(rgba(89,241,206,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(89,241,206,.07) 1px,transparent 1px); background-size:32px 32px; pointer-events:none; }
       body:after { content:''; position:fixed; inset:0; z-index:10; pointer-events:none; opacity:.14; background:repeating-linear-gradient(0deg,rgba(255,255,255,.07),rgba(255,255,255,.07) 1px,transparent 1px,transparent 4px); }
       a { color:inherit; text-decoration:none; }
       button { font:inherit; }
       ::selection { color:var(--night); background:var(--sun); }
-      a:focus-visible, button:focus-visible { outline:2px solid var(--sun); outline-offset:3px; }
+      a:focus-visible, button:focus-visible, textarea:focus-visible { outline:2px solid var(--sun); outline-offset:3px; }
       .shell { display:grid; grid-template-columns:276px minmax(0,1fr); min-height:100vh; }
 
-      .loading-screen { position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:24px; overflow:hidden; background:var(--night); opacity:1; visibility:visible; transition:opacity .42s ease,visibility .42s step-end; }
+      .loading-screen { position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:24px; overflow:hidden; background:var(--night); opacity:1; visibility:visible; animation:depart .2s ease-out .92s forwards; }
       .loading-screen:before { content:''; position:absolute; inset:0; opacity:.38; background-image:linear-gradient(rgba(89,241,206,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(89,241,206,.08) 1px,transparent 1px); background-size:32px 32px; pointer-events:none; }
       .loading-screen:after { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 48%,rgba(21,40,82,.76),transparent 52%); pointer-events:none; }
-      .loading-screen.is-leaving { opacity:0; visibility:hidden; pointer-events:none; }
+      @keyframes depart { to { opacity:0; visibility:hidden; } }
+      @keyframes sprint { to { left:100%; } }
+      @keyframes trail { to { width:100%; } }
+      .loading-trail { animation:trail .9s cubic-bezier(.4,0,.2,1) forwards; }
+      .pixel-rocket { animation:sprint .9s cubic-bezier(.4,0,.2,1) forwards; }
       .loading-panel { position:relative; z-index:1; width:min(430px,100%); padding:clamp(22px,4vw,32px); border:2px solid var(--line); background:rgba(16,28,64,.96); box-shadow:9px 9px 0 rgba(0,0,0,.32); }
-      .loading-word { margin:0 0 18px; color:var(--mint); font:10px/1.6 var(--pixel); letter-spacing:.13em; text-align:center; }
+      .loading-word { margin:0 0 18px; color:var(--mint); font:12px/1.6 var(--pixel); letter-spacing:.13em; text-align:center; }
       .loading-runway { position:relative; height:72px; margin:0 0 17px; overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:linear-gradient(90deg,rgba(89,241,206,.05),transparent 45%); }
       .loading-runway:before { content:''; position:absolute; top:50%; right:0; left:0; height:3px; background:repeating-linear-gradient(90deg,var(--line) 0 18px,transparent 18px 28px); transform:translateY(-50%); }
       .loading-trail { position:absolute; top:50%; left:0; width:0; height:3px; background:var(--hot); box-shadow:0 -10px 0 -1px rgba(255,100,124,.55),0 10px 0 -1px rgba(255,100,124,.55); transform:translateY(-50%); }
@@ -37,51 +44,53 @@
       .pixel-rocket:after { content:''; position:absolute; top:11px; left:3px; width:10px; height:9px; background:var(--hot); box-shadow:-7px 2px 0 -2px var(--sun),-13px 3px 0 -3px var(--hot); }
       .rocket-window { position:absolute; z-index:1; top:11px; left:27px; width:7px; height:7px; background:var(--night); box-shadow:2px 2px 0 rgba(7,12,31,.55); }
 
-      .sidebar { position:sticky; top:0; height:100vh; display:flex; flex-direction:column; padding:24px 18px; border-right:2px solid var(--line); background:rgba(7,12,31,.9); backdrop-filter:blur(12px); }
+      .sidebar { position:sticky; top:0; z-index:5; height:100vh; display:flex; flex-direction:column; padding:24px 18px; border-right:2px solid var(--line); background:rgba(7,12,31,.9); backdrop-filter:blur(12px); }
       .brand { display:flex; align-items:center; gap:12px; padding:8px 10px 30px; font:12px/1.45 var(--pixel); letter-spacing:.02em; }
       .brand-mark { display:grid; place-items:center; width:34px; height:34px; color:var(--night); background:var(--mint); box-shadow:4px 4px 0 var(--hot); font:16px/1 var(--pixel); }
-      .brand small { display:block; color:var(--muted); font:9px/1.7 var(--mono); letter-spacing:.12em; }
+      .brand small { display:block; color:var(--muted); font:12px/1.7 var(--body); letter-spacing:.055em; }
       .profile-card { position:relative; margin:0 0 24px; padding:17px; border:2px solid var(--line); background:var(--panel); overflow:hidden; }
       .profile-card:before { content:''; position:absolute; top:0; right:0; width:13px; height:13px; background:var(--sun); box-shadow:-15px 15px 0 var(--hot); }
-      .profile-label, .section-kicker { margin:0 0 10px; color:var(--mint); font:700 11px/1.6 var(--body); letter-spacing:.08em; }
+      .profile-label { margin:0 0 10px; color:var(--mint); font:700 12px/1.6 var(--body); letter-spacing:.08em; }
       .profile-name { margin:0 0 5px; font:700 19px/1.4 var(--body); letter-spacing:.02em; }
-      .profile-role { margin:0; color:var(--muted); font:12px/1.7 var(--body); }
-      .availability { display:inline-flex; align-items:center; gap:8px; margin-top:14px; color:var(--mint); font:600 11px/1.6 var(--body); letter-spacing:.05em; }
+      .profile-role { margin:0; color:var(--muted); font:13px/1.7 var(--body); }
+      .availability { display:inline-flex; align-items:center; gap:8px; margin-top:14px; color:var(--mint); font:600 12px/1.6 var(--body); letter-spacing:.05em; }
       .dot { width:8px; height:8px; background:var(--mint); box-shadow:0 0 0 3px rgba(89,241,206,.18); }
-      .menu-label { margin:0 0 8px 10px; color:#7186b2; font:700 11px/1.6 var(--body); letter-spacing:.08em; }
+      .menu-label { margin:0 0 8px 10px; color:var(--muted); font:700 12px/1.6 var(--body); letter-spacing:.08em; }
       .nav-list { display:grid; gap:5px; margin:0; padding:0; list-style:none; }
-      .nav-link { position:relative; display:flex; align-items:center; gap:12px; padding:12px 10px; border-left:3px solid transparent; color:var(--muted); font:13px/1.3 var(--body); transition:color .16s, background .16s, border-color .16s; }
+      .nav-link { position:relative; display:flex; align-items:center; gap:12px; min-height:44px; padding:12px 10px; border-left:3px solid transparent; color:var(--muted); font:14px/1.3 var(--body); transition:color .16s, background .16s, border-color .16s; }
       .nav-link svg { width:18px; height:18px; stroke:currentColor; stroke-width:2.5; stroke-linecap:square; stroke-linejoin:miter; fill:none; flex:none; }
-      .nav-link:hover, .nav-link:focus-visible, .nav-link.active { color:var(--text); border-left-color:var(--mint); background:var(--panel); outline:none; }
+      .nav-link:hover, .nav-link:focus-visible, .nav-link.active { color:var(--text); border-left-color:var(--mint); background:var(--panel); }
+      .nav-short { display:none; }
       .nav-link.active { box-shadow:inset -3px 0 0 rgba(89,241,206,.18); }
       .nav-link.active:after { content:''; position:absolute; right:10px; width:6px; height:6px; background:var(--mint); box-shadow:2px 2px 0 var(--hot); }
-      .sidebar-foot { margin-top:auto; padding:18px 10px 4px; border-top:1px solid var(--line); color:#7186b2; font:10px/1.75 var(--mono); }
+      .sidebar-foot { margin-top:auto; padding:18px 10px 4px; border-top:1px solid var(--line); color:var(--muted); font:12px/1.75 var(--mono); }
       .sidebar-foot strong { color:var(--sun); font-weight:700; }
 
-      .main { width:min(1200px,100%); min-width:0; padding:38px clamp(22px,5vw,76px) 70px; }
-      .topbar { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:34px; color:var(--muted); font:600 11px/1.4 var(--body); letter-spacing:.06em; }
+      .main { width:min(1200px,100%); min-width:0; margin-inline:auto; padding:24px clamp(22px,5vw,76px) 70px; }
+      .topbar { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:18px; color:var(--muted); font:600 12px/1.4 var(--body); letter-spacing:.06em; }
       .crumb { display:flex; align-items:center; gap:9px; }
       .crumb b { color:var(--mint); }
       .topbar-actions { display:flex; align-items:center; gap:12px; }
       .build { color:var(--sun); }
-      .language-toggle { display:inline-flex; align-items:center; justify-content:center; min-height:34px; padding:7px 10px; border:1px solid var(--line); color:var(--text); background:#0b1530; font:700 11px/1.35 var(--body); letter-spacing:.06em; white-space:nowrap; cursor:pointer; transition:color .16s,border-color .16s,background .16s; }
-      .language-toggle:hover, .language-toggle:focus-visible { border-color:var(--mint); color:var(--mint); background:var(--panel); outline:none; }
-      .pixel-rule { height:5px; margin:0 0 32px; background:linear-gradient(90deg,var(--mint) 0 32px,transparent 32px 41px,var(--hot) 41px 57px,transparent 57px 66px,var(--line) 66px 100%); }
+      .language-toggle { display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:50px; padding:7px 10px; border:1px solid var(--line); color:var(--text); background:#0b1530; font:700 13px/1.35 var(--body); letter-spacing:.06em; white-space:nowrap; cursor:pointer; transition:color .16s,border-color .16s,background .16s; }
+      .language-toggle:hover, .language-toggle:focus-visible { border-color:var(--mint); color:var(--mint); background:var(--panel); }
+      .pixel-rule { height:5px; background:linear-gradient(90deg,var(--mint) 0 32px,transparent 32px 41px,var(--hot) 41px 57px,transparent 57px 66px,var(--line) 66px 100%); }
 
-      .hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,320px); gap:clamp(30px,4vw,64px); align-items:center; min-height:clamp(480px,58vh,650px); padding:30px 0 72px; }
-      .eyebrow { display:inline-block; margin-bottom:17px; padding:7px 9px; color:var(--night); background:var(--sun); font:700 11px/1.4 var(--body); letter-spacing:.06em; }
+      .main .hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,32%); gap:clamp(22px,3vw,48px); align-items:center; min-height:clamp(390px,52vh,540px); padding:54px 0; border-top:0; scroll-margin-top:120px; }
+      .hero > div { container-type:inline-size; }
       h1 { max-width:850px; margin:0; letter-spacing:-.04em; }
-      .hero-name { display:block; margin:0 0 9px; color:var(--text); font:500 clamp(2.7rem,4.3vw,4.7rem)/1 var(--body); letter-spacing:-.09em; }
-      .hero-role-line { display:flex; align-items:baseline; flex-wrap:wrap; gap:clamp(12px,2vw,30px); }
-      .hero-unity { color:var(--mint); font:700 clamp(2.75rem,5vw,5.15rem)/1.05 var(--body); letter-spacing:-.09em; }
-      .hero-role { color:var(--text); font:500 clamp(1.9rem,3.25vw,3.4rem)/1.12 var(--body); letter-spacing:-.08em; }
-      .hero-copy { max-width:34rem; margin:23px 0 0; color:#c2d0e8; font-size:clamp(1rem,1.3vw,1.17rem); }
-      .hero-actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:29px; }
-      .button { display:inline-flex; align-items:center; justify-content:center; min-height:47px; padding:12px 16px; border:2px solid var(--mint); color:var(--night); background:var(--mint); box-shadow:4px 4px 0 #0a5364; font:700 12px/1.4 var(--body); letter-spacing:.04em; cursor:pointer; transition:transform .15s,box-shadow .15s; }
-      .button:hover, .button:focus-visible { transform:translate(3px,3px); box-shadow:1px 1px 0 #0a5364; outline:none; }
+      .hero-name { display:block; margin:0 0 12px; font:700 clamp(2.5rem,10cqi,4.5rem)/1.1 var(--body); letter-spacing:-.025em; }
+      .hero-role-line { display:flex; align-items:baseline; flex-wrap:wrap; gap:5px .35em; font-size:clamp(1.55rem,9cqi,3.4rem); }
+      .hero-unity { color:var(--mint); font:750 1.16em/1.1 var(--body); letter-spacing:-.025em; }
+      .hero-role { font:600 1em/1.2 var(--body); letter-spacing:-.02em; }
+      html:lang(en) .hero-role-line { font-size:clamp(1.375rem,7.9cqi,3.15rem); }
+      .hero-copy { max-width:34rem; margin:18px 0 0; color:#c2d0e8; font-size:clamp(1rem,1.25vw,1.125rem); text-wrap:pretty; }
+      .hero-actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:24px; }
+      .button { display:inline-flex; align-items:center; justify-content:center; min-height:47px; padding:12px 22px; border:2px solid var(--mint); color:var(--night); background:var(--mint); box-shadow:4px 4px 0 #0a5364; font:700 14px/1.4 var(--body); letter-spacing:.04em; cursor:pointer; transition:transform .15s,box-shadow .15s; }
+      .button:hover, .button:focus-visible { transform:translate(3px,3px); box-shadow:1px 1px 0 #0a5364; }
       .button.alt { color:var(--text); background:transparent; border-color:var(--line); box-shadow:4px 4px 0 var(--hot); }
       .button.alt:hover, .button.alt:focus-visible { border-color:var(--hot); }
-      .player-card { width:100%; max-width:320px; justify-self:end; padding:19px 21px 12px; border:2px solid var(--line); background:var(--panel); box-shadow:8px 8px 0 rgba(0,0,0,.27); }
+      .player-card { width:100%; justify-self:end; padding:19px 21px 12px; border:2px solid var(--line); background:var(--panel); box-shadow:8px 8px 0 rgba(0,0,0,.27); }
       .card-head,.job-facts > div { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
       .card-head { padding-bottom:13px; border-bottom:1px solid var(--line); color:var(--mint); font:700 15px/1.5 var(--body); }
       .class-year { color:var(--sun); font-size:13px; }
@@ -92,10 +101,28 @@
       .contact-shortcut:hover,.contact-shortcut:focus-visible { color:var(--sun); }
       .jam-certificate { margin:0 auto 18px; text-align:center; color:var(--sun); font-size:14px; }
 
-      section { scroll-margin-top:24px; padding:65px 0; border-top:2px solid var(--line); }
-      .section-title { display:flex; align-items:center; gap:15px; margin:0 0 31px; font:500 clamp(1.65rem,2.8vw,2.5rem)/1.3 var(--body); letter-spacing:-.035em; }
+      .main { --nav-height:0px; }
+      .main :is(a,button,summary,.quest) { scroll-margin-top:calc(var(--nav-height) + 6px); }
+      section { scroll-margin-top:calc(var(--nav-height) + 24px); padding:65px 0; border-top:2px solid var(--line); }
+      .section-title { display:flex; align-items:center; gap:15px; margin:0 0 26px; font:650 clamp(1.65rem,2.8vw,2.5rem)/1.3 var(--body); letter-spacing:-.02em; }
       .section-title:before { content:''; width:17px; height:17px; background:var(--mint); box-shadow:5px 5px 0 var(--hot); flex:none; }
       .section-title em { color:var(--muted); font:700 .45em/1.3 var(--body); letter-spacing:.08em; }
+      html:lang(en) .section-title em { display:none; }
+      @media (min-width:901px) and (max-width:1190px) {
+        .shell { grid-template-columns:228px minmax(0,1fr); }
+        .sidebar { padding-inline:12px; }
+        .main { padding-inline:3vw; }
+      }
+      @media (max-width:720px) {
+        .main .hero { grid-template-columns:minmax(0,1fr); min-height:0; padding:32px 0 38px; gap:26px; }
+        .hero-name { font-size:clamp(2.45rem,11vw,3rem); margin-bottom:8px; }
+        .hero-copy { margin-top:14px; }
+        .hero-actions { margin-top:18px; }
+        .hero-actions .button { width:100%; }
+        .player-card { padding:14px 16px 6px; }
+        .card-head { padding-bottom:10px; }
+        .job-facts { gap:8px; margin:12px 0; }
+      }
       .quest { --accent:var(--mint); container-type:inline-size; background:var(--panel); border:1px solid var(--line); box-shadow:5px 5px 0 #050917; }
       .quest.is-jam { --accent:var(--sun); border-color:#917844; }
       .is-jam .quest-overview { position:relative; }
@@ -113,8 +140,8 @@
       .project-cover:hover span { color:var(--accent); }
       .quest-info { padding:16px 22px 10px; }
       .quest-meta { display:flex; align-items:center; gap:10px; color:var(--accent); font:700 12px/1.5 var(--body); letter-spacing:.05em; }
-      .quest-meta b { padding-right:10px; border-right:1px solid var(--line); font:10px/1.4 var(--pixel); }
-      .dev-status { padding:2px 7px; background:var(--sun); color:var(--night); font-size:11px; letter-spacing:.04em; }
+      .quest-meta b { padding-right:10px; border-right:1px solid var(--line); font:12px/1.4 var(--pixel); }
+      .dev-status { padding:2px 7px; background:var(--sun); color:var(--night); font-size:12px; letter-spacing:.04em; }
       .quest-notes { margin-top:18px; font-size:14px; }
       .quest-notes p + p { margin-top:10px; }
       .quest-notes a { color:var(--mint); white-space:nowrap; }
@@ -141,7 +168,7 @@
       .process-steps > li { counter-increment:step; border-top:1px solid var(--line); }
       .process summary { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:baseline; gap:5px 12px; padding:16px 3px; cursor:pointer; list-style:none; }
       .process summary::-webkit-details-marker { display:none; }
-      .process summary::before { content:counter(step,decimal-leading-zero); color:var(--sun); font:10px var(--pixel); }
+      .process summary::before { content:counter(step,decimal-leading-zero); color:var(--sun); font:12px var(--pixel); }
       .process summary::after { content:""; grid-area:1 / 3; align-self:center; width:8px; height:8px; border:solid var(--mint); border-width:0 2px 2px 0; transform:rotate(45deg); }
       .process details[open] > summary::after { transform:rotate(225deg); }
       .process summary span { font-weight:700; font-size:1rem; line-height:1.55; }
@@ -158,12 +185,12 @@
       .process a { margin-right:16px; }
       .project-showcase { max-width:680px; margin:20px auto 26px; border:1px solid var(--line); background:#0b1530; }
       .project-showcase img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; background:#050917; }
-      .project-showcase figcaption { padding:9px 12px; border-top:1px solid var(--line); color:var(--muted); font:12px/1.5 var(--mono); }
+      .project-showcase figcaption { padding:9px 12px; border-top:1px solid var(--line); color:var(--muted); font:13px/1.5 var(--mono); }
       .demo-dialog { width:min(92vw,940px); max-height:95dvh; padding:0; background:#050917; color:var(--text); border:1px solid var(--line); }
       .demo-dialog::backdrop { background:rgba(2,5,15,.88); }
       body:has(.demo-dialog[open]) { overflow:hidden; }
       .demo-header { display:flex; align-items:center; gap:12px; padding-left:14px; background:var(--panel); font-size:14px; }
-      .demo-header a { margin-left:auto; color:var(--mint); font-size:12px; }
+      .demo-header a { margin-left:auto; color:var(--mint); font-size:13px; }
       .demo-header button { width:44px; height:44px; padding:0; border:0; background:none; color:inherit; cursor:pointer; font-size:24px; }
       .demo-dialog iframe { display:block; width:100%; aspect-ratio:16/9; max-height:80dvh; border:0; }
       #adventure-shot .demo-header { justify-content:space-between; }
@@ -174,13 +201,13 @@
         .quest-info { padding:14px 14px 8px; }
         .mission-links { column-gap:12px; }
         .quest-details .project-highlights { grid-template-columns:1fr; }
-        .quest-meta { flex-wrap:wrap; gap:6px 9px; }
+        .quest-meta { flex-wrap:wrap; letter-spacing:0; gap:6px 9px; }
         .jam-strip-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
       }
       @container (max-width:340px) {
         .mission-links { column-gap:9px; }
-        .quest-meta:has(.dev-status) { font-size:11px; gap:5px; letter-spacing:0; }
-        .dev-status { padding:2px 4px; font-size:10px; }
+        .quest-meta:has(.dev-status) { font-size:12px; gap:5px; letter-spacing:0; }
+        .dev-status { padding:2px 4px; font-size:12px; }
         .mission-links a,.quest-toggle { font-size:12px; }
         .quest-toggle { gap:3px; }
       }
@@ -196,7 +223,7 @@
       .gallery-counter.is-switching { animation:gallery-count-pop .24s ease-out both; }
       .valley-gallery .gallery-caption { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:58px; padding:6px 11px; }
       .gallery-label { display:flex; flex-direction:column; gap:2px; white-space:nowrap; }
-      .gallery-counter { color:var(--mint); font:10px/1.2 var(--mono); letter-spacing:.08em; }
+      .gallery-counter { color:var(--mint); font:12px/1.2 var(--mono); letter-spacing:.08em; }
       .gallery-stack { display:flex; align-items:center; gap:6px; }
       .gallery-thumb { position:relative; flex:none; width:60px; height:44px; padding:0; border:1px solid #5d78a8; background:#050917; box-shadow:2px 3px 0 #050917; cursor:pointer; transition:transform .16s,border-color .16s,box-shadow .16s; }
       .gallery-thumb:nth-child(1) { transform:translateY(2px) rotate(-3deg); }
@@ -212,19 +239,17 @@
       .project-highlights strong { display:block; margin-bottom:4px; color:var(--text); font-size:14px; line-height:1.5; }
       .project-highlights span { display:block; color:var(--muted); font-size:14px; line-height:1.55; }
       .tech-stack { margin-top:22px; padding:14px 16px; border:1px solid #41619c; background:rgba(7,12,31,.44); }
-      .tech-heading { display:block; margin-bottom:10px; color:var(--mint); font:700 12px/1.4 var(--body); letter-spacing:.05em; }
+      .tech-heading { display:block; margin-bottom:10px; color:var(--mint); font:700 13px/1.4 var(--body); letter-spacing:.05em; }
       .tech-group { display:grid; grid-template-columns:88px minmax(0,1fr); align-items:start; gap:12px; padding:7px 0; border-top:1px dashed rgba(93,120,168,.5); }
-      .tech-group-label { padding-top:5px; color:var(--muted); font:11px/1.5 var(--body); white-space:nowrap; }
+      .tech-group-label { padding-top:5px; color:var(--muted); font:12px/1.5 var(--body); white-space:nowrap; }
       .tag-list { display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none; }
-      .tag { padding:4px 8px; border:1px solid #41619c; color:#b8c9e7; background:#0b1530; font:11px/1.5 var(--mono); white-space:nowrap; }
+      .tag { padding:4px 8px; border:1px solid #41619c; color:#b8c9e7; background:#0b1530; font:12px/1.5 var(--mono); overflow-wrap:anywhere; }
       @container (max-width:440px) { .tech-group { grid-template-columns:minmax(0,1fr); gap:4px; } }
       .jam-strip-gallery { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:19px; }
       .jam-shot { position:relative; margin:0; overflow:hidden; border:1px solid var(--line); background:#050917; }
       .jam-shot img { display:block; width:100%; height:auto; aspect-ratio:9 / 16; object-fit:cover; transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s; }
       .jam-shot:hover img { transform:scale(1.04); filter:brightness(1.06); }
-      .jam-shot figcaption { position:absolute; right:0; bottom:0; left:0; padding:18px 8px 6px; background:linear-gradient(180deg,transparent,rgba(5,9,23,.9)); color:#dfe9fa; font:10px/1.3 var(--mono); letter-spacing:.03em; }
-      .reveal.is-visible { animation:reveal-in .55s cubic-bezier(.2,.8,.2,1) both; }
-      @keyframes reveal-in { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+      .jam-shot figcaption { position:absolute; right:0; bottom:0; left:0; padding:18px 8px 6px; background:linear-gradient(180deg,transparent,rgba(5,9,23,.9)); color:#dfe9fa; font:12px/1.3 var(--mono); letter-spacing:.03em; }
 
       @media (min-width:901px) {
         .sidebar { overflow-y:auto; }
@@ -307,63 +332,136 @@
       .data-list { display:grid; gap:12px; margin:0; }
       .data-row { display:grid; grid-template-columns:90px minmax(0,1fr); gap:16px; padding-bottom:12px; border-bottom:1px dashed #405786; }
       .data-row:last-child { padding:0; border:0; }
-      .data-row dt { color:var(--sun); font:700 11px/1.55 var(--body); letter-spacing:.06em; }
+      .data-row dt { color:var(--sun); font:700 12px/1.55 var(--body); letter-spacing:.06em; }
       .data-row dd { margin:0; color:#c4d1e6; font-size:14px; }
 
-      .contact-panel { position:relative; overflow:hidden; border:1px solid var(--line); background:linear-gradient(135deg,rgba(16,28,64,.98),rgba(11,21,48,.96)); box-shadow:7px 7px 0 rgba(0,0,0,.24); }
-      .contact-panel:before { content:''; position:absolute; top:0; left:0; width:118px; height:3px; background:linear-gradient(90deg,var(--mint) 0 68px,var(--hot) 68px 88px,var(--sun) 88px); }
-      .contact-head { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:24px 26px 21px; border-bottom:1px solid var(--line); }
-      .contact-intro { margin:0; max-width:520px; color:#c4d1e6; font-size:15px; }
-      .contact-signal { display:inline-flex; align-items:center; gap:8px; flex:none; color:var(--mint); font:700 11px/1.5 var(--body); letter-spacing:.07em; white-space:nowrap; }
-      .contact-signal:before { content:''; width:8px; height:8px; background:var(--mint); box-shadow:0 0 0 4px rgba(89,241,206,.12); }
-      .contact-layout { display:grid; grid-template-columns:minmax(0,1.28fr) minmax(280px,.72fr); gap:16px; padding:20px; }
-      .email-hub { min-width:0; border:1px solid var(--line); background:rgba(7,12,31,.48); }
+      .contact-panel { container-type:inline-size; }
+      .contact-layout { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr); gap:16px; }
+      .email-hub { container-type:inline-size; display:flex; flex-direction:column; border:1px solid var(--line); background:var(--ink); }
       .contact-block-head { display:flex; align-items:center; gap:13px; padding:17px 18px; border-bottom:1px solid var(--line); }
       .contact-icon { display:grid; place-items:center; width:38px; height:38px; flex:none; border:1px solid currentColor; background:rgba(89,241,206,.08); color:var(--mint); }
       .contact-icon svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:square; stroke-linejoin:miter; }
       .contact-block-head h3 { margin:0; color:var(--text); font:700 15px/1.5 var(--body); letter-spacing:.02em; }
-      .contact-block-head p { margin:3px 0 0; color:var(--muted); font:11px/1.5 var(--body); }
-      .email-list { display:grid; }
-      .email-link { display:grid; grid-template-columns:102px minmax(0,1fr) auto; align-items:center; width:100%; gap:14px; min-height:63px; padding:12px 17px; border:0; border-top:1px dashed rgba(64,87,134,.84); color:#d7e4f6; background:transparent; text-align:left; cursor:pointer; transition:background .16s,color .16s; }
+      .contact-block-head p { margin:3px 0 0; color:var(--muted); font:13px/1.5 var(--body); }
+      .email-list { display:grid; flex:1; grid-auto-rows:1fr; }
+      .email-link { display:grid; grid-template-columns:100px minmax(0,1fr) auto; align-items:center; width:100%; gap:12px; min-height:66px; padding:12px 17px; border:0; border-top:1px dashed rgba(64,87,134,.84); color:#d7e4f6; background:transparent; text-align:left; cursor:pointer; transition:background .16s,color .16s; }
       .email-link:first-child { border-top:0; }
-      .email-provider { color:var(--sun); font:700 11px/1.5 var(--body); letter-spacing:.04em; }
-      .email-address { min-width:0; overflow-wrap:anywhere; font:13px/1.45 var(--mono); }
+      .email-provider { color:var(--sun); font:700 13px/1.5 var(--body); }
+      .email-address { min-width:0; overflow-wrap:anywhere; font:14px/1.45 var(--mono); }
       .copy-action { display:inline-grid; width:30px; height:30px; place-items:center; flex:none; border:1px solid #41619c; color:#8ea3cb; background:rgba(65,97,156,.08); }
       .copy-action svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:square; stroke-linejoin:miter; }
       .email-link:hover, .email-link:focus-visible, .email-link.copied { color:var(--mint); background:rgba(89,241,206,.07); outline:2px solid var(--mint); outline-offset:-2px; }
       .email-link:hover .copy-action, .email-link:focus-visible .copy-action, .email-link.copied .copy-action { border-color:var(--mint); color:var(--mint); }
-      .contact-methods { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-      .contact-method { position:relative; display:grid; align-content:center; grid-template-columns:38px minmax(0,1fr); gap:12px; min-height:118px; min-width:0; width:100%; padding:17px; border:1px solid var(--line); background:rgba(7,12,31,.48); color:#d7e4f6; text-align:left; cursor:pointer; transition:background .16s,border-color .16s,color .16s; }
-      .contact-method.phone { grid-column:1 / -1; }
+      .contact-methods { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:repeat(3,1fr); gap:10px; }
+      .contact-method { display:grid; align-items:center; grid-template-columns:38px minmax(0,1fr) 30px; gap:12px; min-height:76px; padding:12px 17px; border:1px solid var(--line); background:var(--ink); color:#d7e4f6; text-align:left; cursor:pointer; transition:background .16s,border-color .16s,color .16s; }
       .contact-method .contact-icon { width:38px; height:38px; color:var(--sun); background:rgba(255,210,96,.07); }
       .contact-method.qq .contact-icon { color:var(--hot); background:rgba(255,100,124,.07); }
       .contact-method.wechat .contact-icon { color:var(--mint); background:rgba(89,241,206,.07); }
-      .method-label { display:block; margin:0 0 6px; color:var(--muted); font:700 11px/1.4 var(--body); letter-spacing:.05em; }
-      .method-value { display:block; color:inherit; overflow-wrap:anywhere; font:13px/1.45 var(--mono); }
-      .contact-method .copy-action { position:absolute; right:12px; bottom:11px; }
-      button.contact-method:hover, button.contact-method:focus-visible, button.contact-method.copied { color:var(--mint); border-color:var(--mint); background:rgba(89,241,206,.07); outline:none; }
+      .method-label { display:block; margin:0 0 3px; color:var(--muted); font:700 13px/1.4 var(--body); letter-spacing:.05em; }
+      .method-value { display:block; color:inherit; overflow-wrap:anywhere; font:15px/1.45 var(--mono); }
+      @container (max-width:740px) {
+        .contact-layout { grid-template-columns:minmax(0,1fr); gap:10px; }
+      }
+      @container (min-width:660px) and (max-width:740px) {
+        .contact-methods { grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:auto; }
+        .contact-method { padding:10px; gap:7px; }
+      }
+      @container (max-width:504px) {
+        .email-link { grid-template-columns:minmax(0,1fr) 30px; gap:3px 10px; padding:11px 14px; }
+        .email-provider { grid-area:1/1; }
+        .email-address { grid-area:2/1; }
+        .email-link .copy-action { grid-area:1/2/span 2; }
+        .contact-method,.contact-block-head { padding:12px 14px; }
+      }
+      @container (max-width:368px) {
+        .email-address { grid-column:1/-1; font-size:clamp(12px,4cqi,14px); }
+        .email-link .copy-action { grid-row:1; }
+        .email-link { padding-block:7px 12px; gap:2px; }
+      }
+      button.contact-method:hover, button.contact-method:focus-visible, button.contact-method.copied { color:var(--mint); border-color:var(--mint); background:rgba(89,241,206,.07); outline:2px solid var(--mint); outline-offset:-2px; }
       button.contact-method:hover .copy-action, button.contact-method:focus-visible .copy-action, button.contact-method.copied .copy-action { border-color:var(--mint); color:var(--mint); }
       .copy-feedback { position:fixed; right:24px; bottom:24px; z-index:120; padding:11px 14px; border:1px solid var(--mint); color:var(--mint); background:var(--panel); box-shadow:4px 4px 0 rgba(0,0,0,.3); font:700 12px/1.4 var(--body); opacity:0; transform:translateY(8px); pointer-events:none; transition:opacity .16s,transform .16s; }
       .copy-feedback.is-visible { opacity:1; transform:translateY(0); }
-      footer { display:flex; align-items:center; justify-content:space-between; gap:18px; padding-top:30px; color:#7186b2; font:600 11px/1.7 var(--body); letter-spacing:.04em; text-align:right; }
-      .footer-top { flex:none; padding:7px 10px; border:1px solid var(--line); color:var(--sun); background:#0b1530; font:700 11px/1.4 var(--body); transition:border-color .16s,color .16s; }
+      .manual-copy { width:min(420px,92vw); padding:22px; border:1px solid var(--line); color:var(--text); background:var(--panel); }
+      .manual-copy::backdrop { background:rgba(2,5,15,.82); }
+      .manual-copy label { display:block; font-weight:700; }
+      .manual-copy textarea { display:block; width:100%; margin:14px 0; padding:10px; resize:none; border:1px solid var(--line); background:var(--night); color:var(--text); font:16px/1.5 var(--mono); overflow-wrap:anywhere; }
+      .manual-copy button { display:flex; margin-left:auto; }
+      footer { display:flex; align-items:center; justify-content:space-between; gap:18px; padding-top:30px; color:var(--muted); font:600 12px/1.7 var(--body); letter-spacing:.04em; text-align:right; }
+      .footer-top { flex:none; display:inline-flex; align-items:center; min-height:44px; padding:7px 10px; border:1px solid var(--line); color:var(--sun); background:#0b1530; font:700 12px/1.4 var(--body); transition:border-color .16s,color .16s; }
       .footer-top:hover, .footer-top:focus-visible { border-color:var(--sun); color:var(--mint); }
 
-      @media (max-width:900px) { .shell { grid-template-columns:minmax(0,1fr); } .sidebar { position:relative; min-width:0; height:auto; padding:16px; border-right:0; border-bottom:2px solid var(--line); } .brand { padding:5px 6px 17px; } .profile-card,.sidebar-foot,.menu-label { display:none; } .nav-list { display:flex; overflow-x:auto; gap:3px; padding-bottom:3px; scrollbar-width:thin; } .nav-link { white-space:nowrap; border-left:0; border-bottom:3px solid transparent; padding:10px 11px; } .nav-link.active:after { right:8px; top:6px; } .nav-link:hover,.nav-link:focus-visible,.nav-link.active { border-left-color:transparent; border-bottom-color:var(--mint); } .main { padding-top:27px; } .topbar { margin-bottom:30px; } .hero { grid-template-columns:1fr; min-height:0; padding:24px 0 58px; } .player-card { max-width:460px; justify-self:start; } }
-      @media (max-width:760px) { .contact-head { align-items:flex-start; flex-direction:column; } .contact-layout { grid-template-columns:1fr; } }
-      @media (max-width:620px) { .main { padding-inline:18px; } .topbar { font-size:10px; } .build { display:none; } .hero { padding-bottom:43px; } .hero-name { margin-bottom:8px; font-size:clamp(2.55rem,12vw,3.55rem); } .hero-role-line { gap:8px 14px; } .hero-unity { font-size:clamp(2.25rem,11vw,3.25rem); } .hero-role { font-size:clamp(1.65rem,8vw,2.35rem); } .button { width:100%; } .section-title { font-size:1.08rem; } .section-title em { display:none; } section { padding:48px 0; } .skill-grid,.about-grid { grid-template-columns:1fr; } .contact-head { padding:21px 19px 18px; } .contact-layout { padding:14px; } .email-link { grid-template-columns:92px minmax(0,1fr) auto; gap:10px; padding:12px; } .contact-method { min-height:104px; padding:14px; } .data-row { grid-template-columns:1fr; gap:6px; } footer { flex-direction:column; align-items:flex-start; text-align:left; } }
-      @media (max-width:440px) { .contact-methods { grid-template-columns:1fr; } .contact-method.phone { grid-column:auto; } .email-link { grid-template-columns:1fr auto; } .email-provider { grid-column:1 / -1; } .email-link .copy-action { grid-column:2; grid-row:1 / span 2; align-self:center; } .copy-feedback { right:18px; bottom:18px; } .jam-shot figcaption { font-size:10px; } }
-      @media (prefers-reduced-motion:reduce) { *,*:before,*:after { scroll-behavior:auto!important; transition:none!important; animation:none!important; } .loading-screen { transition:none; } .reveal { opacity:1; transform:none; } }
+      @media (max-width:900px) {
+        .main { --nav-height:114px; }
+        .shell { grid-template-columns:minmax(0,1fr); }
+        .sidebar { display:grid; grid-template-columns:1fr auto; grid-template-rows:60px auto; align-items:center; height:auto; min-width:0; padding:0; border-right:0; border-bottom:1px solid var(--line); background:var(--night); }
+        .sidebar nav { grid-column:1/-1; }
+        .brand { justify-self:start; min-height:44px; padding:0 16px; font-size:11px; }
+        .brand-mark { width:30px; height:30px; }
+        .language-toggle { margin-right:14px; }
+        .profile-card,.sidebar-foot,.menu-label,.topbar,.pixel-rule,.nav-link.active:after,.nav-link span:first-of-type { display:none; }
+        .nav-list { grid-template-columns:repeat(6,minmax(0,1fr)); gap:0; border-top:1px solid var(--line); }
+        .nav-link { flex-direction:column; justify-content:center; gap:4px; padding:6px 0 4px; min-height:52px; border-left:0; border-bottom:3px solid transparent; font-size:13px; font-weight:600; outline-offset:-3px; }
+        .nav-short { display:block; }
+        .nav-link.active { color:var(--mint); border-bottom-color:var(--mint); box-shadow:none; }
+        .main { padding-top:0; }
+      }
+      @media (max-width:360px) { .nav-link { font-size:12px; } }
+      @media (max-width:900px) and (max-height:520px) {
+        .sidebar { top:-60px; }
+        .main { --nav-height:54px; }
+      }
+      @media (max-width:620px) {
+        .main { padding-inline:clamp(12px,4.5vw,18px); }
+        .section-title { font-size:1.55rem; }
+        .section-title em { display:none; }
+        section { padding:38px 0; }
+        .skill-grid,.about-grid { grid-template-columns:1fr; }
+        .data-row { grid-template-columns:1fr; gap:6px; }
+        footer { flex-direction:column; align-items:flex-start; text-align:left; }
+        .copy-feedback { right:18px; bottom:18px; }
+      }
+      @media (prefers-reduced-motion:reduce) { *,*:before,*:after { scroll-behavior:auto!important; transition:none!important; animation:none!important; } }
     </style>
   </head>
   <body>
     <div class="copy-feedback" id="copy-feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+    <dialog class="manual-copy" id="manual-copy" aria-labelledby="manual-label">
+      <form method="dialog">
+        <label id="manual-label" for="manual-value" data-i18n="copyFailed">自动复制失败，请手动复制下方内容</label>
+        <textarea id="manual-value" rows="2" readonly autofocus></textarea>
+        <button class="button" data-i18n="closeCopy">关闭</button>
+      </form>
+    </dialog>
     <div class="loading-screen" id="loading-screen" role="status" aria-live="polite" aria-atomic="true">
       <div class="loading-panel">
         <p class="loading-word" data-i18n="loadingLabel">LOADING</p>
         <div class="loading-runway" aria-hidden="true"><span class="loading-trail" id="loading-trail"></span><span class="pixel-rocket" id="pixel-rocket"><i class="rocket-window"></i></span></div>
       </div>
     </div>
+    <script>
+      // Decide before the first paint, independently of the game data and translations.
+      (() => {
+        const screen = document.getElementById('loading-screen');
+        const key = 'portfolio-rocket-seen';
+        if (location.hash && location.hash !== '#home') return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (performance.getEntriesByType('navigation')[0]?.type === 'reload') return;
+        try {
+          if (sessionStorage.getItem(key)) return;
+          sessionStorage.setItem(key, '1');
+        } catch { /* Storage may be disabled. */ }
+        function finish() {
+          document.body.classList.remove('is-loading');
+          screen.remove();
+        }
+        screen.addEventListener('animationend', event => {
+          if (event.target === screen) finish();
+        });
+        setTimeout(finish, 1500);
+        document.body.classList.add('is-loading');
+      })();
+    </script>
     <div class="shell">
       <aside class="sidebar">
         <a class="brand" href="#home" aria-label="返回首页" data-i18n-aria="brandHomeAria"><span class="brand-mark">W</span><span>WANG FAN<small data-i18n="brandSub">PLAYER PORTFOLIO</small></span></a>
@@ -372,12 +470,12 @@
         </div>
         <p class="menu-label" data-i18n="menuLabel">SELECT MISSION</p>
         <nav aria-label="页面目录" data-i18n-aria="navAria"><ul class="nav-list">
-          <li><a class="nav-link active" href="#home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10 12 3l8 7v10H4zM9 20v-6h6v6"/></svg><span data-i18n="navHome">玩家档案</span></a></li>
-          <li><a class="nav-link" href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><span data-i18n="navAbout">角色资料</span></a></li>
-          <li><a class="nav-link" href="#project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM8 10h8M8 14h5"/></svg><span data-i18n="navProject">主线项目</span></a></li>
-          <li><a class="nav-link" href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v5H5zM5 15h14v5H5zM8 9v6m8-6v6"/></svg><span data-i18n="navSkills">技能装备</span></a></li>
-          <li><a class="nav-link" href="#games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14l3 12-3 2-4-4H9l-4 4-3-2zM6 10h4M8 8v4M15 11h.1M18 9h.1"/></svg><span data-i18n="navGames">游戏经历</span></a></li>
-          <li><a class="nav-link" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v13H3zM3 8l9 6 9-6"/></svg><span data-i18n="navContact">联络频道</span></a></li>
+          <li><a class="nav-link active" href="#home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10 12 3l8 7v10H4zM9 20v-6h6v6"/></svg><span data-i18n="navHome">玩家档案</span><span class="nav-short" data-i18n="shortHome">首页</span></a></li>
+          <li><a class="nav-link" href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><span data-i18n="navAbout">角色资料</span><span class="nav-short" data-i18n="shortAbout">资料</span></a></li>
+          <li><a class="nav-link" href="#project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM8 10h8M8 14h5"/></svg><span data-i18n="navProject">主线项目</span><span class="nav-short" data-i18n="shortProject">项目</span></a></li>
+          <li><a class="nav-link" href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v5H5zM5 15h14v5H5zM8 9v6m8-6v6"/></svg><span data-i18n="navSkills">技能装备</span><span class="nav-short" data-i18n="shortSkills">技能</span></a></li>
+          <li><a class="nav-link" href="#games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14l3 12-3 2-4-4H9l-4 4-3-2zM6 10h4M8 8v4M15 11h.1M18 9h.1"/></svg><span data-i18n="navGames">游戏经历</span><span class="nav-short" data-i18n="shortGames">游戏</span></a></li>
+          <li><a class="nav-link" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v13H3zM3 8l9 6 9-6"/></svg><span data-i18n="navContact">联络频道</span><span class="nav-short" data-i18n="shortContact">联系</span></a></li>
         </ul></nav>
         <div class="sidebar-foot"><strong>STATUS:</strong> ONLINE<br>2026 · UNITY 6 / URP</div>
       </aside>
@@ -387,7 +485,6 @@
         <div class="pixel-rule"></div>
         <section class="hero" id="home" aria-labelledby="page-title">
           <div>
-            <span class="eyebrow" data-i18n="heroEyebrow">PLAYER 01 · READY</span>
             <h1 id="page-title"><span class="hero-name" data-i18n="developerName">王帆</span><span class="hero-role-line"><span class="hero-unity">UNITY</span><span class="hero-role" data-i18n="heroRole">客户端开发</span></span></h1>
             <p class="hero-copy" data-i18n="heroCopy">哈尔滨理工大学 · 网络工程本科在读</p>
             <div class="hero-actions"><a class="button" href="#project" data-i18n="projectCta">查看主线项目</a></div>
@@ -404,7 +501,7 @@
         </section>
 
         <section id="about" aria-labelledby="about-title">
-          <p class="section-kicker" data-i18n="aboutKicker">PLAYER INFO</p><h2 class="section-title" id="about-title"><span data-i18n="aboutTitle">角色资料</span> <em>PROFILE</em></h2>
+          <h2 class="section-title" id="about-title"><span data-i18n="aboutTitle">角色资料</span> <em>PROFILE</em></h2>
           <div class="about-grid">
             <article class="about-card"><p data-i18n="aboutBody">我用 Unity 做游戏，也是个喜欢琢磨细节的玩家。遇到手感特别好的操作，我常会多试几次，看看动作、声音和画面是怎么配合的。自己做游戏时，我也喜欢反复试玩，琢磨怎样让每一次按键的反馈都来得恰到好处。</p></article>
             <dl class="data-list">
@@ -416,7 +513,7 @@
         </section>
 
         <section id="project" aria-labelledby="project-title">
-          <p class="section-kicker" data-i18n="projectKicker">MAIN QUEST</p><h2 class="section-title" id="project-title"><span data-i18n="projectTitle">主线项目</span> <em>01–04 / MAIN QUESTS</em></h2>
+          <h2 class="section-title" id="project-title"><span data-i18n="projectTitle">主线项目</span> <em>01–04 / MAIN QUESTS</em></h2>
           <article class="quest is-jam" aria-labelledby="jam-title">
             <div class="quest-overview">
               <span class="ai-badge" lang="en"><svg viewBox="0 0 16 14" aria-hidden="true"><path d="M4 2h2v2H4V2zM2 4h2v2H2zM0 6h2v2H0zM2 8h2v2H2zM4 10h2v2H4zM10 2h2v2h-2zM12 4h2v2h-2zM14 6h2v2h-2zM12 8h2v2h-2zM10 10h2v2h-2zM8 1h2v4H8zM7 5h2v4H7zM6 9h2v4H6z"/></svg>AI Coding</span>
@@ -711,7 +808,7 @@
         </section>
 
         <section id="skills" aria-labelledby="skills-title">
-          <p class="section-kicker" data-i18n="skillsKicker">EQUIPPED SKILLS</p><h2 class="section-title" id="skills-title"><span data-i18n="skillsTitle">技能装备</span> <em>LOADOUT</em></h2>
+          <h2 class="section-title" id="skills-title"><span data-i18n="skillsTitle">技能装备</span> <em>LOADOUT</em></h2>
           <div class="skill-grid">
             <article class="skill-card"><h3><span class="skill-icon" aria-hidden="true">C#</span><span data-i18n="programmingTitle">编程语言</span></h3><p data-i18n="programmingBody">熟悉 C# 的面向对象编程、泛型、委托与反射，理解 GC 机制。</p></article>
             <article class="skill-card"><h3><span class="skill-icon" aria-hidden="true">U6</span><span data-i18n="unityTitle">Unity 引擎</span></h3><p data-i18n="unityBody">熟悉 Unity 核心机制与常用模块，能设计游戏系统、实现玩法功能并分析运行时性能。</p></article>
@@ -746,9 +843,8 @@
         </section>
 
         <section id="contact" aria-labelledby="contact-title">
-          <p class="section-kicker" data-i18n="contactKicker">OPEN COMMS</p><h2 class="section-title" id="contact-title"><span data-i18n="contactTitle">联络频道</span> <em>LET'S CONNECT</em></h2>
+          <h2 class="section-title" id="contact-title"><span data-i18n="contactTitle">联络频道</span> <em>LET'S CONNECT</em></h2>
           <div class="contact-panel">
-            <div class="contact-head"><p class="contact-intro" data-i18n="contactIntro">选择一种方式与我建立联系，期待和你聊聊游戏与开发。</p><span class="contact-signal" data-i18n="contactSignal">CHANNEL ACTIVE</span></div>
             <div class="contact-layout">
               <article class="email-hub">
                 <div class="contact-block-head"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v13H3zM3 8l9 6 9-6"/></svg></span><div><h3 data-i18n="emailHubTitle">邮箱通道</h3><p data-i18n="emailHubHint">点击任意邮箱即可复制</p></div></div>
@@ -773,9 +869,10 @@
     <script>
       const translations = {
         zh: {
+          shortHome:'首页', shortAbout:'资料', shortProject:'项目', shortSkills:'技能', shortGames:'游戏', shortContact:'联系',
           navGames: "游戏经历", gameTime: "累计时长", gameCount: "游戏与系列", genreCount: "游戏类型",
           gameNote: "部分系列合并计时，+ 表示至少玩了这么久。",
-          pageTitle: '王帆 · Unity 客户端开发', pageDescription: "王帆，哈尔滨理工大学网络工程专业 2027 届本科生，求职方向为 Unity 客户端开发，可随时到岗，城市不限。", loadingLabel: 'LOADING', brandHomeAria: '返回首页', brandSub: '玩家作品集', profileLabel: '玩家卡片', menuLabel: '选择任务', portfolioCrumb: '作品集 / 玩家_01', buildLabel: '版本 1.1 · UNITY 客户端', heroEyebrow: '玩家 01 · 就绪', navAria: '页面目录', navHome: '玩家档案', navAbout: '角色资料', navProject: '主线项目', navSkills: '技能装备', navContact: '联络频道',
+          pageTitle: '王帆 · Unity 客户端开发', pageDescription: "王帆，哈尔滨理工大学网络工程专业 2027 届本科生，求职方向为 Unity 客户端开发，可随时到岗，城市不限。", loadingLabel: 'LOADING', brandHomeAria: '返回首页', brandSub: '玩家作品集', profileLabel: '玩家卡片', menuLabel: '选择任务', portfolioCrumb: '作品集 / 玩家_01', buildLabel: '版本 1.1 · UNITY 客户端', navAria: '页面目录', navHome: '玩家档案', navAbout: '角色资料', navProject: '主线项目', navSkills: '技能装备', navContact: '联络频道',
           developerName: "王帆",
           profileRole: "Unity 客户端开发",
           availability: "可随时到岗",
@@ -790,7 +887,6 @@
           cityLabel: "工作城市",
           cityValue: "城市不限",
           contactCta: "联系我",
-          aboutKicker: "玩家信息",
           aboutTitle: "角色资料",
           aboutBody: "我用 Unity 做游戏，也是个喜欢琢磨细节的玩家。遇到手感特别好的操作，我常会多试几次，看看动作、声音和画面是怎么配合的。自己做游戏时，我也喜欢反复试玩，琢磨怎样让每一次按键的反馈都来得恰到好处。",
           courseLabel: "主修课程",
@@ -798,7 +894,7 @@
           englishLabel: "英语水平",
           englishValue: "大学英语四级（CET-4）",
           jamCertificate: "2026 学院路 Game Jam 完赛证书 · 2026 年 11 月 21 日",
-          projectKicker: '主线任务', projectTitle: '主线项目', projectImageAlt: 'Rocket Boost 游戏中，火箭在太空基地关卡中飞行', projectCaption: '游戏画面', projectVideoActionAria: '在页面播放 Rocket Boost 演示视频', projectVideoAction: '观看演示', projectVideoCaption: '演示视频 · B 站 ↗', projectDescription: '一款 3D 太空飞行闯关游戏。独立完成物理飞行控制、Input System 输入、碰撞结算、动态障碍与关卡流程，构建从起飞到抵达终点的连续游戏循环。', stackAria: '项目应用技术', techHeading: '应用技术', techEngine: '引擎与语言', techGameplay: '交互与玩法', techVisual: '关卡与表现', playLink: '▸ 点击即玩', codeLink: '查看代码 ↗', demoLink: '观看演示 ↗', valleyVoidImageAlt: 'Valley Void 在 Unity 编辑器中运行：飞船穿行于陨石和峡谷之间，前方有敌机、准星和分数', valleyVoidImageCaption: '游戏画面', valleyVoidTitleImageAlt: 'Valley Void 标题画面：陨石背景、游戏标题与开始和退出按钮', valleyVoidPauseImageAlt: 'Valley Void 暂停画面：飞船、陨石、分数、武器栏与暂停菜单', valleyVoidGalleryAria: '切换 Valley Void 游戏画面', galleryError: '图片加载失败', valleyVoidBattleThumbAria: '显示战斗画面', valleyVoidTitleThumbAria: '显示标题画面', valleyVoidPauseThumbAria: '显示暂停画面', valleyVoidVideoAria: '在页面播放 Valley Void 完整演示视频', valleyVoidDescription: '独立开发的 3D 飞行射击游戏。实现飞行、瞄准、敌机波次与计分；支持双发激光和光束激光切换，并用 MVC 分层组织输入、武器状态与热键栏反馈。现已完成并开放试玩。', valleyVoidHighlightsAria: '已实现功能', valleyVoidControlTitle: '双武器 · MVC', valleyVoidControlBody: '1/2 键切换双发与光束激光；Model 管理状态，Controller 处理输入，View 响应事件刷新武器栏。', valleyVoidWavesTitle: '敌机波次', valleyVoidWavesBody: 'Timeline 与 Signal 编排出场，按类型从对象池复用敌机。', valleyVoidFeedbackTitle: '战斗反馈', valleyVoidFeedbackBody: '命中、击毁与计分，以及暂停、胜利和失败结算。', valleyVoidCodeLink: '查看代码 ↗',
+          projectTitle: '主线项目', projectImageAlt: 'Rocket Boost 游戏中，火箭在太空基地关卡中飞行', projectCaption: '游戏画面', projectVideoActionAria: '在页面播放 Rocket Boost 演示视频', projectVideoAction: '观看演示', projectVideoCaption: '演示视频 · B 站 ↗', projectDescription: '一款 3D 太空飞行闯关游戏。独立完成物理飞行控制、Input System 输入、碰撞结算、动态障碍与关卡流程，构建从起飞到抵达终点的连续游戏循环。', stackAria: '项目应用技术', techHeading: '应用技术', techEngine: '引擎与语言', techGameplay: '交互与玩法', techVisual: '关卡与表现', playLink: '▸ 点击即玩', codeLink: '查看代码 ↗', demoLink: '观看演示 ↗', valleyVoidImageAlt: 'Valley Void 在 Unity 编辑器中运行：飞船穿行于陨石和峡谷之间，前方有敌机、准星和分数', valleyVoidImageCaption: '游戏画面', valleyVoidTitleImageAlt: 'Valley Void 标题画面：陨石背景、游戏标题与开始和退出按钮', valleyVoidPauseImageAlt: 'Valley Void 暂停画面：飞船、陨石、分数、武器栏与暂停菜单', valleyVoidGalleryAria: '切换 Valley Void 游戏画面', galleryError: '图片加载失败', valleyVoidBattleThumbAria: '显示战斗画面', valleyVoidTitleThumbAria: '显示标题画面', valleyVoidPauseThumbAria: '显示暂停画面', valleyVoidVideoAria: '在页面播放 Valley Void 完整演示视频', valleyVoidDescription: '独立开发的 3D 飞行射击游戏。实现飞行、瞄准、敌机波次与计分；支持双发激光和光束激光切换，并用 MVC 分层组织输入、武器状态与热键栏反馈。现已完成并开放试玩。', valleyVoidHighlightsAria: '已实现功能', valleyVoidControlTitle: '双武器 · MVC', valleyVoidControlBody: '1/2 键切换双发与光束激光；Model 管理状态，Controller 处理输入，View 响应事件刷新武器栏。', valleyVoidWavesTitle: '敌机波次', valleyVoidWavesBody: 'Timeline 与 Signal 编排出场，按类型从对象池复用敌机。', valleyVoidFeedbackTitle: '战斗反馈', valleyVoidFeedbackBody: '命中、击毁与计分，以及暂停、胜利和失败结算。', valleyVoidCodeLink: '查看代码 ↗',
           jamTag: 'GAME JAM 2026 · 程序负责人', jamGalleryAria: 'Lucky Break 游戏画面', jamVideoAria: '在页面播放 Lucky Break 演示视频', jamShotTitle: '标题键图', jamKeyArtAlt: 'Lucky Break 标题键图：橙金色水晶与弹球，紫蓝色矿洞背景', jamGroup1Alt: 'Lucky Break 青晶矿洞第 1 关：灰蓝岩块、青色水晶与橙色奖励块', jamGroup2Alt: 'Lucky Break 紫晶矿洞第 4 关：紫色方块与紫水晶', jamGroup3Alt: 'Lucky Break 玫红金晶矿洞第 7 关：玫红岩壁与金色水晶', jamGroup1: '青晶矿洞 · 1–3 关', jamGroup2: '紫晶矿洞 · 4–6 关', jamGroup3: '玫红金晶 · 7–9 关', jamDescription: '一款竖屏 2D 弹球解谜游戏：从矿洞顶部发射小球，借岩壁反弹击碎方块，击碎青色水晶推进关卡，收集橙色奖励让下一关球更多。九关分为三组矿洞，团队参赛，我担任程序负责人。', jamHighlightsAria: 'Lucky Break 技术要点', jamStateTitle: '状态机与流程', jamStateBody: '有限状态机驱动瞄准、发射、回收与结算；命令队列统一暂停、重试和切关，输入代际与会话 ID 校验隔离旧回合回调。', jamPhysicsTitle: '物理与表现', jamPhysicsBody: 'Rigidbody2D 连续碰撞实现无重力弹球，CircleCast 预测首次反弹；同轮球速线性升至 2 倍，World Space uGUI/TMP 适配竖屏。', jamEngineeringTitle: '性能与工程', jamEngineeringBody: '面向移动端 60 帧，按需刷新 TMP 并复用光束缓冲；九关走 ScriptableObject/JSON，配套 259 条测试并完成 Android IL2CPP 出包。', jamTechVisual: '表现与工程', jamCodeLink: '查看代码 ↗', footerTop: '回到顶部 ↑',
           jamBrief: "竖屏弹球解谜，三座矿洞共九关。负责回合流程、弹球物理与 Android 交付。",
           valleyBrief: "驾驶战机穿越峡谷，切换两种激光迎击敌机。用 MVC 管理武器栏，用对象池复用敌机。",
@@ -883,7 +979,6 @@
           rcTitle: "交付 Android 试玩版，复查发布候选包",
           rcPreview: "Game Jam 提交包为 Demo 03。后续 RC1 通过 259 项自动化测试。",
           gameOverview: "玩法与技术实现",
-          skillsKicker: "已装备技能",
           skillsTitle: "技能装备",
           programmingTitle: "编程语言",
           programmingBody: "熟悉 C# 的面向对象编程、泛型、委托与反射，理解 GC 机制。",
@@ -897,12 +992,13 @@
           toolsBody: "熟悉 Git 版本管理和 Visual Studio 开发调试，了解 Blender 的基础操作。",
           aiTitle: "AI 辅助开发",
           aiBody: "熟悉 Codex 等编程助手，能借助 AI 开发功能、重构代码、调试和验证测试结果。了解上下文工程、MCP、Agent Skills 与工具集成。",
-          contactKicker: '开放通讯', contactTitle: '联络频道', contactIntro: '选择一种方式与我建立联系，期待和你聊聊游戏与开发。', contactSignal: '通讯通道已开启', emailHubTitle: '邮箱通道', emailHubHint: '点击任意邮箱即可复制', emailLabel: '邮箱', qqEmail: 'QQ 邮箱', neteaseEmail: '网易邮箱', gmail: '谷歌邮箱', phoneLabel: '手机号', wechatLabel: '微信', copyAction: '复制', copySuccess: '已复制到剪贴板', copyFailed: '复制失败，请手动复制', qqEmailAria: '复制 QQ 邮箱：2974291990@qq.com', neteaseEmailAria: '复制 网易邮箱：18904860196@163.com', gmailAria: '复制 谷歌邮箱：demetricedominequejulina@gmail.com', phoneAria: '复制手机号：18904860196', qqAria: '复制 QQ：2974291990', wechatAria: '复制微信：wei318047', footerText: '© 2026 王帆 · 游戏客户端开发 · 档案结束'
+          contactTitle: '联络频道', emailHubTitle: '邮箱通道', emailHubHint: '点击任意邮箱即可复制', emailLabel: '邮箱', qqEmail: 'QQ 邮箱', neteaseEmail: '网易邮箱', gmail: '谷歌邮箱', phoneLabel: '手机号', wechatLabel: '微信', copySuccess: '已复制到剪贴板', copyFailed: '自动复制失败，请手动复制下方内容', closeCopy: '关闭', qqEmailAria: '复制 QQ 邮箱：2974291990@qq.com', neteaseEmailAria: '复制 网易邮箱：18904860196@163.com', gmailAria: '复制 谷歌邮箱：demetricedominequejulina@gmail.com', phoneAria: '复制手机号：18904860196', qqAria: '复制 QQ：2974291990', wechatAria: '复制微信：wei318047', footerText: '© 2026 王帆 · 游戏客户端开发 · 档案结束'
         },
         en: {
+          shortHome:'Home', shortAbout:'Profile', shortProject:'Work', shortSkills:'Skills', shortGames:'Games', shortContact:'Contact',
           navGames: "Gaming History", gameTime: "Total playtime", gameCount: "Entries", genreCount: "Genres",
           gameNote: "Some series share a single total. A + indicates a minimum playtime.",
-          pageTitle: 'Wang Fan · Unity Client Developer', pageDescription: "Wang Fan is a Network Engineering undergraduate at Harbin University of Science and Technology, graduating in 2027 and available immediately for Unity client development roles in any city.", loadingLabel: 'LOADING', brandHomeAria: 'Back to home', brandSub: 'PLAYER PORTFOLIO', profileLabel: 'PLAYER CARD', menuLabel: 'SELECT MISSION', portfolioCrumb: 'PORTFOLIO / PLAYER_01', buildLabel: 'BUILD 1.1 · UNITY CLIENT', heroEyebrow: 'PLAYER 01 · READY', navAria: 'Page navigation', navHome: 'Home', navAbout: 'Profile', navProject: 'Featured Projects', navSkills: 'Skills', navContact: 'Contact',
+          pageTitle: 'Wang Fan · Unity Client Developer', pageDescription: "Wang Fan is a Network Engineering undergraduate at Harbin University of Science and Technology, graduating in 2027 and available immediately for Unity client development roles in any city.", loadingLabel: 'LOADING', brandHomeAria: 'Back to home', brandSub: 'PLAYER PORTFOLIO', profileLabel: 'PLAYER CARD', menuLabel: 'SELECT MISSION', portfolioCrumb: 'PORTFOLIO / PLAYER_01', buildLabel: 'BUILD 1.1 · UNITY CLIENT', navAria: 'Page navigation', navHome: 'Home', navAbout: 'Profile', navProject: 'Featured Projects', navSkills: 'Skills', navContact: 'Contact',
           developerName: "Wang Fan",
           profileRole: "Unity Client Developer",
           availability: "Available immediately",
@@ -917,7 +1013,6 @@
           cityLabel: "Location",
           cityValue: "Any city",
           contactCta: "Get in touch",
-          aboutKicker: "PLAYER INFO",
           aboutTitle: "Profile",
           aboutBody: "I’m a Unity developer and a player who likes to figure out what makes a game feel good. When a move feels especially satisfying, I’ll try it a few more times to see how the motion, sound and visuals fit together. I bring that same curiosity to playtesting, tuning how each input feels.",
           courseLabel: "Coursework",
@@ -925,7 +1020,7 @@
           englishLabel: "English",
           englishValue: "College English Test Band 4 (CET-4)",
           jamCertificate: "Xueyuan Road Game Jam 2026 · Certificate of Completion · Nov 21, 2026",
-          projectKicker: 'MAIN QUEST', projectTitle: 'Featured Projects', projectImageAlt: 'Rocket Boost gameplay: a rocket flying through a space-base level', projectCaption: 'GAME SCREEN', projectVideoActionAria: 'Play the Rocket Boost demo here', projectVideoAction: 'Watch Demo', projectVideoCaption: 'DEMO VIDEO · BILIBILI ↗', projectDescription: 'A 3D space-flight platformer. I independently built flight controls, Input System handling, collision resolution, dynamic obstacles, and level flow to create a continuous gameplay loop from launch to finish.', stackAria: 'Project technologies', techHeading: 'Technologies used', techEngine: 'Engine & code', techGameplay: 'Input & gameplay', techVisual: 'Levels & visuals', playLink: '▸ Play', codeLink: 'Code ↗', demoLink: 'Watch Demo ↗', valleyVoidImageAlt: 'Valley Void running in the Unity editor: a ship flies among asteroids and canyons with enemies, a crosshair, and a score visible', valleyVoidImageCaption: 'GAME SCREEN', valleyVoidTitleImageAlt: 'Valley Void title screen with an asteroid backdrop, the game title, and Start and Quit buttons', valleyVoidPauseImageAlt: 'Valley Void paused: ship, asteroids, score, weapon hotbar, and pause menu', valleyVoidGalleryAria: 'Choose a Valley Void game screen', galleryError: 'Image unavailable', valleyVoidBattleThumbAria: 'Show combat screen', valleyVoidTitleThumbAria: 'Show title screen', valleyVoidPauseThumbAria: 'Show pause screen', valleyVoidVideoAria: 'Play the complete Valley Void demo here', valleyVoidDescription: 'An independently developed 3D flight shooter with flight controls, aiming, enemy waves, and scoring. It supports dual-laser and beam-laser selection, with MVC separating input, weapon state, and hotbar feedback. The game is complete and playable online.', valleyVoidHighlightsAria: 'Implemented features', valleyVoidControlTitle: 'Two weapons · MVC', valleyVoidControlBody: 'Press 1/2 to switch between dual and beam lasers; the Model stores state, the Controller handles input, and the View updates the hotbar through an event.', valleyVoidWavesTitle: 'Enemy waves', valleyVoidWavesBody: 'Timeline and Signals schedule spawns; enemies are reused from type-based pools.', valleyVoidFeedbackTitle: 'Combat feedback', valleyVoidFeedbackBody: 'Hits, destruction, scoring, pause, victory, and defeat screens.', valleyVoidCodeLink: 'Code ↗',
+          projectTitle: 'Featured Projects', projectImageAlt: 'Rocket Boost gameplay: a rocket flying through a space-base level', projectCaption: 'GAME SCREEN', projectVideoActionAria: 'Play the Rocket Boost demo here', projectVideoAction: 'Watch Demo', projectVideoCaption: 'DEMO VIDEO · BILIBILI ↗', projectDescription: 'A 3D space-flight platformer. I independently built flight controls, Input System handling, collision resolution, dynamic obstacles, and level flow to create a continuous gameplay loop from launch to finish.', stackAria: 'Project technologies', techHeading: 'Technologies used', techEngine: 'Engine & code', techGameplay: 'Input & gameplay', techVisual: 'Levels & visuals', playLink: '▸ Play', codeLink: 'Code ↗', demoLink: 'Watch Demo ↗', valleyVoidImageAlt: 'Valley Void running in the Unity editor: a ship flies among asteroids and canyons with enemies, a crosshair, and a score visible', valleyVoidImageCaption: 'GAME SCREEN', valleyVoidTitleImageAlt: 'Valley Void title screen with an asteroid backdrop, the game title, and Start and Quit buttons', valleyVoidPauseImageAlt: 'Valley Void paused: ship, asteroids, score, weapon hotbar, and pause menu', valleyVoidGalleryAria: 'Choose a Valley Void game screen', galleryError: 'Image unavailable', valleyVoidBattleThumbAria: 'Show combat screen', valleyVoidTitleThumbAria: 'Show title screen', valleyVoidPauseThumbAria: 'Show pause screen', valleyVoidVideoAria: 'Play the complete Valley Void demo here', valleyVoidDescription: 'An independently developed 3D flight shooter with flight controls, aiming, enemy waves, and scoring. It supports dual-laser and beam-laser selection, with MVC separating input, weapon state, and hotbar feedback. The game is complete and playable online.', valleyVoidHighlightsAria: 'Implemented features', valleyVoidControlTitle: 'Two weapons · MVC', valleyVoidControlBody: 'Press 1/2 to switch between dual and beam lasers; the Model stores state, the Controller handles input, and the View updates the hotbar through an event.', valleyVoidWavesTitle: 'Enemy waves', valleyVoidWavesBody: 'Timeline and Signals schedule spawns; enemies are reused from type-based pools.', valleyVoidFeedbackTitle: 'Combat feedback', valleyVoidFeedbackBody: 'Hits, destruction, scoring, pause, victory, and defeat screens.', valleyVoidCodeLink: 'Code ↗',
           jamTag: 'GAME JAM 2026 · LEAD PROGRAMMER', jamGalleryAria: 'Lucky Break game screens', jamVideoAria: 'Play the Lucky Break demo here', jamShotTitle: 'KEY ART', jamKeyArtAlt: 'Lucky Break key art: an orange-gold crystal and a ball in a violet-blue mine', jamGroup1Alt: 'Lucky Break stage 1 in the cyan-crystal mine: slate blocks, a cyan crystal, and an orange reward block', jamGroup2Alt: 'Lucky Break stage 4 in the violet-crystal mine: purple blocks and amethyst', jamGroup3Alt: 'Lucky Break stage 7 in the magenta-gold mine: magenta rock and golden crystals', jamGroup1: 'CYAN MINE · 1–3', jamGroup2: 'VIOLET MINE · 4–6', jamGroup3: 'MAGENTA-GOLD · 7–9', jamDescription: 'A portrait 2D ball-bouncing puzzle: launch balls from the top of the mine, bounce them off rock walls to break blocks, shatter the cyan crystal to advance, and collect orange rewards to start the next level with more balls. Nine levels across three mine themes; a team entry where I served as lead programmer.', jamHighlightsAria: 'Lucky Break engineering highlights', jamStateTitle: 'State machine & flow', jamStateBody: 'A finite state machine drives aiming, launching, recall, and settlement; a command queue unifies pause, retry, and level switching, while input generations and session IDs isolate stale callbacks.', jamPhysicsTitle: 'Physics & presentation', jamPhysicsBody: 'Rigidbody2D continuous collision gives gravity-free balls, with CircleCast predicting the first bounce; volley speed ramps linearly to 2×, and World Space uGUI/TMP adapts the portrait layout.', jamEngineeringTitle: 'Performance & engineering', jamEngineeringBody: 'Targeting 60 fps on mobile with on-demand TMP refreshes and reused beam buffers; ScriptableObject/JSON drives nine levels, backed by 259 tests and an Android IL2CPP build.', jamTechVisual: 'Presentation & engineering', jamCodeLink: 'View Code ↗', footerTop: 'BACK TO TOP ↑',
           jamBrief: "A portrait puzzle game with nine levels across three mines. I led turn flow, ball physics and Android delivery.",
           valleyBrief: "Fly through a canyon and switch between two lasers. I built an MVC weapon bar and pooled enemies for each wave.",
@@ -1010,7 +1105,6 @@
           rcTitle: "Deliver the Android demo and verify the release candidate",
           rcPreview: "Demo 03 was the Game Jam submission build. The subsequent RC1 passed all 259 automated tests.",
           gameOverview: "Gameplay & implementation",
-          skillsKicker: "EQUIPPED SKILLS",
           skillsTitle: "Skills",
           programmingTitle: "Programming",
           programmingBody: "I work with object-oriented C#, generics, delegates and reflection, and understand how garbage collection works.",
@@ -1024,7 +1118,7 @@
           toolsBody: "I use Git for version control and Visual Studio for coding and debugging. I also know the basics of Blender.",
           aiTitle: "AI-Assisted Development",
           aiBody: "I use Codex and other coding agents to build features, refactor code, debug and verify test results. I’m familiar with context engineering, MCP, Agent Skills and tool integration.",
-          contactKicker: 'OPEN COMMS', contactTitle: 'Contact', contactIntro: 'Choose a channel to get in touch and talk games or development.', contactSignal: 'CHANNEL ACTIVE', emailHubTitle: 'EMAIL CHANNELS', emailHubHint: 'Select any address to copy it', emailLabel: 'Email', qqEmail: 'QQ Mail', neteaseEmail: 'NetEase Mail', gmail: 'Gmail', phoneLabel: 'Phone', wechatLabel: 'WeChat', copyAction: 'COPY', copySuccess: 'Copied to clipboard', copyFailed: 'Copy failed — please copy manually', qqEmailAria: 'Copy QQ Mail: 2974291990@qq.com', neteaseEmailAria: 'Copy NetEase Mail: 18904860196@163.com', gmailAria: 'Copy Gmail: demetricedominequejulina@gmail.com', phoneAria: 'Copy Phone: 18904860196', qqAria: 'Copy QQ: 2974291990', wechatAria: 'Copy WeChat: wei318047', footerText: '© 2026 WANG FAN · GAME CLIENT DEVELOPER · END OF PROFILE'
+          contactTitle: 'Contact', emailHubTitle: 'EMAIL CHANNELS', emailHubHint: 'Select any address to copy it', emailLabel: 'Email', qqEmail: 'QQ Mail', neteaseEmail: 'NetEase Mail', gmail: 'Gmail', phoneLabel: 'Phone', wechatLabel: 'WeChat', copySuccess: 'Copied to clipboard', copyFailed: 'Automatic copy failed. Copy the text below manually.', closeCopy: 'Close', qqEmailAria: 'Copy QQ Mail: 2974291990@qq.com', neteaseEmailAria: 'Copy NetEase Mail: 18904860196@163.com', gmailAria: 'Copy Gmail: demetricedominequejulina@gmail.com', phoneAria: 'Copy Phone: 18904860196', qqAria: 'Copy QQ: 2974291990', wechatAria: 'Copy WeChat: wei318047', footerText: '© 2026 WANG FAN · GAME CLIENT DEVELOPER · END OF PROFILE'
         }
       };
 
@@ -1099,11 +1193,21 @@
           button.setAttribute('aria-expanded', String(expanded));
           document.getElementById(button.getAttribute('aria-controls')).hidden = !expanded;
         }
-        if (head.getBoundingClientRect().top < 0) head.scrollIntoView({ block: 'start', behavior: 'instant' });
+        if (head.getBoundingClientRect().top < parseFloat(getComputedStyle(head).scrollMarginTop)) {
+          head.scrollIntoView({ block:'start', behavior:'instant' });
+        }
       });
 
       const links = document.querySelectorAll('.nav-link');
       const languageToggle = document.getElementById('language-toggle');
+      const sidebar = document.querySelector('.sidebar');
+      const mobileLayout = matchMedia('(max-width:900px)');
+      function placeLanguageToggle() {
+        if (mobileLayout.matches) sidebar.querySelector('.brand').after(languageToggle);
+        else document.querySelector('.topbar-actions').append(languageToggle);
+      }
+      placeLanguageToggle();
+      mobileLayout.addEventListener('change', placeLanguageToggle);
       const description = document.querySelector('meta[name="description"]');
 
       function validateTranslationCoverage() {
@@ -1140,47 +1244,59 @@
       validateTranslationCoverage();
       applyLanguage(currentLanguage);
       languageToggle.addEventListener('click', () => {
+        const currentSection = document.getElementById(activeSectionId);
+        const previousTop = currentSection?.getBoundingClientRect().top;
         currentLanguage = currentLanguage === 'zh' ? 'en' : 'zh';
         applyLanguage(currentLanguage);
+        if (currentSection && mobileLayout.matches) {
+          window.scrollBy({ top:currentSection.getBoundingClientRect().top - previousTop, behavior:'instant' });
+        }
+        requestScrollSpyUpdate();
       });
 
       const copyFeedback = document.getElementById('copy-feedback');
       let copyFeedbackTimer = 0;
 
+      const manualCopy = document.getElementById('manual-copy');
+      const manualValue = document.getElementById('manual-value');
       function fallbackCopy(value) {
         const textarea = document.createElement('textarea');
         textarea.value = value;
-        textarea.setAttribute('readonly', '');
-        textarea.style.cssText = 'position:fixed;opacity:0;pointer-events:none;';
+        textarea.readOnly = true;
+        textarea.style.cssText = 'position:fixed;top:0;opacity:0;pointer-events:none;';
+        const previousFocus = document.activeElement;
         document.body.append(textarea);
-        textarea.select();
-        const copied = document.execCommand('copy');
-        textarea.remove();
-        return copied;
+        try {
+          textarea.select();
+          return document.execCommand('copy');
+        } catch {
+          return false;
+        } finally {
+          textarea.remove();
+          previousFocus?.focus({ preventScroll:true });
+        }
       }
 
       async function copyContactValue(control) {
         const value = control.dataset.copy;
-        let copied = false;
+        clearTimeout(copyFeedbackTimer);
+        copyFeedback.classList.remove('is-visible');
         try {
-          if (navigator.clipboard?.writeText) {
-            await navigator.clipboard.writeText(value);
-            copied = true;
-          } else {
-            copied = fallbackCopy(value);
+          await navigator.clipboard.writeText(value);
+        } catch {
+          if (!fallbackCopy(value)) {
+            control.focus({ preventScroll:true });
+            manualValue.value = value;
+            manualCopy.showModal();
+            manualValue.select();
+            return;
           }
-        } catch (_) {
-          copied = fallbackCopy(value);
         }
-
-        copyFeedback.textContent = translations[currentLanguage][copied ? 'copySuccess' : 'copyFailed'];
+        copyFeedback.textContent = translations[currentLanguage].copySuccess;
         copyFeedback.classList.add('is-visible');
-        window.clearTimeout(copyFeedbackTimer);
-        copyFeedbackTimer = window.setTimeout(() => copyFeedback.classList.remove('is-visible'), copied ? 1800 : 3200);
-        if (copied) {
-          control.classList.add('copied');
-          window.setTimeout(() => control.classList.remove('copied'), 700);
-        }
+        copyFeedbackTimer = setTimeout(() => copyFeedback.classList.remove('is-visible'), 1800);
+        control.classList.add('copied');
+        setTimeout(() => control.classList.remove('copied'), 700);
       }
 
       document.querySelectorAll('[data-copy]').forEach((control) => {
@@ -1204,7 +1320,7 @@
       }
 
       function updateScrollSpy() {
-        const guideLine = window.scrollY + Math.max(120, window.innerHeight * 0.34);
+        const guideLine = window.scrollY + Math.max(146, Math.min(330, window.innerHeight * 0.34));
         let currentSection = sections[0];
         sections.forEach((section) => { if (section.offsetTop <= guideLine) currentSection = section; });
         if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) currentSection = sections[sections.length - 1];
@@ -1225,54 +1341,12 @@
       window.addEventListener('scroll', requestScrollSpyUpdate, { passive:true });
       window.addEventListener('resize', requestScrollSpyUpdate);
       window.addEventListener('hashchange', requestScrollSpyUpdate);
-      const initialSection = sections.find((section) => section.id === decodeURIComponent(window.location.hash.slice(1))) || sections[0];
+      const initialSection = sections.find((section) => section.id === window.location.hash.slice(1)) || sections[0];
       setActiveSection(initialSection.id, false);
       if (document.readyState === 'complete') requestScrollSpyUpdate();
       else window.addEventListener('load', requestScrollSpyUpdate, { once:true });
 
-      const loadingScreen = document.getElementById('loading-screen');
-      const loadingTrail = document.getElementById('loading-trail');
-      const pixelRocket = document.getElementById('pixel-rocket');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-      const revealTargets = [...document.querySelectorAll('.quest, .skill-card, .about-card, .contact-panel')];
-      if (!reduceMotion.matches && 'IntersectionObserver' in window) {
-        revealTargets.forEach((element) => element.classList.add('reveal'));
-        const revealObserver = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('is-visible');
-            revealObserver.unobserve(entry.target);
-          });
-        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
-        revealTargets.forEach((element) => revealObserver.observe(element));
-      }
-
-      function finishLoading() {
-        loadingScreen.classList.add('is-leaving');
-        document.body.classList.remove('is-loading');
-        document.body.removeAttribute('aria-busy');
-        window.setTimeout(() => loadingScreen.remove(), 460);
-      }
-
-      function runLoadingSequence() {
-        document.body.classList.add('is-loading');
-        document.body.setAttribute('aria-busy', 'true');
-        const duration = reduceMotion.matches ? 0 : 1500;
-        const start = performance.now();
-
-        function updateLoader(now) {
-          const elapsed = duration ? Math.min(1, (now - start) / duration) : 1;
-          const progress = 1 - Math.pow(1 - elapsed, 3);
-          const percent = Math.round(progress * 100);
-          loadingTrail.style.width = `${Math.max(0, percent - 1)}%`;
-          pixelRocket.style.left = `${percent}%`;
-          if (elapsed < 1) requestAnimationFrame(updateLoader);
-          else window.setTimeout(finishLoading, reduceMotion.matches ? 0 : 140);
-        }
-
-        requestAnimationFrame(updateLoader);
-      }
 
       const galleryFeature = document.querySelector('.valley-gallery .gallery-feature');
       const galleryCounter = document.querySelector('.valley-gallery .gallery-counter');
@@ -1352,7 +1426,6 @@
         });
       });
 
-      runLoadingSequence();
     </script>
   </body>
 </html>
